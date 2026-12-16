@@ -40,6 +40,7 @@ public final class BarRenderer {
     private static final float DIRECTION_SCALE = 0.7F;
     private static final int VANILLA_HEIGHT = BarPlacement.COMPACT_HEIGHT;
     private static final int ACCENT = 0xFFFFD24A;
+    private static final float ICON_OUTLINE_OPACITY = 0.5F;
 
     // Reuse the markers collected when Minecraft chose the contextual slot.
     private static List<EntityTracker.Marker> hotbarMarkers = List.of();
@@ -189,6 +190,11 @@ public final class BarRenderer {
         }
     }
 
+    private static void drawIconOutline(GuiGraphicsExtractor graphics, int x, int y, int size, int color) {
+        int outline = (Math.round(ICON_OUTLINE_OPACITY * 255) << 24) | (color & 0x00FFFFFF);
+        graphics.outline(x - 1, y - 1, size + 2, size + 2, outline);
+    }
+
     private static void drawMarker(GuiGraphicsExtractor graphics, BetterLocatorBarClientConfig config,
                                    EntityTracker.Marker marker, int center, int middle, int width, int limit) {
         int offset = (int) Math.round(marker.relativeYaw() * width / config.fieldOfView);
@@ -205,7 +211,7 @@ public final class BarRenderer {
             graphics.pose().pushMatrix();
             try {
                 graphics.pose().translate(0.5F, 0.0F);
-                graphics.fill(left - 1, top, left + size + 1, bottom, 0xFF000000);
+                drawIconOutline(graphics, left, y, size, marker.color());
                 PlayerFaceExtractor.extractRenderState(graphics, skin, left, y, size);
             } finally {
                 graphics.pose().popMatrix();

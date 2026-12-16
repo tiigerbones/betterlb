@@ -4,18 +4,12 @@ import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig.Anchor;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig.Style;
 
-public record BarPlacement(Anchor anchor, int x, int y, Style style) {
+public record BarPlacement(Anchor anchor, Style style) {
     public static final int COMPASS_HEIGHT = 12;
     public static final int COMPACT_HEIGHT = 5;
 
     public static BarPlacement of(BetterLocatorBarClientConfig config) {
-        return new BarPlacement(config.barAnchor, config.barX, config.barY, config.barStyle);
-    }
-
-    public void applyTo(BetterLocatorBarClientConfig config) {
-        config.barAnchor = anchor;
-        config.barX = x;
-        config.barY = y;
+        return new BarPlacement(config.barAnchor, config.barStyle);
     }
 
     public boolean compact() {
@@ -31,8 +25,8 @@ public record BarPlacement(Anchor anchor, int x, int y, Style style) {
     public Bounds bounds(int screenWidth, int screenHeight, int barWidth, int markerRadius) {
         int width = Math.min(barWidth, screenWidth);
         int height = compact() ? COMPACT_HEIGHT : COMPASS_HEIGHT;
-        int left = Math.clamp(screenWidth / 2 + x - width / 2, 0, screenWidth - width);
-        int top = anchor == Anchor.TOP ? y : screenHeight - y;
+        int left = screenWidth / 2 - width / 2;
+        int top = anchor == Anchor.TOP ? anchor.defaultY : screenHeight - anchor.defaultY;
         // Compact heads and arrows extend beyond the five-pixel strip on both sides.
         int margin = compact() ? Math.max(0, markerRadius - height / 2) : 0;
         int maxTop = Math.max(0, screenHeight - height);
