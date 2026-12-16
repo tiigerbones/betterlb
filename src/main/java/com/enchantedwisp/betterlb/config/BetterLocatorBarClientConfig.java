@@ -42,7 +42,7 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     @Comment("Degrees of view the bar covers. Vanilla uses 120 (40-360). Default: 120")
     public int fieldOfView = 120;
     @Comment("Opacity of the bar background, 0 is invisible and 1 is as the texture is drawn (0-1). Default: 1.0")
-    public float backgroundOpacity = 1.0F;
+    public float backgroundOpacity = 0.5F;
     @Comment("Show compass directions (N, NE, E, ...) on the bar. Default: true")
     public boolean showCardinals = true;
     @Comment("Show your heading (direction and degrees) under the bar when no marker is in focus. Default: false")
