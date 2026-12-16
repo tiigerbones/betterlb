@@ -46,6 +46,13 @@ neoForge {
         client {
             gameDirectory = rootProject.file('run') // Shares the run directory between versions
             client()
+            programArguments.addAll(['--username', 'Dev'])
+        }
+
+        testClient {
+            gameDirectory = rootProject.file('run/test-client')
+            client()
+            programArguments.addAll(['--username', 'Test Player'])
         }
 
         server {

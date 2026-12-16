@@ -34,12 +34,10 @@ if (activeProject != null) {
         dependsOn ":${activeProject}:runClient"
     }
 
-    if (activeProject.endsWith('-fabric')) {
-        tasks.register('runActiveTestClient') {
-            group = 'stonecutter'
-            description = "Run a second Minecraft client for ${activeProject}."
-            dependsOn ":${activeProject}:runTestClient"
-        }
+    tasks.register('runActiveTestClient') {
+        group = 'stonecutter'
+        description = "Run a second Minecraft client for ${activeProject}."
+        dependsOn ":${activeProject}:runTestClient"
     }
 
     tasks.register('runActiveServer') {
