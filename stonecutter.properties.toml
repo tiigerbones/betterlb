@@ -26,6 +26,8 @@ mod.mc_compat = "26.4"
 mod.fabric_loader_min = "0.20.0"
 # The API manifest supports Minecraft 26.4 despite the patch suffix.
 deps.fabric_api = "0.169.4+26.4.1"
+# Optional config screen integration.
+deps.modmenu = "22.0.0-rc.1"
 
 [neoforge."26.4"]
 # Mod compatibility range in fabric.mod.json/neoforge.mods.toml
@@ -42,6 +44,8 @@ mod.mc_compat = "26.3"
 # Minimum loader required by the selected Fabric API.
 mod.fabric_loader_min = "0.19.3"
 deps.fabric_api = "0.169.4+26.3"
+# Optional config screen integration.
+deps.modmenu = "21.0.2"
 
 [neoforge."26.3"]
 # Mod compatibility range in fabric.mod.json/neoforge.mods.toml

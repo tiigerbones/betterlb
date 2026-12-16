@@ -1,0 +1,167 @@
+package com.enchantedwisp.betterlb.config;
+
+import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
+import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
+import com.enchantedwisp.betterlb.config.gui.SettingOption;
+import com.enchantedwisp.betterlb.config.gui.SettingsPage;
+import com.enchantedwisp.betterlb.config.gui.SettingsScreen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public final class BetterLocatorBarConfigScreen {
+    private static final String SERVER = "Server";
+    private static final String CLIENT = "Client";
+
+    private final BetterLocatorBarServerConfig server;
+    private String savedServerConfig;
+
+    private BetterLocatorBarConfigScreen() {
+        Minecraft mc = Minecraft.getInstance();
+        boolean remote = mc.getConnection() != null && mc.getSingleplayerServer() == null;
+        server = remote ? null : ConfigIO.copy(BetterLocatorBarServerConfig.local(), BetterLocatorBarServerConfig.class);
+        if (server != null) savedServerConfig = ConfigIO.toJson(server);
+    }
+
+    public static Screen createConfigScreen(Screen parent) {
+        return new BetterLocatorBarConfigScreen().create(parent);
+    }
+
+    private Screen create(Screen parent) {
+        List<SettingsPage> pages = new ArrayList<>();
+        addServerPages(pages);
+        addClientPages(pages);
+        return new SettingsScreen(parent, Component.literal("Better Locator Bar Settings"),
+                BetterLocatorBarCommon.VERSION, pages,
+                () -> BetterLocatorBarClientSettings.hasChanges() || serverChanged(), this::save);
+    }
+
+    private boolean serverChanged() {
+        return server != null && !ConfigIO.toJson(server).equals(savedServerConfig);
+    }
+
+    private boolean save() {
+        boolean clientSaved = BetterLocatorBarClientSettings.save();
+        if (serverChanged()) {
+            if (!BetterLocatorBarServerConfig.save(server)) return false;
+            savedServerConfig = ConfigIO.toJson(server);
+        }
+        return clientSaved;
+    }
+
+    private void addServerPages(List<SettingsPage> configPages) {
+        if (server == null) {
+            configPages.add(new SettingsPage(SERVER, "General", "Server config is unavailable on remote connections."));
+            return;
+        }
+        BetterLocatorBarServerConfig serverDefaults = new BetterLocatorBarServerConfig();
+
+        String serverDescription = "Server side settings";
+        configPages.add(new SettingsPage(SERVER, "General", serverDescription)
+                .add(SettingOption.toggle("Require Compass", "Require a compass or recovery compass to display the bar.",
+                        () -> server.requireCompass, v -> server.requireCompass = v, serverDefaults.requireCompass))
+                .add(SettingOption.toggle("Keep Compass on Death", "Save this preference for future compass retention support.\nIt has no effect yet.",
+                        () -> server.keepCompassOnDeath, v -> server.keepCompassOnDeath = v, serverDefaults.keepCompassOnDeath)));
+        configPages.add(new SettingsPage(SERVER, "Players", serverDescription)
+                .add(SettingOption.toggle("Allow Player Tracking", "Players may show other players on their bar.",
+                        () -> server.allowPlayerTracking, v -> server.allowPlayerTracking = v, serverDefaults.allowPlayerTracking))
+                .add(SettingOption.toggle("Respect Stealth", "Hide invisible, sneaking and spectating players from everyone's bar.",
+                        () -> server.respectStealth, v -> server.respectStealth = v, serverDefaults.respectStealth))
+                .add(SettingOption.integer("Max Player Range (blocks)", "Furthest a player can be and still show on the bar,\nincluding players beyond render distance.\n0 means no limit.",
+                        0, 1024, () -> server.maxPlayerRange, v -> server.maxPlayerRange = v, serverDefaults.maxPlayerRange)));
+    }
+
+    private static void addClientPages(List<SettingsPage> configPages) {
+        BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.get();
+        BetterLocatorBarClientConfig defaults = new BetterLocatorBarClientConfig();
+
+        SettingsPage general = new SettingsPage(CLIENT, "General", "When and where the bar is shown. Only affects your game.")
+                .add(SettingOption.toggle("Enabled", "Show the locator bar. Turn it off to hide the bar completely.",
+                        () -> config.enabled, v -> config.enabled = v, defaults.enabled))
+                .add(SettingOption.choice("Bar Style", "Use compass directions or a compact bar that appears when tracking a target.",
+                        BetterLocatorBarClientConfig.Style.values(), new String[]{"Compass", "Compact"},
+                        () -> config.barStyle, v -> config.barStyle = v, defaults.barStyle))
+                .add(SettingOption.choice("Anchor", "Screen edge used to position the bar.",
+                        BetterLocatorBarClientConfig.Anchor.values(), new String[]{"Top", "Bottom"},
+                        () -> config.barAnchor, v -> config.barAnchor = v, defaults.barAnchor))
+                .add(SettingOption.integer("Horizontal Offset (pixels)", "Distance from the center. Negative values move the bar left.",
+                        -4000, 4000, () -> config.barX, v -> config.barX = v, defaults.barX))
+                .add(SettingOption.integer("Vertical Offset (pixels)", "Distance from the selected screen edge.",
+                        0, 4000, () -> config.barY, v -> config.barY = v, defaults.barY));
+        configPages.add(general);
+
+        configPages.add(new SettingsPage(CLIENT, "Bar", "Size, details and icons. Only affects your game.")
+                .add(SettingOption.integer("Bar Width (pixels)", "Width of the bar.",
+                        80, 400, () -> config.barWidth, v -> config.barWidth = v, defaults.barWidth))
+                .add(SettingOption.integer("Field of View (degrees)", "How much of your surroundings the bar covers.\nVanilla's locator bar uses 120.",
+                        40, 360, () -> config.fieldOfView, v -> config.fieldOfView = v, defaults.fieldOfView))
+                .add(SettingOption.number("Background Opacity", "Opacity of the bar's background.\n0 is invisible, 1 is as the texture is drawn.",
+                        0.0, 1.0, () -> config.backgroundOpacity, v -> config.backgroundOpacity = (float) v, defaults.backgroundOpacity))
+                .add(SettingOption.header("Details"))
+                .add(SettingOption.toggle("Show Directions", "Show N, NE, E and the other directions on the bar.",
+                        () -> config.showCardinals, v -> config.showCardinals = v, defaults.showCardinals))
+                .add(SettingOption.toggle("Show Heading", "Show your direction and degrees under the bar\nwhen no marker is in focus.",
+                        () -> config.showHeading, v -> config.showHeading = v, defaults.showHeading))
+                .add(SettingOption.toggle("Show Labels", "Show the name and distance of the marker closest to where you look.",
+                        () -> config.showLabels, v -> config.showLabels = v, defaults.showLabels))
+                .add(SettingOption.toggle("Show Elevation Arrows", "Show small arrows on markers at least 4 blocks above or below you.",
+                        () -> config.showElevationArrows, v -> config.showElevationArrows = v, defaults.showElevationArrows))
+                .add(SettingOption.header("Icons"))
+                .add(SettingOption.choice("Head Size", "Size of player faces and mob heads on the bar.",
+                        BetterLocatorBarClientConfig.IconSize.values(), new String[]{"Small", "Medium", "Large"},
+                        () -> config.headSize, v -> config.headSize = v, defaults.headSize))
+                .add(SettingOption.choice("Waypoint Icon Size", "Size of waypoint icons on the bar,\nXaero's Minimap markers included.",
+                        BetterLocatorBarClientConfig.IconSize.values(), new String[]{"Small", "Medium", "Large"},
+                        () -> config.waypointIconSize, v -> config.waypointIconSize = v, defaults.waypointIconSize))
+                .add(SettingOption.toggle("Dots Shrink With Distance", "Coloured dots get smaller the farther away they are,\nlike vanilla's locator bar. Icons and heads keep their size.",
+                        () -> config.dotsShrinkWithDistance, v -> config.dotsShrinkWithDistance = v, defaults.dotsShrinkWithDistance))
+                .add(SettingOption.toggle("Heads Fade With Distance", "Mob heads fade the farther away they are, down to 30%\nat the edge of their range, so nearer mobs stand out.\nNearer mobs are always drawn on top.",
+                        () -> config.headsFadeWithDistance, v -> config.headsFadeWithDistance = v, defaults.headsFadeWithDistance)));
+
+        SettingsPage entities = new SettingsPage(CLIENT, "Entities", "Players and mobs on the bar. Only affects your game.")
+                .add(SettingOption.header("Players"))
+                .add(SettingOption.toggle("Show Players", "Show other players on the bar.",
+                        () -> config.showPlayers, v -> config.showPlayers = v, defaults.showPlayers))
+                .add(SettingOption.toggle("Player Heads", "Draw player faces instead of coloured dots.",
+                        () -> config.playerHeads, v -> config.playerHeads = v, defaults.playerHeads))
+                .add(SettingOption.integer("Player Range (blocks)", "How far away players can be, including players\nbeyond render distance.\n0 means no limit.",
+                        0, 1024, () -> config.playerRange, v -> config.playerRange = v, defaults.playerRange));
+        entities.add(SettingOption.header("Tamed Animals"))
+                .add(SettingOption.toggle("Show Tamed Animals", "Show your own tamed animals on the bar.",
+                        () -> config.showTamed, v -> config.showTamed = v, defaults.showTamed))
+                .add(SettingOption.integer("Tamed Range (blocks)", "How far away your tamed animals can be.",
+                        0, 256, () -> config.tamedRange, v -> config.tamedRange = v, defaults.tamedRange))
+                .add(SettingOption.toggle("Tamed Animal Heads", "Show your tamed animals as their mob head instead of a coloured dot.\nAnimals without a head stay a dot.",
+                        () -> config.tamedHeads, v -> config.tamedHeads = v, defaults.tamedHeads))
+                .add(SettingOption.header("Hostile Mobs"))
+                .add(SettingOption.toggle("Show Hostile Mobs", "Show hostile mobs on the bar.",
+                        () -> config.showHostile, v -> config.showHostile = v, defaults.showHostile))
+                .add(SettingOption.integer("Hostile Range (blocks)", "How far away hostile mobs can be.",
+                        0, 256, () -> config.hostileRange, v -> config.hostileRange = v, defaults.hostileRange))
+                .add(SettingOption.toggle("Hostile Mob Heads", "Show hostile mobs as their mob head instead of a coloured dot.\nMobs without a head stay a dot.",
+                        () -> config.hostileHeads, v -> config.hostileHeads = v, defaults.hostileHeads))
+                .add(SettingOption.header("Passive Mobs"))
+                .add(SettingOption.toggle("Show Passive Mobs", "Show passive mobs (animals, villagers, golems, fish...) on the bar.\nYour own tamed animals use the tamed settings above.",
+                        () -> config.showPassive, v -> config.showPassive = v, defaults.showPassive))
+                .add(SettingOption.integer("Passive Range (blocks)", "How far away passive mobs can be.",
+                        0, 256, () -> config.passiveRange, v -> config.passiveRange = v, defaults.passiveRange))
+                .add(SettingOption.toggle("Passive Mob Heads", "Show passive mobs as their mob head instead of a coloured dot.\nMobs without a head stay a dot.",
+                        () -> config.passiveHeads, v -> config.passiveHeads = v, defaults.passiveHeads));
+        configPages.add(entities);
+
+        configPages.add(new SettingsPage(CLIENT, "Waypoints", "Waypoints on the bar. Only affects your game.")
+                .add(SettingOption.toggle("Enable Waypoints", "Show waypoints on the bar.",
+                        () -> config.waypointsEnabled, v -> config.waypointsEnabled = v, defaults.waypointsEnabled))
+                .add(SettingOption.toggle("Prefer Own Waypoints", "Use Better Locator Bar waypoints.\nTurn off to use Xaero's Minimap waypoints when installed.",
+                        () -> config.preferOwnWaypoints, v -> config.preferOwnWaypoints = v, defaults.preferOwnWaypoints))
+                .add(SettingOption.integer("Waypoint Range (blocks)", "How far away waypoints can be.\n0 means unlimited.",
+                        0, 10000, () -> config.waypointRange, v -> config.waypointRange = v, defaults.waypointRange))
+                .add(SettingOption.toggle("Create Death Waypoint", "Mark each death with a Latest Death skull.\nEarlier markers remain as Old Death.\nTurning this off keeps existing markers. Applies to this mod's waypoints.",
+                        () -> config.deathWaypoint, v -> config.deathWaypoint = v, defaults.deathWaypoint))
+                .add(SettingOption.toggle("Remove Death Waypoint on Arrival", "Remove Latest Death within 3 blocks in the same dimension.\nHidden markers and Old Death waypoints are kept.",
+                        () -> config.removeDeathWaypointOnArrival, v -> config.removeDeathWaypointOnArrival = v, defaults.removeDeathWaypointOnArrival)));
+    }
+}

@@ -7,6 +7,13 @@ plugins {
     id 'me.modmuss50.mod-publish-plugin'
 }
 
+repositories {
+    maven {
+        url = 'https://maven.terraformersmc.com/releases/'
+        content { includeGroup 'com.terraformersmc' }
+    }
+}
+
 // DO NOT set group = ...!
 version = "${sc.properties.get('mod.version')}+${sc.current.version}"
 base.archivesName = "${sc.properties.get('mod.id')}-fabric"
@@ -87,7 +94,13 @@ dependencies {
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation "net.fabricmc:fabric-loader:${sc.properties.get('deps.fabric_loader')}"
     fapi 'fabric-lifecycle-events-v1', 'fabric-resource-loader-v0', 'fabric-content-registries-v0', 'fabric-registry-sync-v0'
-fapi 'fabric-data-generation-api-v1'
+    fapi 'fabric-data-generation-api-v1'
+
+    def modMenu = "com.terraformersmc:modmenu:${sc.properties.get('deps.modmenu')}"
+    modCompileOnly modMenu
+    modLocalRuntime modMenu
+    // Mod Menu also needs the screen, key mapping and resource loader APIs in development.
+    modLocalRuntime "net.fabricmc.fabric-api:fabric-api:${sc.properties.get('deps.fabric_api')}"
 }
 
 java {

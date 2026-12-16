@@ -20,6 +20,9 @@
     "client": [
       "com.enchantedwisp.betterlb.client.BetterLocatorBarFabricClient"
     ],
+    "modmenu": [
+      "com.enchantedwisp.betterlb.config.BetterLocatorBarModMenu"
+    ],
     "fabric-datagen": [
       "com.enchantedwisp.betterlb.client.datagen.BetterLocatorBarDataGenerator"
     ]
@@ -32,6 +35,9 @@
     }
   ],
   "accessWidener": "betterlb.ct",
+  "suggests": {
+    "modmenu": "*"
+  },
   "depends": {
     "fabricloader": ">=${fabric_loader_min}",
     "fabric-lifecycle-events-v1": "*",

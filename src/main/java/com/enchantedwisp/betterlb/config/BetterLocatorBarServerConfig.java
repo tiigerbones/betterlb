@@ -5,7 +5,7 @@ import static com.enchantedwisp.betterlb.BetterLocatorBarCommon.LOGGER;
 public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
     @Comment("Hide invisible, sneaking and spectating players from the bar. Default: true")
     public boolean respectStealth = true;
-    @Comment("Require a compass or recovery compass to show the bar. Default: true")
+    @Comment("Require a compass or recovery compass to show the bar. Default: false")
     public boolean requireCompass = false;
     @Comment("Keep compasses on death. Saved for compatibility until retention is implemented. Default: false")
     public boolean keepCompassOnDeath = false;
