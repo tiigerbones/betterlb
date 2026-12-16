@@ -8,7 +8,7 @@ public final class BetterLocatorBarClientSettings {
     private static BetterLocatorBarClientConfig config;
     private static String savedJson;
     private static BetterLocatorBarClientConfig effective;
-    private static int serverRevision;
+    private static BetterLocatorBarServerConfig appliedServer;
 
     private BetterLocatorBarClientSettings() {}
 
@@ -30,12 +30,13 @@ public final class BetterLocatorBarClientSettings {
     /** Gameplay reads this copy so server limits never change the player's saved preferences. */
     public static BetterLocatorBarClientConfig effective() {
         if (config == null) register();
-        BetterLocatorBarServerConfig server = BetterLocatorBarServerConfig.synced();
-        if (effective == null || serverRevision != BetterLocatorBarServerConfig.syncedRevision()) {
+        // Both local saves and remote syncs replace the server config instance.
+        BetterLocatorBarServerConfig server = BetterLocatorBarServerConfig.effective();
+        if (effective == null || appliedServer != server) {
             // The open screen can hold unsaved edits when a server reload arrives.
             effective = ConfigIO.fromJson(savedJson, BetterLocatorBarClientConfig.class);
-            if (server != null) server.apply(effective);
-            serverRevision = BetterLocatorBarServerConfig.syncedRevision();
+            server.apply(effective);
+            appliedServer = server;
         }
         return effective;
     }
