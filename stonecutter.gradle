@@ -24,3 +24,39 @@ stonecutter.tasks {
     order 'publishModrinth'
     order 'publishCurseforge'
 }
+
+// The shared IntelliJ run configurations follow the selected Stonecutter project.
+def activeProject = stonecutter.active?.project
+if (activeProject != null) {
+    tasks.register('runActiveClient') {
+        group = 'stonecutter'
+        description = "Run the Minecraft client for ${activeProject}."
+        dependsOn ":${activeProject}:runClient"
+    }
+
+    if (activeProject.endsWith('-fabric')) {
+        tasks.register('runActiveTestClient') {
+            group = 'stonecutter'
+            description = "Run a second Minecraft client for ${activeProject}."
+            dependsOn ":${activeProject}:runTestClient"
+        }
+    }
+
+    tasks.register('runActiveServer') {
+        group = 'stonecutter'
+        description = "Run the dedicated server for ${activeProject}."
+        dependsOn ":${activeProject}:runServer"
+    }
+
+    def cleanPath = ":${activeProject}:clean"
+    tasks.register('rebuildActive') {
+        group = 'stonecutter'
+        description = "Clean and build ${activeProject}."
+        dependsOn cleanPath, ":${activeProject}:build"
+    }
+
+    // Order build prerequisites too, without adding clean to ordinary runs.
+    project(":${activeProject}").tasks.configureEach { task ->
+        if (task.name != 'clean') task.mustRunAfter(cleanPath)
+    }
+}
