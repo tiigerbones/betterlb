@@ -33,6 +33,8 @@ public final class BetterLocatorBarNeoForgeClient {
             event.registerCategory(Keybinds.CATEGORY);
             event.register(Keybinds.TOGGLE);
             event.register(Keybinds.CYCLE_MODE);
+            event.register(Keybinds.ADD_WAYPOINT);
+            event.register(Keybinds.REMOVE_WAYPOINT);
         });
         //? if >=26.4 {
         /^modBus.addListener(RegisterHudLayersEvent.class, event ->
@@ -49,7 +51,7 @@ public final class BetterLocatorBarNeoForgeClient {
             }
         });
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class,
-            event -> BetterLocatorBarServerConfig.clearSynced());
+            event -> BetterLocatorBarClient.disconnect());
         container.registerExtensionPoint(IConfigScreenFactory.class,
             (IConfigScreenFactory) (mod, parent) -> BetterLocatorBarConfigScreen.createConfigScreen(parent));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,

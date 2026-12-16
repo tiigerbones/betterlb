@@ -1,5 +1,7 @@
 package com.enchantedwisp.betterlb.client.core.tracking;
 
+import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
+import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import net.minecraft.client.Minecraft;
@@ -25,7 +27,8 @@ public final class EntityTracker {
     private static final int HOSTILE_COLOR = 0xFFE04040;
     private static final int PASSIVE_COLOR = 0xFFE8D24A;
 
-    public record Marker(int color, PlayerInfo info, String name, double relativeYaw, double distanceSquared, double deltaY) {
+    public record Marker(int color, PlayerInfo info, String name, double relativeYaw, double distanceSquared,
+                         double deltaY, Waypoint waypoint) {
         public String label() {
             if (!Double.isFinite(distanceSquared)) return name;
             return name + " (" + Math.round(Math.sqrt(distanceSquared)) + "m)";
@@ -42,15 +45,50 @@ public final class EntityTracker {
     public static List<Marker> collect(Minecraft client, BetterLocatorBarClientConfig config, float partialTick, float yaw) {
         if (client.level == null || client.player == null) return List.of();
         boolean trackMobs = config.showTamed || config.showHostile || config.showPassive;
-        if (!config.showPlayers && !trackMobs) return List.of();
-
         Vec3 viewer = client.player.getPosition(partialTick);
+        List<Marker> markers = new ArrayList<>();
+        if (config.waypointsEnabled) collectWaypoints(client, config, viewer, yaw, markers);
+        if (config.showPlayers || trackMobs) collectEntities(client, config, partialTick, yaw, viewer, trackMobs, markers);
+        markers.sort(Comparator.comparingDouble(Marker::distanceSquared).reversed());
+        return markers;
+    }
+
+    private static double relativeYaw(Vec3 viewer, double x, double z, float yaw) {
+        double dx = x - viewer.x;
+        double dz = z - viewer.z;
+        return dx == 0 && dz == 0 ? 0 : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
+    }
+
+    private static void collectWaypoints(Minecraft client, BetterLocatorBarClientConfig config, Vec3 viewer,
+                                         float yaw, List<Marker> markers) {
+        String dimension = client.level.dimension().identifier().toString();
+        double limit = config.waypointRange == 0 ? Double.POSITIVE_INFINITY : (double) config.waypointRange * config.waypointRange;
+        for (var point : WaypointStore.all(client)) {
+            if (!point.enabled || !dimension.equals(point.dimension)) continue;
+            double x = point.x + 0.5;
+            double z = point.z + 0.5;
+            double distanceSquared = viewer.distanceToSqr(x, point.y, z);
+            if (distanceSquared > limit) continue;
+            double angle = relativeYaw(viewer, x, z, yaw);
+            if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
+            markers.add(new Marker(0xFF000000 | point.color, null, point.name, angle, distanceSquared, point.y - viewer.y, point));
+        }
+    }
+
+    public static Waypoint targetedWaypoint(Minecraft client, BetterLocatorBarClientConfig config) {
+        List<Marker> visible = new ArrayList<>();
+        collectWaypoints(client, config, client.player.position(), client.player.getYRot(), visible);
+        return visible.stream().min(Comparator.comparingDouble((Marker marker) -> Math.abs(marker.relativeYaw()))
+            .thenComparingDouble(Marker::distanceSquared)).map(Marker::waypoint).orElse(null);
+    }
+
+    private static void collectEntities(Minecraft client, BetterLocatorBarClientConfig config, float partialTick,
+                                        float yaw, Vec3 viewer, boolean trackMobs, List<Marker> markers) {
         var connection = client.player.connection;
         Entity camera = client.getCameraEntity();
         boolean respectStealth = BetterLocatorBarServerConfig.effective().respectStealth;
         double rangeSquared = config.playerRange == 0 ? Double.POSITIVE_INFINITY : (double) config.playerRange * config.playerRange;
         double halfFov = config.fieldOfView / 2.0;
-        List<Marker> markers = new ArrayList<>();
         Set<UUID> seen = new HashSet<>();
         seen.add(client.player.getUUID());
         if (camera != null) seen.add(camera.getUUID());
@@ -90,13 +128,10 @@ public final class EntityTracker {
             double distanceSquared = target.distanceToSqr(viewer);
             if (distanceSquared > limit) continue;
 
-            // Minecraft yaw increases from south toward west. Wrap across the north seam.
-            double dx = target.x - viewer.x;
-            double dz = target.z - viewer.z;
-            double relativeYaw = dx == 0 && dz == 0 ? 0 : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
+            double relativeYaw = relativeYaw(viewer, target.x, target.z, yaw);
             if (Math.abs(relativeYaw) > halfFov) continue;
             PlayerInfo info = entity instanceof Player && config.playerHeads ? connection.getPlayerInfo(entity.getUUID()) : null;
-            markers.add(new Marker(color, info, entity.getName().getString(), relativeYaw, distanceSquared, target.y - viewer.y));
+            markers.add(new Marker(color, info, entity.getName().getString(), relativeYaw, distanceSquared, target.y - viewer.y, null));
         }
 
         if (config.showPlayers && camera != null) {
@@ -113,10 +148,8 @@ public final class EntityTracker {
                 double relativeYaw = waypoint.yawAngleToCamera(camera.level(), mainCamera, entity -> partialTick);
                 if (!Double.isFinite(relativeYaw) || Math.abs(relativeYaw) > halfFov) return;
                 // Distant waypoints do not reliably provide a player's elevation.
-                markers.add(new Marker(playerColor(id), info, info.getProfile().name(), relativeYaw, distanceSquared, Double.NaN));
+                markers.add(new Marker(playerColor(id), info, info.getProfile().name(), relativeYaw, distanceSquared, Double.NaN, null));
             });
         }
-        markers.sort(Comparator.comparingDouble(Marker::distanceSquared).reversed());
-        return markers;
     }
 }

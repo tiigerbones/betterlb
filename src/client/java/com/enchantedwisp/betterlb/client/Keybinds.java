@@ -11,10 +11,14 @@ public final class Keybinds {
     //?} else {
     /*public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(CATEGORY_ID);
     *///?}
-    public static final KeyMapping TOGGLE = new KeyMapping("key.better-lb.toggle",
-        InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
-    public static final KeyMapping CYCLE_MODE = new KeyMapping("key.better-lb.cycle_mode",
-        InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
+    public static final KeyMapping TOGGLE = key("toggle");
+    public static final KeyMapping CYCLE_MODE = key("cycle_mode");
+    public static final KeyMapping ADD_WAYPOINT = key("add_waypoint");
+    public static final KeyMapping REMOVE_WAYPOINT = key("remove_waypoint");
+
+    private static KeyMapping key(String name) {
+        return new KeyMapping("key.better-lb." + name, InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
+    }
 
     private Keybinds() {}
 }

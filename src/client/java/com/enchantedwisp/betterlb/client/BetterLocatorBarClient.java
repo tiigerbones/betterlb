@@ -1,6 +1,8 @@
 package com.enchantedwisp.betterlb.client;
 
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
+import com.enchantedwisp.betterlb.client.core.tracking.EntityTracker;
+import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.ServerConfigPayload;
@@ -20,6 +22,12 @@ public final class BetterLocatorBarClient {
     public static void init() {
         BetterLocatorBarCommon.LOGGER.info("Initializing Better Locator Bar client");
         BetterLocatorBarClientSettings.register();
+    }
+
+    public static void disconnect() {
+        WaypointStore.clear();
+        BetterLocatorBarServerConfig.clearSynced();
+        hasCompass = false;
     }
 
     public static void tick(Minecraft client) {
@@ -53,6 +61,28 @@ public final class BetterLocatorBarClient {
                 client.gui.hud.setOverlayMessage(Component.translatable("message.better-lb.save_failed"), false);
             }
         }
+        var config = BetterLocatorBarClientSettings.effective();
+        boolean loaded = config.waypointsEnabled && WaypointStore.open(client);
+        while (Keybinds.ADD_WAYPOINT.consumeClick()) {
+            client.gui.hud.setOverlayMessage(editWaypoint(client, config, loaded, true), false);
+        }
+        while (Keybinds.REMOVE_WAYPOINT.consumeClick()) {
+            client.gui.hud.setOverlayMessage(editWaypoint(client, config, loaded, false), false);
+        }
+    }
+
+    private static Component editWaypoint(Minecraft client, BetterLocatorBarClientConfig config, boolean loaded, boolean add) {
+        if (!config.waypointsEnabled) return Component.translatable("message.better-lb.waypoints_disabled");
+        if (!loaded) return Component.translatable("message.better-lb.waypoints_unavailable");
+        if (add) {
+            var point = WaypointStore.add(client.level.dimension().identifier().toString(), client.player.blockPosition());
+            if (point != null) return Component.translatable("message.better-lb.waypoint_added", point.name, point.x, point.y, point.z);
+        } else {
+            var point = EntityTracker.targetedWaypoint(client, config);
+            if (point == null) return Component.translatable("message.better-lb.waypoint_none");
+            if (WaypointStore.remove(point)) return Component.translatable("message.better-lb.waypoint_removed", point.name);
+        }
+        return Component.translatable("message.better-lb.waypoint_save_failed");
     }
 
     public static boolean canShowBar() {

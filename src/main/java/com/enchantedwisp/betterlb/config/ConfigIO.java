@@ -74,7 +74,6 @@ public final class ConfigIO {
     public static boolean save(Path file, Settings settings) {
         settings.sanitize();
         try {
-            Files.createDirectories(file.getParent());
             JsonObject previous = new JsonObject();
             if (Files.exists(file)) {
                 try {
@@ -86,22 +85,26 @@ public final class ConfigIO {
                 }
             }
 
-            String contents = format(settings, previous);
-            Path temp = Files.createTempFile(file.getParent(), file.getFileName() + ".", ".tmp");
-            try {
-                Files.writeString(temp, contents);
-                try {
-                    Files.move(temp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-                } catch (AtomicMoveNotSupportedException e) {
-                    Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
-                }
-            } finally {
-                Files.deleteIfExists(temp);
-            }
+            writeAtomically(file, format(settings, previous));
             return true;
         } catch (IOException | IllegalAccessException e) {
             LOGGER.error("Could not save {}", file, e);
             return false;
+        }
+    }
+
+    public static void writeAtomically(Path file, String contents) throws IOException {
+        Files.createDirectories(file.getParent());
+        Path temp = Files.createTempFile(file.getParent(), file.getFileName() + ".", ".tmp");
+        try {
+            Files.writeString(temp, contents);
+            try {
+                Files.move(temp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temp);
         }
     }
 

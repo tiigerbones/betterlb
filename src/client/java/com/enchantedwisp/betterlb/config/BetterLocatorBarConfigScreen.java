@@ -197,9 +197,9 @@ public final class BetterLocatorBarConfigScreen {
         configPages.add(entities);
 
         configPages.add(new SettingsPage(CLIENT, "Waypoints", "Waypoints on the bar. Only affects your game.")
-                .add(SettingOption.toggle("Enable Waypoints", "Show waypoints on the bar.",
+                .add(SettingOption.toggle("Enable Waypoints", "Show saved waypoints in this dimension. Bind Add Waypoint Here and Remove Waypoint in View in Controls. Removal selects the waypoint closest to the center of the bar.",
                         () -> config.waypointsEnabled, v -> config.waypointsEnabled = v, defaults.waypointsEnabled))
-                .add(SettingOption.toggle("Prefer Own Waypoints", "Use Better Locator Bar waypoints.\nTurn off to use Xaero's Minimap waypoints when installed.",
+                .add(SettingOption.toggle("Prefer Own Waypoints", "Local waypoints are used until Xaero's Minimap support is available.",
                         () -> config.preferOwnWaypoints, v -> config.preferOwnWaypoints = v, defaults.preferOwnWaypoints))
                 .add(SettingOption.integer("Waypoint Range (blocks)", "How far away waypoints can be.\n0 means unlimited.",
                         0, 10000, () -> config.waypointRange, v -> config.waypointRange = v, defaults.waypointRange))

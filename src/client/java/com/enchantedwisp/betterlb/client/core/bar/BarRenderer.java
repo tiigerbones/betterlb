@@ -146,7 +146,8 @@ public final class BarRenderer {
         // Reserve both arrow slots so the row stays still when a marker changes height.
         int iconSize = iconSize(config);
         int padding = config.showElevationArrows ? ARROW_SPACE : 0;
-        boolean showMarkers = config.showPlayers || config.showTamed || config.showHostile || config.showPassive;
+        boolean showMarkers = config.showPlayers || config.showTamed || config.showHostile || config.showPassive
+            || config.waypointsEnabled;
         int markerHeight = showMarkers ? iconSize + 2 * padding + BAR_GAP : 0;
         int labelHeight = (int) Math.ceil(client.font.lineHeight * LABEL_SCALE);
         int contentHeight = markerHeight + (config.showHeading || config.showLabels ? labelHeight + 2 : 0);
@@ -217,7 +218,7 @@ public final class BarRenderer {
                 graphics.pose().popMatrix();
             }
         } else {
-            int index = config.dotsShrinkWithDistance ? dotIndex(marker.distanceSquared()) : 1;
+            int index = config.dotsShrinkWithDistance ? dotIndex(marker.distanceSquared()) : (marker.waypoint() != null ? 0 : 1);
             top = middle - DOT_SIZE / 2;
             bottom = top + DOT_SIZE;
             drawSprite(graphics, DOTS[index], x - DOT_SIZE / 2, top, DOT_SIZE, DOT_SIZE, marker.color());
