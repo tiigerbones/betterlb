@@ -18,7 +18,7 @@
       "com.enchantedwisp.betterlb.BetterLocatorBarFabric"
     ],
     "client": [
-      "com.enchantedwisp.betterlb.client.BetterLocatorBarClient"
+      "com.enchantedwisp.betterlb.client.BetterLocatorBarFabricClient"
     ],
     "fabric-datagen": [
       "com.enchantedwisp.betterlb.client.datagen.BetterLocatorBarDataGenerator"
@@ -34,6 +34,7 @@
   "accessWidener": "betterlb.ct",
   "depends": {
     "fabricloader": ">=${fabric_loader_min}",
+    "fabric-lifecycle-events-v1": "*",
     "java": ">=25",
     "minecraft": "${minecraft}"
   }

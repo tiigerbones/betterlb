@@ -2,9 +2,7 @@
   "required": true,
   "package": "com.enchantedwisp.betterlb.mixin",
   "compatibilityLevel": "${java}",
-  "mixins": [
-    "ExampleMixin"
-  ],
+  "mixins": [],
   "injectors": {
     "defaultRequire": 1
   }
