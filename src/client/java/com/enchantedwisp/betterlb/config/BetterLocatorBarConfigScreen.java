@@ -110,18 +110,25 @@ public final class BetterLocatorBarConfigScreen {
         BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.get();
         BetterLocatorBarClientConfig defaults = new BetterLocatorBarClientConfig();
 
-        SettingsPage general = new SettingsPage(CLIENT, "General", "When and where the bar is shown. Only affects your game.")
-                .add(SettingOption.toggle("Enabled", "Show the locator bar. Turn it off to hide the bar completely.",
+        SettingsPage general = new SettingsPage(CLIENT, "General", "When and where the bar is shown. Only affects your game.");
+        general.add(SettingOption.toggle("Enabled", "Show the locator bar. Turn it off to hide the bar completely.",
                         () -> config.enabled, v -> config.enabled = v, defaults.enabled))
-                .add(SettingOption.choice("Bar Style", "Use compass directions or a compact bar that appears when tracking a target.",
+                .add(SettingOption.choice("Bar Position", "Top sits at the top of the screen. Bottom sits above the hotbar, hearts and hunger. Vanilla shares the XP slot and hides when empty.\nChanging position resets offsets. Bind Cycle Bar Position in Controls to switch in game.",
+                        BetterLocatorBarClientConfig.Anchor.values(), new String[]{"Top", "Bottom", "Vanilla"},
+                        () -> config.barAnchor, position -> {
+                            config.setPosition(position);
+                            general.refreshValues();
+                        }, defaults.barAnchor))
+                .add(SettingOption.choice("Bar Style", "Top and Bottom keep this style even when no markers are visible. Vanilla always uses Compact.",
                         BetterLocatorBarClientConfig.Style.values(), new String[]{"Compass", "Compact"},
-                        () -> config.barStyle, v -> config.barStyle = v, defaults.barStyle))
-                .add(SettingOption.choice("Anchor", "Screen edge used to position the bar.",
-                        BetterLocatorBarClientConfig.Anchor.values(), new String[]{"Top", "Bottom"},
-                        () -> config.barAnchor, v -> config.barAnchor = v, defaults.barAnchor))
-                .add(SettingOption.integer("Horizontal Offset (pixels)", "Distance from the center. Negative values move the bar left.",
+                        () -> config.barAnchor == BetterLocatorBarClientConfig.Anchor.VANILLA
+                                ? BetterLocatorBarClientConfig.Style.COMPACT : config.barStyle,
+                        v -> config.barStyle = v, defaults.barStyle)
+                        .lockedWhen(() -> config.barAnchor == BetterLocatorBarClientConfig.Anchor.VANILLA,
+                                "Select Top or Bottom to change the bar style."))
+                .add(SettingOption.integer("Horizontal Offset (pixels)", "Distance from the center. Negative values move the bar left. Vanilla stays centered.",
                         -4000, 4000, () -> config.barX, v -> config.barX = v, defaults.barX))
-                .add(SettingOption.integer("Vertical Offset (pixels)", "Distance from the selected screen edge.",
+                .add(SettingOption.integer("Vertical Offset (pixels)", "Distance from the selected screen edge. Bottom keeps at least 61 pixels clear for the HUD. Vanilla stays in the XP slot.",
                         0, 4000, () -> config.barY, v -> config.barY = v, defaults.barY));
         configPages.add(general);
 

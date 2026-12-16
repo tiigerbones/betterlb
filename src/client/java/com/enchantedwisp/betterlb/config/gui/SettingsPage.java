@@ -36,6 +36,10 @@ public final class SettingsPage {
         return options;
     }
 
+    public void refreshValues() {
+        options.forEach(SettingOption::refreshSavedValue);
+    }
+
     public void reset() {
         for (SettingOption option : options) {
             if (!option.locked()) option.reset();

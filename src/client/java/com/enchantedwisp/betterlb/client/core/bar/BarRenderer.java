@@ -2,7 +2,7 @@ package com.enchantedwisp.betterlb.client.core.bar;
 
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClient;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
-import com.enchantedwisp.betterlb.client.core.tracking.PlayerTracker;
+import com.enchantedwisp.betterlb.client.core.tracking.EntityTracker;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -16,6 +16,8 @@ import net.minecraft.client.gui.GuiPipeline;
 /*import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.RenderPipelines;
 *///?}
+
+import java.util.List;
 
 public final class BarRenderer {
     public static final Identifier ID = Identifier.fromNamespaceAndPath("better-lb", "locator_bar");
@@ -34,12 +36,51 @@ public final class BarRenderer {
     private static final float LABEL_SCALE = 0.8F;
     private static final double FOCUS_DEGREES = 3.0;
     private static final String[] DIRECTIONS = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-    private static final int HEIGHT = 12;
+    private static final int HEIGHT = BarPlacement.COMPASS_HEIGHT;
     private static final float DIRECTION_SCALE = 0.7F;
-    private static final int VANILLA_HEIGHT = 5;
+    private static final int VANILLA_HEIGHT = BarPlacement.COMPACT_HEIGHT;
     private static final int ACCENT = 0xFFFFD24A;
 
+    // Reuse the markers collected when Minecraft chose the contextual slot.
+    private static List<EntityTracker.Marker> hotbarMarkers = List.of();
+
     private BarRenderer() {}
+
+    private static int iconSize(BetterLocatorBarClientConfig config) {
+        return config.showPlayers && config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
+    }
+
+    public static boolean prepareHotbar() {
+        hotbarMarkers = List.of();
+        Minecraft client = Minecraft.getInstance();
+        BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.effective();
+        if (config.barAnchor != BetterLocatorBarClientConfig.Anchor.VANILLA || !config.enabled
+                || client.player == null || client.level == null || client.gui.hud.isHidden()
+                || !BetterLocatorBarClient.canShowBar()) return false;
+
+        float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+        hotbarMarkers = EntityTracker.collect(client, config, partialTick, client.player.getViewYRot(partialTick));
+        return !hotbarMarkers.isEmpty();
+    }
+
+    public static void renderHotbarBackground(GuiGraphicsExtractor graphics) {
+        if (hotbarMarkers.isEmpty()) return;
+        var config = BetterLocatorBarClientSettings.effective();
+        var bounds = BarPlacement.of(config).bounds(graphics.guiWidth(), graphics.guiHeight(),
+            config.barWidth, markerRadius(config));
+        drawCompactBackground(graphics, bounds, config);
+    }
+
+    public static void renderHotbarMarkers(GuiGraphicsExtractor graphics) {
+        if (hotbarMarkers.isEmpty()) return;
+        var markers = hotbarMarkers;
+        hotbarMarkers = List.of();
+        drawBar(graphics, BetterLocatorBarClientSettings.effective(), markers, 0.0);
+    }
+
+    private static int markerRadius(BetterLocatorBarClientConfig config) {
+        return iconSize(config) / 2 + (config.showElevationArrows ? ARROW_SPACE : 0);
+    }
 
     //? if >=26.4 {
     public static void render(GuiGraphicsExtractor graphics) {
@@ -50,64 +91,91 @@ public final class BarRenderer {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null || client.gui.hud.isHidden()) return;
         BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.effective();
-        if (!config.enabled || !BetterLocatorBarClient.canShowBar()) return;
-        if (config.barStyle != BetterLocatorBarClientConfig.Style.COMPASS) return;
-
-        int width = Math.min(config.barWidth, graphics.guiWidth());
-        int left = Math.clamp(graphics.guiWidth() / 2 + config.barX - width / 2, 0, graphics.guiWidth() - width);
-        int center = left + width / 2;
-        int y = config.barAnchor == BetterLocatorBarClientConfig.Anchor.TOP
-            ? config.barY : graphics.guiHeight() - config.barY;
-        int top = Math.clamp(y, 0, Math.max(0, graphics.guiHeight() - HEIGHT));
-        int tint = (Math.round(config.backgroundOpacity * 255) << 24) | 0x00FFFFFF;
-        drawBackground(graphics, left, top, width, tint);
-
-        // Minecraft yaw is zero facing south. Compass bearings start at north.
+        if (config.barAnchor == BetterLocatorBarClientConfig.Anchor.VANILLA
+                || !config.enabled || !BetterLocatorBarClient.canShowBar()) return;
         float partialTick = delta.getGameTimeDeltaPartialTick(true);
         float yaw = client.player.getViewYRot(partialTick);
+        // Minecraft yaw is zero facing south. Compass bearings start at north.
         double heading = Mth.wrapDegrees((double) yaw) + 180.0;
-        drawScale(graphics, client.font, config, center, top, width, heading);
-        graphics.fill(center, top, center + 1, top + 2, ACCENT);
-        graphics.fill(center, top + HEIGHT - 2, center + 1, top + HEIGHT, ACCENT);
+        drawBar(graphics, config, EntityTracker.collect(client, config, partialTick, yaw), heading);
+    }
 
-        var players = PlayerTracker.collect(client, config, partialTick, yaw);
-        PlayerTracker.Marker focused = null;
+    private static void drawCompactBackground(GuiGraphicsExtractor graphics, BarPlacement.Bounds bounds,
+                                              BetterLocatorBarClientConfig config) {
+        int tint = (Math.round(config.backgroundOpacity * 255) << 24) | 0x00FFFFFF;
+        drawSprite(graphics, BACKGROUND, bounds.left(), bounds.top(), bounds.width(), VANILLA_HEIGHT, tint);
+        graphics.fill(bounds.center(), bounds.top() - 1, bounds.center() + 1, bounds.top() + VANILLA_HEIGHT + 1, ACCENT);
+    }
+
+    private static void drawBar(GuiGraphicsExtractor graphics, BetterLocatorBarClientConfig config,
+                                List<EntityTracker.Marker> markers, double heading) {
+        Minecraft client = Minecraft.getInstance();
+        var placement = BarPlacement.of(config);
+        boolean compact = placement.compact();
+        int radius = markerRadius(config);
+        var bounds = placement.bounds(graphics.guiWidth(), graphics.guiHeight(), config.barWidth, radius);
+        int width = bounds.width();
+        int left = bounds.left();
+        int center = bounds.center();
+        int top = bounds.top();
+
+        if (!compact) {
+            int tint = (Math.round(config.backgroundOpacity * 255) << 24) | 0x00FFFFFF;
+            drawBackground(graphics, left, top, width, tint);
+            drawScale(graphics, client.font, config, center, top, width, heading);
+            graphics.fill(center, top, center + 1, top + 2, ACCENT);
+            graphics.fill(center, top + HEIGHT - 2, center + 1, top + HEIGHT, ACCENT);
+        } else if (placement.anchor() != BetterLocatorBarClientConfig.Anchor.VANILLA) {
+            drawCompactBackground(graphics, bounds, config);
+        }
+
+        EntityTracker.Marker focused = null;
         if (config.showLabels) {
             double closest = FOCUS_DEGREES;
             // Markers are sorted farthest first, so the nearer one wins a tie.
-            for (var player : players) {
-                double angle = Math.abs(player.relativeYaw());
+            for (var marker : markers) {
+                double angle = Math.abs(marker.relativeYaw());
                 if (angle <= closest) {
                     closest = angle;
-                    focused = player;
+                    focused = marker;
                 }
             }
         }
 
-        // Reserve both arrow slots so the row stays still when a player changes height.
-        int iconSize = config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
+        // Reserve both arrow slots so the row stays still when a marker changes height.
+        int iconSize = iconSize(config);
         int padding = config.showElevationArrows ? ARROW_SPACE : 0;
-        int markerHeight = config.showPlayers ? iconSize + 2 * padding + BAR_GAP : 0;
+        boolean showMarkers = config.showPlayers || config.showTamed || config.showHostile || config.showPassive;
+        int markerHeight = showMarkers ? iconSize + 2 * padding + BAR_GAP : 0;
         int labelHeight = (int) Math.ceil(client.font.lineHeight * LABEL_SCALE);
         int contentHeight = markerHeight + (config.showHeading || config.showLabels ? labelHeight + 2 : 0);
-        boolean above = top + HEIGHT + contentHeight > graphics.guiHeight();
+        boolean above = top >= contentHeight && (placement.anchor() == BetterLocatorBarClientConfig.Anchor.BOTTOM
+            || top + HEIGHT + contentHeight > graphics.guiHeight());
         int rowTop = above ? top - markerHeight : top + HEIGHT + BAR_GAP;
-        int middle = rowTop + padding + iconSize / 2;
+        int middle = compact ? top + VANILLA_HEIGHT / 2 : rowTop + padding + iconSize / 2;
         int limit = Math.max(0, (width - iconSize) / 2);
-        for (var player : players) {
-            if (player != focused) drawPlayer(graphics, config, player, center, middle, width, limit);
+        for (var marker : markers) {
+            if (marker != focused) drawMarker(graphics, config, marker, center, middle, width, limit);
         }
 
         String text = null;
         if (focused != null) {
-            drawPlayer(graphics, config, focused, center, middle, width, limit);
+            drawMarker(graphics, config, focused, center, middle, width, limit);
             text = focused.label();
-        } else if (config.showHeading) {
+        } else if (!compact && config.showHeading) {
             String direction = DIRECTIONS[(int) Math.round(heading / 45) % DIRECTIONS.length];
             text = direction + " " + Math.round(heading) % 360 + "°";
         }
         if (text != null) {
             int labelY = above ? top - contentHeight : top + HEIGHT + markerHeight + 2;
+            if (placement.anchor() == BetterLocatorBarClientConfig.Anchor.VANILLA) {
+                // Keep focused labels above the level, hearts and hunger.
+                labelY = graphics.guiHeight() - BetterLocatorBarClientConfig.Anchor.BOTTOM.defaultY - labelHeight;
+            } else if (compact) {
+                int gap = radius + 2;
+                labelY = middle - gap - labelHeight;
+                if (labelY < 0) labelY = middle + gap;
+            }
             int halfText = (int) Math.ceil(client.font.width(text) * LABEL_SCALE / 2);
             int labelX = Math.clamp(center, halfText, Math.max(halfText, graphics.guiWidth() - halfText));
             graphics.pose().pushMatrix();
@@ -121,12 +189,12 @@ public final class BarRenderer {
         }
     }
 
-    private static void drawPlayer(GuiGraphicsExtractor graphics, BetterLocatorBarClientConfig config,
-                                   PlayerTracker.Marker player, int center, int middle, int width, int limit) {
-        int offset = (int) Math.round(player.relativeYaw() * width / config.fieldOfView);
+    private static void drawMarker(GuiGraphicsExtractor graphics, BetterLocatorBarClientConfig config,
+                                   EntityTracker.Marker marker, int center, int middle, int width, int limit) {
+        int offset = (int) Math.round(marker.relativeYaw() * width / config.fieldOfView);
         int x = center + Math.clamp(offset, -limit, limit);
         int top, bottom;
-        var skin = config.playerHeads && player.info() != null ? player.info().getSkin() : null;
+        var skin = config.playerHeads && marker.info() != null ? marker.info().getSkin() : null;
         if (skin != null) {
             int size = config.headSize.pixels;
             int left = x - size / 2;
@@ -143,15 +211,15 @@ public final class BarRenderer {
                 graphics.pose().popMatrix();
             }
         } else {
-            int index = config.dotsShrinkWithDistance ? dotIndex(player.distanceSquared()) : 1;
+            int index = config.dotsShrinkWithDistance ? dotIndex(marker.distanceSquared()) : 1;
             top = middle - DOT_SIZE / 2;
             bottom = top + DOT_SIZE;
-            drawSprite(graphics, DOTS[index], x - DOT_SIZE / 2, top, DOT_SIZE, DOT_SIZE, player.color());
+            drawSprite(graphics, DOTS[index], x - DOT_SIZE / 2, top, DOT_SIZE, DOT_SIZE, marker.color());
         }
         if (!config.showElevationArrows) return;
-        if (player.deltaY() >= 4) {
+        if (marker.deltaY() >= 4) {
             drawSprite(graphics, ARROW_UP, x - 3, top - ARROW_SPACE, 7, 5, 0xFFFFFFFF);
-        } else if (player.deltaY() <= -4) {
+        } else if (marker.deltaY() <= -4) {
             drawSprite(graphics, ARROW_DOWN, x - 3, bottom, 7, 5, 0xFFFFFFFF);
         }
     }

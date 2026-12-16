@@ -13,6 +13,8 @@ public final class Keybinds {
     *///?}
     public static final KeyMapping TOGGLE = new KeyMapping("key.better-lb.toggle",
         InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
+    public static final KeyMapping CYCLE_MODE = new KeyMapping("key.better-lb.cycle_mode",
+        InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     private Keybinds() {}
 }

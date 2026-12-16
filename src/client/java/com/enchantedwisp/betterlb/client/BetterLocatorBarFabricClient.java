@@ -18,6 +18,7 @@ public final class BetterLocatorBarFabricClient implements ClientModInitializer 
     public void onInitializeClient() {
         BetterLocatorBarClient.init();
         KeyMappingHelper.registerKeyMapping(Keybinds.TOGGLE);
+        KeyMappingHelper.registerKeyMapping(Keybinds.CYCLE_MODE);
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, BarRenderer.ID, BarRenderer::render);
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
             (payload, context) -> BetterLocatorBarClient.onServerConfig(payload));

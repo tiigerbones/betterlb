@@ -83,7 +83,7 @@ public class SettingsScreen extends Screen {
 
     private boolean applyChanges() {
         saveFailed = !saveAction.getAsBoolean();
-        pages.get(selectedPage).options().forEach(SettingOption::refreshSavedValue);
+        pages.get(selectedPage).refreshValues();
         refreshApply();
         return !saveFailed;
     }

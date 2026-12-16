@@ -3,7 +3,8 @@
   "package": "com.enchantedwisp.betterlb.client.mixin",
   "compatibilityLevel": "${java}",
   "client": [
-    "HudMixin"
+    "HudMixin",
+    "LocatorBarMixin"
   ],
   "injectors": {
     "defaultRequire": 1

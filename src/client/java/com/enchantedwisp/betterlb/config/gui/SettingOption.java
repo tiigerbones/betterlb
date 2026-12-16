@@ -46,6 +46,7 @@ public abstract class SettingOption {
     protected final String name;
     protected final String tooltip;
     private BooleanSupplier locked = () -> false;
+    private String lockReason;
     private Supplier<String> serverNote = () -> null;
     private String shownState;
 
@@ -56,7 +57,12 @@ public abstract class SettingOption {
 
     /** Greys the control out with a "Set by server" tooltip while the server decides this setting. */
     public SettingOption lockedWhen(BooleanSupplier locked) {
+        return lockedWhen(locked, "Set by server");
+    }
+
+    public SettingOption lockedWhen(BooleanSupplier locked, String reason) {
         this.locked = locked;
+        this.lockReason = reason;
         return this;
     }
 
@@ -98,7 +104,7 @@ public abstract class SettingOption {
     public Component tooltipText() {
         MutableComponent text = Component.empty();
         if (locked()) {
-            text.append(Component.literal("Set by server").withStyle(ChatFormatting.RED)).append("\n\n");
+            text.append(Component.literal(lockReason).withStyle(ChatFormatting.RED)).append("\n\n");
         }
         String note = serverNote.get();
         if (note != null) {
@@ -237,12 +243,12 @@ public abstract class SettingOption {
         }
 
         private Component label() {
-            return Component.literal(labels[getter.get().ordinal()]).withStyle(ChatFormatting.AQUA);
+            return Component.literal(labels[getter.get().ordinal()]).withStyle(locked() ? ChatFormatting.GRAY : ChatFormatting.AQUA);
         }
 
         @Override
         public AbstractWidget createWidget(Font font, int width) {
-            return Button.builder(label(), button -> {
+            Button choice = Button.builder(label(), button -> {
                         if (locked()) return;
                         setter.accept(values[(getter.get().ordinal() + 1) % values.length]);
                         changed();
@@ -251,6 +257,8 @@ public abstract class SettingOption {
                     .size(width, ROW_HEIGHT)
                     .tooltip(buildTooltip())
                     .build();
+            afterSave(() -> choice.setMessage(label()));
+            return choice;
         }
 
         @Override

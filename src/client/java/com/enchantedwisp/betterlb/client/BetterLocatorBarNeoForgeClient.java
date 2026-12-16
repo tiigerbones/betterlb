@@ -32,6 +32,7 @@ public final class BetterLocatorBarNeoForgeClient {
         modBus.addListener(RegisterKeyMappingsEvent.class, event -> {
             event.registerCategory(Keybinds.CATEGORY);
             event.register(Keybinds.TOGGLE);
+            event.register(Keybinds.CYCLE_MODE);
         });
         //? if >=26.4 {
         /^modBus.addListener(RegisterHudLayersEvent.class, event ->

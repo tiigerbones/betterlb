@@ -4,8 +4,15 @@ import java.util.Objects;
 
 public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public enum Anchor {
-        TOP,
-        BOTTOM
+        TOP(3),
+        BOTTOM(61),
+        VANILLA(29);
+
+        public final int defaultY;
+
+        Anchor(int defaultY) {
+            this.defaultY = defaultY;
+        }
     }
 
     public enum Style {
@@ -28,14 +35,14 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     @Comment("Show the locator bar. Turn it off to hide the bar completely, for example when a modpack includes this mod. Default: true")
     public boolean enabled = true;
 
-    @Comment("Look of the bar: COMPASS (directions, markers and labels below the bar) or COMPACT (vanilla style: markers on a thin bar, label above, only shown while something is tracked). Default: COMPASS")
+    @Comment("Style for TOP and BOTTOM: COMPASS with directions or COMPACT with markers on a thin bar. Default: COMPASS")
     public Style barStyle = Style.COMPASS;
-    @Comment("Screen edge the bar's position is measured from: TOP or BOTTOM, whichever is nearer. Set it with the placement screen. Default: TOP")
+    @Comment("Position: TOP, BOTTOM above the survival HUD or VANILLA in the XP slot. Only VANILLA hides when empty and always uses Compact. Default: TOP")
     public Anchor barAnchor = Anchor.TOP;
     @Comment("Horizontal position of the bar's centre, in GUI pixels from the middle of the screen, negative = left (-4000-4000). Default: 0")
     public int barX = 0;
-    @Comment("Distance of the bar's top edge from the anchored screen edge, in GUI pixels (0-4000). Default: 3")
-    public int barY = 3;
+    @Comment("Distance from the selected screen edge in GUI pixels (0-4000). Defaults to 3 for TOP and 61 for BOTTOM. VANILLA ignores offsets.")
+    public int barY = Anchor.TOP.defaultY;
 
     @Comment("Bar width in pixels (80-400). Default: 182")
     public int barWidth = 182;
@@ -97,6 +104,12 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     @Comment("Remove the enabled Latest Death waypoint within 3 blocks in the same dimension. Default: false")
     public boolean removeDeathWaypointOnArrival = false;
 
+    public void setPosition(Anchor position) {
+        barAnchor = position;
+        barX = 0;
+        barY = position.defaultY;
+    }
+
     @Override
     public void sanitize() {
         BetterLocatorBarClientConfig defaults = new BetterLocatorBarClientConfig();
@@ -106,7 +119,8 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
         waypointIconSize = Objects.requireNonNullElse(waypointIconSize, defaults.waypointIconSize);
 
         barX = Math.clamp(barX, -4000, 4000);
-        barY = Math.clamp(barY, 0, 4000);
+        barY = Math.clamp(barY, barAnchor == Anchor.BOTTOM ? Anchor.BOTTOM.defaultY : 0, 4000);
+        if (barAnchor == Anchor.VANILLA) setPosition(Anchor.VANILLA);
         barWidth = Math.clamp(barWidth, 80, 400);
         fieldOfView = Math.clamp(fieldOfView, 40, 360);
         backgroundOpacity = Float.isFinite(backgroundOpacity)
