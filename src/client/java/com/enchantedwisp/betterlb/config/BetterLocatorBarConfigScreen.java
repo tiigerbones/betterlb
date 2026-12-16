@@ -166,6 +166,9 @@ public final class BetterLocatorBarConfigScreen {
                 .add(SettingOption.toggle("Player Heads", "Draw player faces instead of coloured dots.",
                         () -> config.playerHeads, v -> config.playerHeads = v, defaults.playerHeads)
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
+                .add(SettingOption.toggle("Colored Outlines", "Draw a border around each player head in the player’s dot color.",
+                        () -> config.playerHeadOutlines, v -> config.playerHeadOutlines = v, defaults.playerHeadOutlines)
+                        .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
                 .add(SettingOption.integer("Player Range (blocks)", "How far away players can be, including players\nbeyond render distance.\n0 means no limit.",
                         0, 1024, () -> config.playerRange, v -> config.playerRange = v, defaults.playerRange)
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers)
@@ -181,6 +184,8 @@ public final class BetterLocatorBarConfigScreen {
                         0, 256, () -> config.tamedRange, v -> config.tamedRange = v, defaults.tamedRange))
                 .add(SettingOption.toggle("Tamed Animal Heads", "Show your tamed animals as their mob head instead of a coloured dot.\nAnimals without a head stay a dot.",
                         () -> config.tamedHeads, v -> config.tamedHeads = v, defaults.tamedHeads))
+                .add(SettingOption.toggle("Colored Outlines", "Draw a green border around your tamed animal heads.",
+                        () -> config.tamedHeadOutlines, v -> config.tamedHeadOutlines = v, defaults.tamedHeadOutlines))
                 .add(SettingOption.header("Hostile Mobs"))
                 .add(SettingOption.toggle("Show Hostile Mobs", "Show hostile mobs on the bar.",
                         () -> config.showHostile, v -> config.showHostile = v, defaults.showHostile))
@@ -188,13 +193,17 @@ public final class BetterLocatorBarConfigScreen {
                         0, 256, () -> config.hostileRange, v -> config.hostileRange = v, defaults.hostileRange))
                 .add(SettingOption.toggle("Hostile Mob Heads", "Show hostile mobs as their mob head instead of a coloured dot.\nMobs without a head stay a dot.",
                         () -> config.hostileHeads, v -> config.hostileHeads = v, defaults.hostileHeads))
+                .add(SettingOption.toggle("Colored Outlines", "Draw a red border around hostile mob heads.",
+                        () -> config.hostileHeadOutlines, v -> config.hostileHeadOutlines = v, defaults.hostileHeadOutlines))
                 .add(SettingOption.header("Passive Mobs"))
                 .add(SettingOption.toggle("Show Passive Mobs", "Show passive mobs (animals, villagers, golems, fish...) on the bar.\nYour own tamed animals use the tamed settings above.",
                         () -> config.showPassive, v -> config.showPassive = v, defaults.showPassive))
                 .add(SettingOption.integer("Passive Range (blocks)", "How far away passive mobs can be.",
                         0, 256, () -> config.passiveRange, v -> config.passiveRange = v, defaults.passiveRange))
                 .add(SettingOption.toggle("Passive Mob Heads", "Show passive mobs as their mob head instead of a coloured dot.\nMobs without a head stay a dot.",
-                        () -> config.passiveHeads, v -> config.passiveHeads = v, defaults.passiveHeads));
+                        () -> config.passiveHeads, v -> config.passiveHeads = v, defaults.passiveHeads))
+                .add(SettingOption.toggle("Colored Outlines", "Draw a yellow border around passive mob heads.",
+                        () -> config.passiveHeadOutlines, v -> config.passiveHeadOutlines = v, defaults.passiveHeadOutlines));
         configPages.add(entities);
 
         configPages.add(new SettingsPage(CLIENT, "Waypoints", "Waypoints on the bar. Only affects your game.")

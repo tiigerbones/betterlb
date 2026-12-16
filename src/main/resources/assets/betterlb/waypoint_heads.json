@@ -1,0 +1,4368 @@
+{
+  "models": {
+    "allay": {
+      "size": [32, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]}
+      ]
+    },
+    "armadillo": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [43, 10, 2, 5], "at": [0, 0], "display_size": [2.5, 5]},
+        {"uv": [47, 10, 2, 5], "at": [5.5, 0], "display_size": [2.5, 5]},
+        {"uv": [44, 17, 1, 5], "at": [1, 3]},
+        {"uv": [48, 17, 1, 5], "at": [6, 3]},
+        {"uv": [45, 17, 3, 5], "at": [2, 3], "display_size": [4, 5]}
+      ]
+    },
+    "armadillo_baby": {
+      "size": [64, 64],
+      "canvas": [6, 5],
+      "layers": [
+        {"uv": [28, 8, 2, 3], "at": [0, 0], "mirror": true},
+        {"uv": [28, 8, 2, 3], "at": [4, 0]},
+        {"uv": [22, 21, 1, 2], "at": [1, 2], "display_size": [1, 3]},
+        {"uv": [27, 21, 1, 2], "at": [4, 2], "display_size": [1, 3]},
+        {"uv": [24, 21, 2, 2], "at": [2, 2], "display_size": [2, 3]}
+      ]
+    },
+    "axolotl": {
+      "size": [64, 64],
+      "canvas": [12, 8],
+      "layers": [
+        {"uv": [3, 37, 8, 3], "at": [2, 0]},
+        {"uv": [0, 40, 3, 7], "at": [0, 1], "display_size": [2, 7]},
+        {"uv": [11, 40, 3, 7], "at": [10, 1], "display_size": [2, 7]},
+        {"uv": [5, 6, 8, 5], "at": [2, 3]}
+      ]
+    },
+    "axolotl_2": {
+      "size": [32, 32],
+      "canvas": [8, 6],
+      "layers": [
+        {"uv": [20, 8, 3, 5], "at": [7, 1], "display_size": [1, 5]},
+        {"uv": [20, 3, 3, 5], "at": [0, 1], "display_size": [1, 5]},
+        {"uv": [26, 0, 6, 3], "at": [1, 0]},
+        {"uv": [4, 12, 6, 3], "at": [1, 3]}
+      ]
+    },
+    "bat": {
+      "size": [32, 32],
+      "canvas": [8, 7],
+      "layers": [
+        {"uv": [1, 15, 3, 5], "at": [0, 0]},
+        {"uv": [8, 15, 3, 5], "at": [5, 0]},
+        {"uv": [2, 9, 4, 3], "at": [1.25, 3], "display_size": [5.5, 4]}
+      ]
+    },
+    "bat_old": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [25, 1, 3, 4], "at": [0, 0], "display_size": [3, 3]},
+        {"uv": [25, 1, 3, 4], "at": [5, 0], "display_size": [3, 3], "mirror": true},
+        {"uv": [6, 6, 6, 6], "at": [1, 2]}
+      ]
+    },
+    "bee": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [10, 10, 7, 7], "at": [0, 1], "display_size": [8, 7]},
+        {"uv": [4, 3, 2, 1], "at": [5, 0], "display_size": [2, 2]},
+        {"uv": [5, 6, 2, 1], "at": [1, 0], "display_size": [2, 2]}
+      ]
+    },
+    "bee_2": {
+      "size": [32, 32],
+      "canvas": [4, 5],
+      "layers": [
+        {"uv": [5, 5, 4, 4], "at": [0, 1]},
+        {"uv": [11, 15, 1, 1], "at": [3, 0]},
+        {"uv": [5, 15, 1, 1], "at": [0, 0]}
+      ]
+    },
+    "blaze": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 3], "at": [1, 0], "display_size": [6, 2]},
+        {"uv": [9, 11, 6, 1], "at": [1, 2]},
+        {"uv": [8, 12, 8, 4], "at": [1, 3], "display_size": [6, 3]},
+        {"uv": [2, 18, 2, 8], "at": [0, 3], "display_size": [1, 4]},
+        {"uv": [2, 18, 2, 8], "at": [7, 3], "display_size": [1, 4]},
+        {"uv": [2, 18, 2, 8], "at": [2, 5], "display_size": [1, 3]},
+        {"uv": [2, 18, 2, 8], "at": [5, 5], "display_size": [1, 3]}
+      ]
+    },
+    "bogged": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/skeleton/bogged_overlay.png"]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/skeleton/bogged_overlay.png"]}
+      ]
+    },
+    "breeze": {
+      "size": [32, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/breeze/breeze_eyes.png"]},
+        {"uv": [8, 28, 10, 3], "at": [0, 3], "display_size": [8, 3]},
+        {"uv": [8, 28, 10, 3], "at": [0, 3], "texture": ["minecraft:textures/entity/breeze/breeze_eyes.png"], "display_size": [8, 3]}
+      ]
+    },
+    "camel": {
+      "size": [128, 128],
+      "canvas": [12, 12],
+      "layers": [
+        {"uv": [35, 12, 7, 9], "at": [5, 8], "display_size": [7, 4]},
+        {"uv": [35, 7, 7, 5], "at": [5, 1.5], "display_size": [7, 6.5]},
+        {"uv": [61, 6, 6, 5], "at": [0, 1.5], "display_size": [5, 6.5]},
+        {"uv": [50, 2, 2, 1], "at": [9, 0], "display_size": [3, 2]}
+      ]
+    },
+    "camel_3": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [10, 9, 5, 5], "at": [3, 5], "display_size": [5, 3]},
+        {"uv": [10, 5, 5, 4], "at": [3, 1]},
+        {"uv": [8, 17, 3, 4], "at": [0, 1]},
+        {"uv": [42, 2, 2, 1], "at": [6, 0]}
+      ]
+    },
+    "cat": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [2, 12, 1, 1], "at": [0.2, 0], "display_size": [1.25, 1]},
+        {"uv": [8, 12, 1, 1], "at": [3.55, 0], "display_size": [1.25, 1]},
+        {"uv": [5, 5, 5, 4], "at": [0, 1]},
+        {"uv": [2, 26, 3, 2], "at": [1, 3]}
+      ]
+    },
+    "cat_2": {
+      "size": [32, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [20, 2, 1, 1], "at": [0.2, 0], "display_size": [1.25, 1]},
+        {"uv": [26, 2, 1, 1], "at": [3.55, 0], "display_size": [1.25, 1]},
+        {"uv": [4, 4, 5, 4], "at": [0, 1]},
+        {"uv": [19, 4, 3, 2], "at": [1, 3]}
+      ]
+    },
+    "chicken": {
+      "size": [64, 32],
+      "canvas": [4, 6],
+      "layers": [
+        {"uv": [3, 3, 4, 6], "at": [0, 0]},
+        {"uv": [16, 6, 2, 2], "at": [1, 4]},
+        {"uv": [16, 2, 4, 2], "at": [0, 2]}
+      ]
+    },
+    "chicken_2": {
+      "size": [16, 16],
+      "canvas": [4, 4],
+      "layers": [
+        {"uv": [4, 4, 4, 4], "at": [0, 0]},
+        {"uv": [11, 9, 2, 1], "at": [1, 2]}
+      ]
+    },
+    "chicken_3": {
+      "size": [64, 32],
+      "canvas": [6, 7],
+      "layers": [
+        {"uv": [3, 3, 4, 6], "at": [1, 1]},
+        {"uv": [16, 6, 2, 2], "at": [2, 5]},
+        {"uv": [16, 2, 4, 2], "at": [1, 3]},
+        {"uv": [48, 4, 6, 3], "at": [0, 0]}
+      ]
+    },
+    "cod": {
+      "size": [32, 32],
+      "canvas": [12, 7],
+      "layers": [
+        {"uv": [26, 7, 4, 4], "at": [8, 1], "display_size": [4, 6]},
+        {"uv": [26, 0, 6, 1], "at": [3, 0], "display_size": [5, 1.5]},
+        {"uv": [9, 7, 7, 4], "at": [4, 1.5], "display_size": [4, 5]},
+        {"uv": [16, 3, 3, 4], "at": [1, 1.5], "display_size": [3, 5]},
+        {"uv": [3, 1, 1, 3], "at": [0, 1.5], "display_size": [1, 4]}
+      ]
+    },
+    "copper_golem": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [41, 4, 4, 4], "at": [2, 0], "display_size": [4, 1]},
+        {"uv": [39, 10, 2, 4], "at": [3, 1], "display_size": [2, 1]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2], "texture": ["minecraft:textures/entity/copper_golem/copper_golem_eyes.png"]},
+        {"uv": [58, 2, 2, 3], "at": [3, 5]}
+      ]
+    },
+    "copper_golem_exposed": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [41, 4, 4, 4], "at": [2, 0], "display_size": [4, 1]},
+        {"uv": [39, 10, 2, 4], "at": [3, 1], "display_size": [2, 1]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2], "texture": ["minecraft:textures/entity/copper_golem/copper_golem_eyes_exposed.png", "minecraft:textures/entity/copper_golem/exposed_copper_golem_eyes.png"]},
+        {"uv": [58, 2, 2, 3], "at": [3, 5]}
+      ]
+    },
+    "copper_golem_weathered": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [41, 4, 4, 4], "at": [2, 0], "display_size": [4, 1]},
+        {"uv": [39, 10, 2, 4], "at": [3, 1], "display_size": [2, 1]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2], "texture": ["minecraft:textures/entity/copper_golem/copper_golem_eyes_weathered.png", "minecraft:textures/entity/copper_golem/weathered_copper_golem_eyes.png"]},
+        {"uv": [58, 2, 2, 3], "at": [3, 5]}
+      ]
+    },
+    "copper_golem_oxidized": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [41, 4, 4, 4], "at": [2, 0], "display_size": [4, 1]},
+        {"uv": [39, 10, 2, 4], "at": [3, 1], "display_size": [2, 1]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2]},
+        {"uv": [10, 10, 8, 5], "at": [0, 2], "texture": ["minecraft:textures/entity/copper_golem/copper_golem_eyes_oxidized.png", "minecraft:textures/entity/copper_golem/oxidized_copper_golem_eyes.png"]},
+        {"uv": [58, 2, 2, 3], "at": [3, 5]}
+      ]
+    },
+    "cow": {
+      "size": [64, 64],
+      "canvas": [10, 9],
+      "layers": [
+        {"uv": [6, 6, 8, 8], "at": [1, 1]},
+        {"uv": [22, 1, 1, 3], "at": [0, 0]},
+        {"uv": [22, 1, 1, 3], "at": [9, 0]},
+        {"uv": [2, 34, 6, 3], "at": [2, 6]}
+      ]
+    },
+    "cow_2": {
+      "size": [64, 32],
+      "canvas": [10, 9],
+      "layers": [
+        {"uv": [6, 6, 8, 8], "at": [1, 1]},
+        {"uv": [22, 1, 1, 3], "at": [0, 0]},
+        {"uv": [22, 1, 1, 3], "at": [9, 0]}
+      ]
+    },
+    "cow_3": {
+      "size": [64, 64],
+      "canvas": [8, 7],
+      "layers": [
+        {"uv": [5, 30, 1, 2], "at": [0, 0]},
+        {"uv": [9, 30, 1, 2], "at": [7, 0]},
+        {"uv": [5, 23, 6, 6], "at": [1, 1]},
+        {"uv": [13, 30, 4, 3], "at": [2, 4]}
+      ]
+    },
+    "cow_4": {
+      "size": [64, 64],
+      "canvas": [14, 10],
+      "layers": [
+        {"uv": [29, 2, 4, 2], "at": [0, 2], "display_size": [3, 2]},
+        {"uv": [41, 2, 2, 2], "at": [0, 0]},
+        {"uv": [29, 2, 4, 2], "at": [11, 2], "display_size": [3, 2], "mirror": true},
+        {"uv": [41, 2, 2, 2], "at": [12, 0], "mirror": true},
+        {"uv": [6, 6, 8, 8], "at": [3, 2]},
+        {"uv": [2, 34, 6, 3], "at": [4, 7]}
+      ]
+    },
+    "cow_5": {
+      "size": [64, 64],
+      "canvas": [12, 8],
+      "layers": [
+        {"uv": [2, 42, 2, 6], "at": [0, 1], "display_size": [2, 4]},
+        {"uv": [2, 34, 2, 6], "at": [10, 1], "display_size": [2, 4]},
+        {"uv": [6, 6, 8, 8], "at": [2, 0]},
+        {"uv": [10, 34, 6, 3], "at": [3, 5]}
+      ]
+    },
+    "creaking": {
+      "size": [64, 64],
+      "canvas": [10, 13],
+      "layers": [
+        {"uv": [12, 40, 9, 14], "at": [8, 0]},
+        {"uv": [34, 12, 9, 14], "at": [-7, -1]},
+        {"uv": [6, 6, 6, 10], "at": [2, 3]},
+        {"uv": [34, 37, 6, 3], "at": [2, 0]},
+        {"uv": [6, 6, 6, 10], "at": [2, 3], "texture": ["minecraft:textures/entity/creaking/creaking_eyes.png"]}
+      ]
+    },
+    "creeper": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "dolphin": {
+      "size": [64, 64],
+      "canvas": [8, 6],
+      "layers": [
+        {"uv": [6, 17, 4, 2], "at": [0, 4], "display_size": [3, 2]},
+        {"uv": [14, 7, 5, 6], "at": [3, 0]}
+      ]
+    },
+    "dolphin_baby": {
+      "size": [64, 64],
+      "canvas": [8, 6],
+      "layers": [
+        {"uv": [4, 11, 2, 2], "at": [0, 4], "display_size": [3, 2]},
+        {"uv": [10, 4, 4, 5], "at": [3, 0], "display_size": [5, 6]}
+      ]
+    },
+    "donkey_head": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [3, 13, 1, 7], "at": [4, 0.75], "display_size": [1, 2.25], "shade": 0.8},
+        {"uv": [3, 13, 1, 7], "at": [6, 0], "display_size": [1.25, 3]},
+        {"uv": [60, 38, 2, 8], "at": [7, 3], "display_size": [1, 5]},
+        {"uv": [11, 42, 7, 4], "at": [4, 6], "display_size": [3, 2], "shade": 0.88},
+        {"uv": [13, 20, 7, 1], "at": [3, 3], "display_size": [4, 1]},
+        {"uv": [14, 21, 4, 1], "at": [3, 4]},
+        {"uv": [13, 22, 7, 3], "at": [3, 5], "display_size": [4, 2]},
+        {"uv": [9, 30, 5, 5], "at": [1, 4], "display_size": [2, 3]},
+        {"uv": [8, 30, 1, 2], "at": [0, 4], "display_size": [1, 1], "shade": 0.6},
+        {"uv": [8, 32, 1, 3], "at": [0, 5], "display_size": [1, 2]}
+      ]
+    },
+    "donkey_baby": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [25, 1, 1, 7], "at": [4, 0.75], "display_size": [1, 2.25], "shade": 0.8},
+        {"uv": [3, 1, 1, 7], "at": [6, 0], "display_size": [1.25, 3]},
+        {"uv": [38, 13, 4, 3], "at": [4, 7], "display_size": [4, 1]},
+        {"uv": [18, 9, 5, 4], "at": [3, 3]},
+        {"uv": [14, 9, 4, 4], "at": [1, 4], "display_size": [2, 3]},
+        {"uv": [13, 9, 1, 2], "at": [0, 4], "display_size": [1, 1], "shade": 0.6},
+        {"uv": [13, 11, 1, 2], "at": [0, 5]}
+      ]
+    },
+    "drowned": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie/drowned_outer_layer.png"]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie/drowned_outer_layer.png"]}
+      ]
+    },
+    "drowned_2": {
+      "size": [64, 64],
+      "canvas": [6, 6],
+      "layers": [
+        {"uv": [9, 9, 6, 6], "at": [0, 0]},
+        {"uv": [9, 9, 6, 6], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie/drowned_outer_layer_baby.png"]},
+        {"uv": [41, 9, 6, 6], "at": [0, 0]},
+        {"uv": [41, 9, 6, 6], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie/drowned_outer_layer_baby.png"]}
+      ]
+    },
+    "ender_dragon": {
+      "size": [256, 256],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [6, 6, 2, 4], "at": [12, 0], "display_size": [2.5, 3]},
+        {"uv": [6, 6, 2, 4], "at": [1.5, 0], "display_size": [2.5, 3], "mirror": true},
+        {"uv": [128, 46, 16, 16], "at": [0, 2], "display_size": [16, 14]},
+        {"uv": [128, 46, 16, 16], "at": [0, 2], "display_size": [16, 14], "texture": ["minecraft:textures/entity/enderdragon/dragon_eyes.png"]},
+        {"uv": [192, 60, 12, 5], "at": [2, 8], "display_size": [12, 4]},
+        {"uv": [192, 81, 12, 4], "at": [2, 14], "display_size": [12, 2]},
+        {"uv": [116, 4, 2, 2], "at": [10.5, 7.75], "display_size": [2.5, 2]},
+        {"uv": [116, 4, 2, 2], "at": [3, 7.75], "display_size": [2.5, 2], "mirror": true}
+      ]
+    },
+    "enderman": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 24, 8, 8], "at": [0, 0]},
+        {"uv": [8, 24, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/enderman/enderman_eyes.png"]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/enderman/enderman_eyes.png"]}
+      ]
+    },
+    "endermite": {
+      "size": [64, 32],
+      "canvas": [8, 4],
+      "layers": [
+        {"uv": [4, 2, 1, 3], "at": [0, 1]},
+        {"uv": [7, 2, 1, 3], "at": [1, 1]},
+        {"uv": [11, 10, 5, 4], "at": [2, 0], "display_size": [4, 4]},
+        {"uv": [4, 15, 1, 3], "at": [6, 1], "display_size": [1, 3], "shade": 0.85},
+        {"uv": [2, 19, 1, 2], "at": [7, 2]}
+      ]
+    },
+    "fox": {
+      "size": [48, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [9, 2, 2, 2], "at": [0, 0], "shade": 0.94},
+        {"uv": [16, 2, 2, 2], "at": [6, 0], "shade": 0.94},
+        {"uv": [7, 11, 8, 6], "at": [0, 2]},
+        {"uv": [9, 21, 4, 2], "at": [2, 6]}
+      ]
+    },
+    "fox_2": {
+      "size": [32, 32],
+      "canvas": [6, 7],
+      "layers": [
+        {"uv": [23, 9, 2, 2], "at": [0, 0], "shade": 0.94},
+        {"uv": [23, 12, 2, 2], "at": [4, 0], "shade": 0.94},
+        {"uv": [5, 5, 6, 5], "at": [0, 2]},
+        {"uv": [20, 22, 2, 2], "at": [2, 5]}
+      ]
+    },
+    "frog": {
+      "size": [48, 48],
+      "canvas": [8, 7],
+      "layers": [
+        {"uv": [3, 3, 3, 2], "at": [0, 0]},
+        {"uv": [3, 8, 3, 2], "at": [5, 0]},
+        {"uv": [12, 10, 7, 3], "at": [0, 4], "display_size": [8, 3]},
+        {"uv": [9, 22, 7, 3], "at": [0, 2], "display_size": [8, 3]}
+      ]
+    },
+    "frostbite": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie/frostbite_outer_layer.png"]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie/frostbite_outer_layer.png"]}
+      ]
+    },
+    "ghast": {
+      "size": [64, 32],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [16, 16, 16, 16], "at": [0, 0]}
+      ]
+    },
+    "goat": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [3, 62, 3, 2], "at": [0, 3], "display_size": [2, 2]},
+        {"uv": [3, 62, 3, 2], "at": [6, 3], "display_size": [2, 2], "mirror": true},
+        {"uv": [14, 57, 2, 7], "at": [5, 0], "display_size": [1.75, 2]},
+        {"uv": [14, 57, 2, 7], "at": [1.25, 0], "display_size": [1.75, 2]},
+        {"uv": [44, 56, 5, 7], "at": [1.25, 2], "display_size": [5.5, 6]}
+      ]
+    },
+    "goat_2": {
+      "size": [64, 64],
+      "canvas": [6, 5],
+      "layers": [
+        {"uv": [1, 13, 2, 1], "at": [0, 2], "mirror": true},
+        {"uv": [1, 13, 2, 1], "at": [4, 2]},
+        {"uv": [25, 1, 1, 2], "at": [1, 0], "mirror": true},
+        {"uv": [25, 1, 1, 2], "at": [4, 0]},
+        {"uv": [6, 6, 4, 4], "at": [1, 1]}
+      ]
+    },
+    "guardian": {
+      "size": [64, 64],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [2, 2, 2, 9], "at": [0, 0], "display_size": [3, 3]},
+        {"uv": [2, 2, 2, 9], "at": [13, 0], "display_size": [3, 3], "mirror": true},
+        {"uv": [2, 2, 2, 9], "at": [0, 13], "display_size": [3, 3], "rotation": 180},
+        {"uv": [2, 2, 2, 9], "at": [13, 13], "display_size": [3, 3], "rotation": 180, "mirror": true},
+        {"uv": [12, 40, 2, 12], "at": [0, 4], "display_size": [2, 8]},
+        {"uv": [12, 40, 2, 12], "at": [14, 4], "display_size": [2, 8]},
+        {"uv": [28, 52, 12, 2], "at": [4, 0], "display_size": [8, 2]},
+        {"uv": [28, 52, 12, 2], "at": [4, 14], "display_size": [8, 2]},
+        {"uv": [16, 16, 12, 12], "at": [2, 2]},
+        {"uv": [9, 1, 2, 2], "at": [6.25, 6.5], "display_size": [3.5, 3]}
+      ]
+    },
+    "happy_ghast": {
+      "size": [64, 64],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [16, 16, 16, 16], "at": [0, 0]}
+      ]
+    },
+    "happy_ghast_baby": {
+      "size": [64, 64],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [16, 16, 16, 16], "at": [0, 0]}
+      ]
+    },
+    "hoglin": {
+      "size": [128, 64],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [80, 1, 14, 19], "at": [2, 0], "display_size": [12, 16]},
+        {"uv": [3, 15, 2, 3], "at": [0, 8], "display_size": [2.5, 4]},
+        {"uv": [12, 15, 2, 3], "at": [13.5, 8], "display_size": [2.5, 4]}
+      ]
+    },
+    "hoglin_2": {
+      "size": [64, 64],
+      "canvas": [12, 12],
+      "layers": [
+        {"uv": [12, 0, 10, 12], "at": [1, 0]},
+        {"uv": [46, 31, 2, 3], "at": [0, 6]},
+        {"uv": [54, 31, 2, 3], "at": [10, 6]}
+      ]
+    },
+    "horse": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [22, 17, 1, 3], "at": [5, 0], "display_size": [1.25, 2]},
+        {"uv": [60, 38, 2, 10], "at": [7, 2], "display_size": [1, 6]},
+        {"uv": [11, 42, 7, 4], "at": [4, 6], "display_size": [3, 2], "shade": 0.88},
+        {"uv": [13, 20, 7, 1], "at": [3, 2], "display_size": [4, 1]},
+        {"uv": [14, 21, 4, 1], "at": [3, 3]},
+        {"uv": [13, 22, 7, 3], "at": [3, 4], "display_size": [4, 2]},
+        {"uv": [9, 30, 5, 5], "at": [1, 3], "display_size": [2, 3]},
+        {"uv": [8, 30, 1, 2], "at": [0, 3], "display_size": [1, 1], "shade": 0.6},
+        {"uv": [8, 32, 1, 3], "at": [0, 4], "display_size": [1, 2]}
+      ]
+    },
+    "horse_3": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [3, 5, 1, 3], "at": [4, 0.75], "display_size": [1, 1.25], "shade": 0.8},
+        {"uv": [3, 1, 1, 3], "at": [6, 0], "display_size": [1.25, 2]},
+        {"uv": [38, 4, 4, 3], "at": [4, 6], "display_size": [4, 2]},
+        {"uv": [18, 9, 5, 4], "at": [3, 2]},
+        {"uv": [14, 9, 4, 4], "at": [1, 3], "display_size": [2, 3]},
+        {"uv": [13, 9, 1, 2], "at": [0, 3], "display_size": [1, 1], "shade": 0.6},
+        {"uv": [13, 11, 1, 2], "at": [0, 4]}
+      ]
+    },
+    "iron_golem": {
+      "size": [128, 128],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]}
+      ]
+    },
+    "llama": {
+      "size": [128, 64],
+      "canvas": [8, 10.5],
+      "layers": [
+        {"uv": [19, 2, 3, 3], "at": [0, 0], "display_size": [2.5, 2.5]},
+        {"uv": [19, 2, 3, 3], "at": [5.5, 0], "display_size": [2.5, 2.5], "mirror": true},
+        {"uv": [6, 20, 8, 9], "at": [0, 2.5], "display_size": [8, 8]},
+        {"uv": [9, 9, 4, 4], "at": [1.75, 4.25], "display_size": [4.5, 3.5]}
+      ]
+    },
+    "llama_2": {
+      "size": [64, 64],
+      "canvas": [6, 8],
+      "layers": [
+        {"uv": [22, 6, 2, 2], "at": [4, 0]},
+        {"uv": [22, 2, 2, 2], "at": [0, 0]},
+        {"uv": [4, 4, 6, 6], "at": [0, 2]},
+        {"uv": [3, 18, 3, 3], "at": [1.25, 4], "display_size": [3.5, 3]}
+      ]
+    },
+    "trader_llama": {
+      "size": [128, 64],
+      "canvas": [10, 10.5],
+      "layers": [
+        {"uv": [19, 2, 3, 3], "at": [1, 0]},
+        {"uv": [19, 2, 3, 3], "at": [6, 0], "mirror": true},
+        {"uv": [6, 20, 8, 7], "at": [1, 3.5]},
+        {"uv": [9, 9, 4, 4], "at": [3, 5.5]},
+        {"uv": [6, 15, 8, 1], "at": [1, 3], "texture": ["minecraft:textures/entity/equipment/llama_body/trader_llama.png"], "display_size": [8, 0.5]},
+        {"uv": [2, 21, 1, 8], "at": [0, 3], "texture": ["minecraft:textures/entity/equipment/llama_body/trader_llama.png"], "display_size": [1, 7.5]},
+        {"uv": [17, 21, 1, 8], "at": [9, 3], "texture": ["minecraft:textures/entity/equipment/llama_body/trader_llama.png"], "display_size": [1, 7.5]}
+      ]
+    },
+    "trader_llama_baby": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [22, 6, 2, 2], "at": [5, 0]},
+        {"uv": [22, 2, 2, 2], "at": [1, 0]},
+        {"uv": [4, 4, 6, 6], "at": [1, 2]},
+        {"uv": [3, 18, 3, 3], "at": [2.25, 4], "display_size": [3.5, 3]},
+        {"uv": [4, 3, 6, 1], "at": [1, 1.5], "texture": ["minecraft:textures/entity/equipment/llama_body/trader_llama_baby.png"], "display_size": [6, 0.5]},
+        {"uv": [1, 5, 1, 4], "at": [0, 2], "texture": ["minecraft:textures/entity/equipment/llama_body/trader_llama_baby.png"], "display_size": [1, 6]},
+        {"uv": [12, 5, 1, 4], "at": [7, 2], "texture": ["minecraft:textures/entity/equipment/llama_body/trader_llama_baby.png"], "display_size": [1, 6]}
+      ]
+    },
+    "magma_cube": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [28, 44, 4, 4], "at": [2, 2]},
+        {"uv": [8, 8, 8, 1], "at": [0, 0]},
+        {"uv": [8, 17, 8, 1], "at": [0, 1]},
+        {"uv": [8, 26, 8, 1], "at": [0, 2]},
+        {"uv": [8, 35, 8, 1], "at": [0, 3]},
+        {"uv": [40, 8, 8, 1], "at": [0, 4]},
+        {"uv": [40, 17, 8, 1], "at": [0, 5]},
+        {"uv": [40, 26, 8, 1], "at": [0, 6]},
+        {"uv": [40, 35, 8, 1], "at": [0, 7]}
+      ]
+    },
+    "magma_cube_old": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [4, 20, 4, 4], "at": [2, 2]},
+        {"uv": [8, 8, 8, 1], "at": [0, 0]},
+        {"uv": [8, 9, 8, 1], "at": [0, 1]},
+        {"uv": [32, 18, 8, 1], "at": [0, 2]},
+        {"uv": [32, 27, 8, 1], "at": [0, 3]},
+        {"uv": [8, 12, 8, 1], "at": [0, 4]},
+        {"uv": [8, 13, 8, 1], "at": [0, 5]},
+        {"uv": [8, 14, 8, 1], "at": [0, 6]},
+        {"uv": [8, 15, 8, 1], "at": [0, 7]}
+      ]
+    },
+    "nautilus": {
+      "size": [128, 128],
+      "canvas": [25.3, 18.01],
+      "layers": [
+        {"uv": [64, 74, 4, 4], "at": [21.3, 11.99]},
+        {"uv": [24, 68, 14, 8], "at": [11.3, 9.99]},
+        {"uv": [68, 58, 4, 4], "at": [21.3, 9.99]},
+        {"uv": [68, 66, 4, 4], "at": [21.3, 14.01]},
+        {"uv": [30, 16, 16, 10], "at": [0, 0]},
+        {"uv": [34, 46, 20, 8], "at": [0, 10]}
+      ]
+    },
+    "nautilus_baby": {
+      "size": [64, 64],
+      "canvas": [12, 8],
+      "layers": [
+        {"uv": [29, 34, 2, 2], "at": [9.9, 4.99]},
+        {"uv": [12, 31, 7, 4], "at": [5, 3.99]},
+        {"uv": [31, 26, 2, 2], "at": [9.9, 3.99]},
+        {"uv": [31, 30, 2, 2], "at": [9.9, 5.99]},
+        {"uv": [14, 7, 7, 4], "at": [0, 0]},
+        {"uv": [16, 20, 9, 4], "at": [0, 4]}
+      ]
+    },
+    "panda": {
+      "size": [64, 64],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [53, 26, 5, 4], "at": [11, 0], "display_size": [5, 5], "mirror": true},
+        {"uv": [53, 26, 5, 4], "at": [0, 0], "display_size": [5, 5]},
+        {"uv": [9, 15, 13, 10], "at": [0.5, 3], "display_size": [15, 13]},
+        {"uv": [47, 18, 7, 5], "at": [4, 10], "display_size": [8, 6]}
+      ]
+    },
+    "panda_2": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [25, 1, 3, 3], "at": [0, 0]},
+        {"uv": [34, 1, 3, 3], "at": [5, 0]},
+        {"uv": [5, 5, 7, 6], "at": [1, 2], "display_size": [6, 6]},
+        {"uv": [25, 7, 4, 2], "at": [2, 6]}
+      ]
+    },
+    "parched": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "parrot": {
+      "size": [32, 32],
+      "canvas": [6, 8],
+      "layers": [
+        {"uv": [2, 22, 4, 5], "at": [0, 0], "display_size": [4, 4]},
+        {"uv": [11, 8, 1, 2], "at": [4, 4], "display_size": [1, 3]},
+        {"uv": [16, 8, 1, 2], "at": [5, 4]},
+        {"uv": [2, 4, 2, 3], "at": [1, 4], "display_size": [3, 4]},
+        {"uv": [10, 4, 4, 1], "at": [1, 3], "display_size": [5, 1]}
+      ]
+    },
+    "phantom": {
+      "size": [64, 64],
+      "canvas": [7, 4],
+      "layers": [
+        {"uv": [5, 5, 7, 3], "at": [0, 0], "display_size": [7, 4]},
+        {"uv": [5, 5, 7, 3], "at": [0, 0], "display_size": [7, 4], "texture": ["minecraft:textures/entity/phantom/phantom_eyes.png", "minecraft:textures/entity/phantom_eyes.png"]}
+      ]
+    },
+    "pig": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [17, 17, 4, 3], "at": [2, 4]}
+      ]
+    },
+    "pig_2": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [17, 17, 4, 3], "at": [2, 4]}
+      ]
+    },
+    "pig_3": {
+      "size": [32, 32],
+      "canvas": [8, 6],
+      "layers": [
+        {"uv": [6, 21, 7, 6], "at": [0, 0], "display_size": [8, 6]},
+        {"uv": [7, 28, 3, 2], "at": [2, 3], "display_size": [4, 2]}
+      ]
+    },
+    "piglin": {
+      "size": [64, 64],
+      "canvas": [12, 8],
+      "layers": [
+        {"uv": [55, 10, 1, 5], "at": [11, 2]},
+        {"uv": [43, 10, 1, 5], "at": [0, 2]},
+        {"uv": [8, 8, 10, 8], "at": [1, 0]},
+        {"uv": [32, 2, 4, 4], "at": [4, 4]},
+        {"uv": [3, 5, 1, 2], "at": [8, 6]},
+        {"uv": [3, 1, 1, 2], "at": [3, 6]}
+      ]
+    },
+    "piglin_3": {
+      "size": [64, 64],
+      "canvas": [11, 7],
+      "layers": [
+        {"uv": [4, 25, 1, 6], "at": [10, 1]},
+        {"uv": [22, 17, 1, 6], "at": [0, 1]},
+        {"uv": [7, 7, 9, 6], "at": [1, 0]},
+        {"uv": [22, 31, 3, 3], "at": [4, 3]}
+      ]
+    },
+    "pillager": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 8], "at": [0, 2], "display_size": [8, 6]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]}
+      ]
+    },
+    "polar_bear": {
+      "size": [128, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [27, 1, 2, 2], "at": [0, 0]},
+        {"uv": [27, 1, 2, 2], "at": [6, 0], "mirror": true},
+        {"uv": [7, 7, 7, 7], "at": [1, 1], "display_size": [6, 7]},
+        {"uv": [3, 47, 5, 3], "at": [2, 5], "display_size": [4, 3]}
+      ]
+    },
+    "polar_bear_2": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [21, 1, 2, 2], "at": [0, 1]},
+        {"uv": [27, 1, 2, 2], "at": [6, 1]},
+        {"uv": [4, 4, 6, 5], "at": [1, 2]},
+        {"uv": [22, 5, 4, 2], "at": [2, 5]}
+      ]
+    },
+    "pufferfish": {
+      "size": [32, 32],
+      "canvas": [12, 10],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [2, 1]},
+        {"uv": [5, 9, 2, 1], "at": [0, 2]},
+        {"uv": [17, 9, 2, 1], "at": [10, 2]},
+        {"uv": [24, 18, 7, 1], "at": [2, 0], "shade": 0.749},
+        {"uv": [15, 20, 8, 1], "at": [2, 9], "shade": 0.749},
+        {"uv": [5, 17, 1, 7], "at": [1, 1], "shade": 0.749},
+        {"uv": [1, 17, 1, 7], "at": [10, 1], "shade": 0.749}
+      ]
+    },
+    "rabbit": {
+      "size": [64, 64],
+      "canvas": [5, 7],
+      "layers": [
+        {"uv": [33, 1, 2, 5], "at": [3.3, 0.15], "display_size": [1.7, 2.5], "rotation": 9, "shade": 0.9},
+        {"uv": [27, 1, 2, 5], "at": [0, 0.15], "display_size": [1.7, 2.5], "rotation": -9, "shade": 0.9},
+        {"uv": [5, 21, 5, 5], "at": [0, 2]}
+      ]
+    },
+    "rabbit_2": {
+      "size": [64, 32],
+      "canvas": [5, 9],
+      "layers": [
+        {"uv": [53, 1, 2, 5], "at": [0, 0]},
+        {"uv": [59, 1, 2, 5], "at": [3, 0]},
+        {"uv": [37, 5, 5, 4], "at": [0, 5]},
+        {"uv": [33, 10, 1, 1], "at": [2, 6.5]}
+      ]
+    },
+    "rabbit_3": {
+      "size": [32, 32],
+      "canvas": [5, 6],
+      "layers": [
+        {"uv": [19, 1, 2, 4], "at": [0, 0.15], "display_size": [1.7, 2.5], "rotation": -9, "shade": 0.9},
+        {"uv": [25, 1, 2, 4], "at": [3.3, 0.15], "display_size": [1.7, 2.5], "rotation": 9, "shade": 0.9},
+        {"uv": [4, 4, 5, 4], "at": [0, 2]}
+      ]
+    },
+    "ravager": {
+      "size": [128, 128],
+      "canvas": [20, 25],
+      "layers": [
+        {"uv": [78, 55, 2, 6], "at": [0, 0]},
+        {"uv": [78, 65, 2, 2], "at": [0, 6]},
+        {"uv": [78, 68, 2, 2], "at": [0, 8]},
+        {"uv": [78, 72, 2, 1], "at": [0, 10]},
+        {"uv": [78, 55, 2, 6], "at": [18, 0], "mirror": true},
+        {"uv": [78, 65, 2, 2], "at": [18, 6], "mirror": true},
+        {"uv": [78, 68, 2, 2], "at": [18, 8], "mirror": true},
+        {"uv": [78, 72, 2, 1], "at": [18, 10], "mirror": true},
+        {"uv": [16, 52, 16, 3], "at": [2, 21]},
+        {"uv": [16, 16, 16, 20], "at": [2, 3]},
+        {"uv": [4, 4, 4, 8], "at": [8, 17]}
+      ]
+    },
+    "salmon": {
+      "size": [32, 32],
+      "canvas": [16, 10],
+      "layers": [
+        {"uv": [26, 16, 3, 5], "at": [10, 1], "display_size": [3.75, 8]},
+        {"uv": [29, 16, 3, 5], "at": [13.75, 1], "display_size": [2.25, 8]},
+        {"uv": [5, 4, 3, 2], "at": [4, 0], "display_size": [2, 2.5]},
+        {"uv": [4, 6, 4, 2], "at": [6, 0], "display_size": [2.5, 2.5]},
+        {"uv": [27, 3, 3, 4], "at": [0, 2.5], "display_size": [3, 5]},
+        {"uv": [11, 8, 8, 5], "at": [3, 2.5], "display_size": [3.5, 5]},
+        {"uv": [11, 21, 8, 5], "at": [6.5, 2.5], "display_size": [3.5, 5]}
+      ]
+    },
+    "sheep": {
+      "size": [64, 32],
+      "canvas": [6, 6],
+      "layers": [
+        {"uv": [8, 8, 6, 6], "at": [0, 0]}
+      ]
+    },
+    "sheep_white": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "F9FFFE"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_orange": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "F9801D"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_magenta": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "C74EBD"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_light_blue": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "3AB3DA"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_yellow": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "FED83D"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_lime": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "80C71F"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_pink": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "F38BAA"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_gray": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "474F52"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_light_gray": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "9D9D97"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_cyan": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "169C9C"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_purple": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "8932B8"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_blue": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "3C44AA"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_brown": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "835432"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_green": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "5E7C16"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_red": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "B02E26"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_black": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 6, 6, 6], "at": [0, 0], "display_size": [8, 8], "texture": ["minecraft:textures/entity/sheep/sheep_wool.png", "minecraft:textures/entity/sheep/sheep_fur.png"], "tint": "1D1D21"},
+        {"uv": [8, 8, 6, 6], "at": [1, 1]}
+      ]
+    },
+    "sheep_10": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "9D9D97"}
+      ]
+    },
+    "sheep_11": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "169C9C"}
+      ]
+    },
+    "sheep_12": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "8932B8"}
+      ]
+    },
+    "sheep_13": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "3C44AA"}
+      ]
+    },
+    "sheep_14": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "835432"}
+      ]
+    },
+    "sheep_15": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "5E7C16"}
+      ]
+    },
+    "sheep_16": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "B02E26"}
+      ]
+    },
+    "sheep_17": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "1D1D21"}
+      ]
+    },
+    "sheep_2": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "sheep_3": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "F9801D"}
+      ]
+    },
+    "sheep_4": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "C74EBD"}
+      ]
+    },
+    "sheep_5": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "3AB3DA"}
+      ]
+    },
+    "sheep_6": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "FED83D"}
+      ]
+    },
+    "sheep_7": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "80C71F"}
+      ]
+    },
+    "sheep_8": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "F38BAA"}
+      ]
+    },
+    "sheep_9": {
+      "size": [64, 32],
+      "canvas": [5, 5],
+      "layers": [
+        {"uv": [5, 5, 5, 5], "at": [0, 0]},
+        {"uv": [5, 5, 5, 5], "at": [0, 0], "texture": ["minecraft:textures/entity/sheep/sheep_wool_baby.png"], "tint": "474F52"}
+      ]
+    },
+    "shulker": {
+      "size": [64, 64],
+      "canvas": [16, 19],
+      "layers": [
+        {"uv": [16, 16, 16, 12], "at": [0, 0]},
+        {"uv": [6, 58, 6, 6], "at": [5, 9]},
+        {"uv": [16, 48, 16, 4], "at": [0, 15]}
+      ]
+    },
+    "silverfish": {
+      "size": [64, 32],
+      "canvas": [16, 8],
+      "layers": [
+        {"uv": [5, 2, 2, 2], "at": [0, 3], "display_size": [4, 4]},
+        {"uv": [6, 6, 2, 3], "at": [4, 2], "display_size": [2, 5], "shade": 0.88},
+        {"uv": [9, 12, 3, 4], "at": [6, 1], "display_size": [4, 6]},
+        {"uv": [6, 19, 3, 3], "at": [10, 2], "display_size": [2, 5], "shade": 0.88},
+        {"uv": [5, 25, 3, 2], "at": [12, 3], "display_size": [2, 4]},
+        {"uv": [15, 2, 2, 1], "at": [14, 5], "display_size": [1, 2], "shade": 0.85},
+        {"uv": [16, 6, 2, 1], "at": [15, 5], "display_size": [1, 2]}
+      ]
+    },
+    "skeleton": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "slime": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [6, 22, 6, 6], "at": [1, 1]},
+        {"uv": [34, 2, 2, 2], "at": [1, 2]},
+        {"uv": [34, 6, 2, 2], "at": [5, 2]},
+        {"uv": [33, 9, 1, 1], "at": [4, 5]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "sniffer": {
+      "size": [192, 192],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [9, 7, 1, 19], "at": [14, 0], "display_size": [2, 16]},
+        {"uv": [55, 7, 1, 19], "at": [0, 0], "display_size": [2, 16]},
+        {"uv": [19, 26, 13, 18], "at": [2, 0], "display_size": [12, 16]},
+        {"uv": [19, 54, 13, 2], "at": [2, 1.5], "display_size": [12, 2.5]},
+        {"uv": [19, 66, 13, 12], "at": [2, 4], "display_size": [12, 12]}
+      ]
+    },
+    "snifflet": {
+      "size": [128, 128],
+      "canvas": [13, 10],
+      "layers": [
+        {"uv": [107, 41, 1, 11], "at": [11.5, 0], "display_size": [1.5, 10]},
+        {"uv": [99, 41, 1, 11], "at": [0, 0], "display_size": [1.5, 10]},
+        {"uv": [77, 29, 10, 9], "at": [1.5, 0]},
+        {"uv": [72, 51, 10, 3], "at": [1.5, 1]},
+        {"uv": [72, 42, 10, 5], "at": [1.5, 4], "display_size": [10, 6]}
+      ]
+    },
+    "snow_golem": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "snow_golem_pumpkin": {
+      "size": [16, 16],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [0, 0, 16, 16], "at": [0, 0]}
+      ]
+    },
+    "spider": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [40, 12, 8, 8], "at": [0, 0]},
+        {"uv": [40, 12, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/spider/spider_eyes.png", "minecraft:textures/entity/spider_eyes.png"]}
+      ]
+    },
+    "squid": {
+      "size": [64, 32],
+      "canvas": [12, 16],
+      "layers": [
+        {"uv": [12, 12, 12, 16], "at": [0, 0]}
+      ]
+    },
+    "squid_baby": {
+      "size": [32, 32],
+      "canvas": [8, 10],
+      "layers": [
+        {"uv": [8, 8, 8, 10], "at": [0, 0]}
+      ]
+    },
+    "stray": {
+      "size": [64, 32],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]},
+        {"uv": [8, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/skeleton/stray_overlay.png"]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/skeleton/stray_overlay.png"]}
+      ]
+    },
+    "strider": {
+      "size": [64, 128],
+      "canvas": [16, 14],
+      "layers": [
+        {"uv": [16, 16, 16, 14], "at": [0, 0]}
+      ]
+    },
+    "strider_baby": {
+      "size": [32, 32],
+      "canvas": [7, 10],
+      "layers": [
+        {"uv": [0, 21, 7, 3], "at": [0, 0]},
+        {"uv": [0, 18, 7, 3], "at": [0, 0]},
+        {"uv": [0, 15, 7, 3], "at": [0, 0]},
+        {"uv": [8, 8, 7, 7], "at": [0, 3]}
+      ]
+    },
+    "sulfur_cube": {
+      "size": [128, 128],
+      "canvas": [18, 18],
+      "layers": [
+        {"uv": [16, 52, 16, 16], "at": [1, 1]},
+        {"uv": [18, 18, 18, 18], "at": [0, 0], "texture": ["minecraft:textures/entity/sulfur_cube/sulfur_cube_outer.png"]}
+      ]
+    },
+    "sulfur_cube_small": {
+      "size": [64, 64],
+      "canvas": [10, 10],
+      "layers": [
+        {"uv": [8, 28, 8, 8], "at": [1, 1]},
+        {"uv": [10, 10, 10, 10], "at": [0, 0], "texture": ["minecraft:textures/entity/sulfur_cube/sulfur_cube_outer_small.png"]}
+      ]
+    },
+    "tadpole": {
+      "size": [16, 16],
+      "canvas": [8, 4],
+      "layers": [
+        {"uv": [2, 7, 5, 2], "at": [4, 1], "display_size": [4, 2]},
+        {"uv": [0, 3, 3, 2], "at": [0, 0], "display_size": [4, 4]}
+      ]
+    },
+    "tropical_fish_betty": {
+      "size": [32, 32],
+      "canvas": [11, 14],
+      "layers": [
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "tint": "F9801D"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "tint": "F9801D"},
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_5.png"], "tint": "F9FFFE"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_5.png"], "tint": "F9FFFE"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_5.png"], "tint": "F9FFFE"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_5.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_blockfish": {
+      "size": [32, 32],
+      "canvas": [11, 14],
+      "layers": [
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "tint": "F9801D"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "tint": "F9801D"},
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_4.png"], "tint": "F9FFFE"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_4.png"], "tint": "F9FFFE"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_4.png"], "tint": "F9FFFE"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_4.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_brinely": {
+      "size": [32, 32],
+      "canvas": [10, 6],
+      "layers": [
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "tint": "F9801D"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "tint": "F9801D"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "tint": "F9801D"},
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_5.png"], "tint": "F9FFFE"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_5.png"], "tint": "F9FFFE"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_5.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_clayfish": {
+      "size": [32, 32],
+      "canvas": [11, 14],
+      "layers": [
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "tint": "F9801D"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "tint": "F9801D"},
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_6.png"], "tint": "F9FFFE"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_6.png"], "tint": "F9FFFE"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_6.png"], "tint": "F9FFFE"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_6.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_dasher": {
+      "size": [32, 32],
+      "canvas": [10, 6],
+      "layers": [
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "tint": "F9801D"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "tint": "F9801D"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "tint": "F9801D"},
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_4.png"], "tint": "F9FFFE"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_4.png"], "tint": "F9FFFE"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_4.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_flopper": {
+      "size": [32, 32],
+      "canvas": [11, 14],
+      "layers": [
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "tint": "F9801D"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "tint": "F9801D"},
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_1.png"], "tint": "F9FFFE"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_1.png"], "tint": "F9FFFE"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_1.png"], "tint": "F9FFFE"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_1.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_glitter": {
+      "size": [32, 32],
+      "canvas": [11, 14],
+      "layers": [
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "tint": "F9801D"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "tint": "F9801D"},
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_3.png"], "tint": "F9FFFE"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_3.png"], "tint": "F9FFFE"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_3.png"], "tint": "F9FFFE"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_3.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_kob": {
+      "size": [32, 32],
+      "canvas": [10, 6],
+      "layers": [
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "tint": "F9801D"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "tint": "F9801D"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "tint": "F9801D"},
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_1.png"], "tint": "F9FFFE"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_1.png"], "tint": "F9FFFE"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_1.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_snooper": {
+      "size": [32, 32],
+      "canvas": [12, 6],
+      "layers": [
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "tint": "F9801D"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "tint": "F9801D"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "tint": "F9801D"},
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_3.png"], "tint": "F9FFFE"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_3.png"], "tint": "F9FFFE"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_3.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_spotty": {
+      "size": [32, 32],
+      "canvas": [12, 6],
+      "layers": [
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "tint": "F9801D"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "tint": "F9801D"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "tint": "F9801D"},
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_6.png"], "tint": "F9FFFE"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_6.png"], "tint": "F9FFFE"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_6.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_stripey": {
+      "size": [32, 32],
+      "canvas": [11, 14],
+      "layers": [
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "tint": "F9801D"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "tint": "F9801D"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "tint": "F9801D"},
+        {"uv": [21, 21, 5, 6], "at": [6, 4], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_2.png"], "tint": "F9FFFE"},
+        {"uv": [20, 17, 6, 4], "at": [0, 0], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_2.png"], "tint": "F9FFFE"},
+        {"uv": [20, 27, 6, 4], "at": [0, 10], "mirror": true, "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_2.png"], "tint": "F9FFFE"},
+        {"uv": [8, 26, 6, 6], "at": [0, 4], "texture": ["minecraft:textures/entity/fish/tropical_b_pattern_2.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "tropical_fish_sunstreak": {
+      "size": [32, 32],
+      "canvas": [10, 6],
+      "layers": [
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "tint": "F9801D"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "tint": "F9801D"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "tint": "F9801D"},
+        {"uv": [28, 0, 4, 3], "at": [6, 2], "display_size": [4, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_2.png"], "tint": "F9FFFE"},
+        {"uv": [16, 1, 6, 3], "at": [0, 0], "display_size": [6, 2], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_2.png"], "tint": "F9FFFE"},
+        {"uv": [8, 6, 6, 3], "at": [0, 2], "display_size": [6, 4], "texture": ["minecraft:textures/entity/fish/tropical_a_pattern_2.png"], "tint": "F9FFFE"}
+      ]
+    },
+    "turtle": {
+      "size": [128, 64],
+      "canvas": [8, 5],
+      "layers": [
+        {"uv": [6, 6, 2, 5], "at": [0, 0]},
+        {"uv": [9, 6, 6, 5], "at": [2, 0], "display_size": [4, 5]},
+        {"uv": [16, 6, 2, 5], "at": [6, 0]}
+      ]
+    },
+    "turtle_baby": {
+      "size": [16, 16],
+      "canvas": [5, 3],
+      "layers": [
+        {"uv": [1, 9, 1, 3], "at": [0, 0]},
+        {"uv": [3, 9, 3, 3], "at": [1, 0]},
+        {"uv": [7, 9, 1, 3], "at": [4, 0]}
+      ]
+    },
+    "villager": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]}
+      ]
+    },
+    "villager_10": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/savanna.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/savanna.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/savanna.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/savanna.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_11": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/snow.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/snow.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/snow.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/snow.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/snow.png"], "display_size": [2, 3]}
+      ]
+    },
+    "villager_12": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/snow.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/snow.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/snow.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/snow.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_13": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/swamp.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/swamp.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/swamp.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/swamp.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/swamp.png"], "display_size": [2, 3]}
+      ]
+    },
+    "villager_14": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/swamp.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/swamp.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/swamp.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/swamp.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_15": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/taiga.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/taiga.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/taiga.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/taiga.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/taiga.png"], "display_size": [2, 3]}
+      ]
+    },
+    "villager_16": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/taiga.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/taiga.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/taiga.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/taiga.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_2": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]}
+      ]
+    },
+    "villager_3": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/desert.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/desert.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/desert.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/desert.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/desert.png"], "display_size": [2, 3]}
+      ]
+    },
+    "villager_4": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/desert.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/desert.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/desert.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/desert.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_5": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/jungle.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/jungle.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/jungle.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/jungle.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/jungle.png"], "display_size": [2, 3]}
+      ]
+    },
+    "villager_6": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/jungle.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/jungle.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/jungle.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/jungle.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_7": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/plains.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/plains.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/plains.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/plains.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/plains.png"], "display_size": [2, 3]}
+      ]
+    },
+    "villager_8": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/plains.png"]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0]},
+        {"uv": [7, 37, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/baby/plains.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/villager/baby/plains.png"]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 57, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/villager/baby/plains.png"], "display_size": [8, 1]}
+      ]
+    },
+    "villager_9": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/savanna.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/savanna.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/villager/type/savanna.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/villager/type/savanna.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/villager/type/savanna.png"], "display_size": [2, 3]}
+      ]
+    },
+    "warden": {
+      "size": [128, 128],
+      "canvas": [16, 16],
+      "layers": [
+        {"uv": [10, 42, 16, 16], "at": [0, 0]}
+      ]
+    },
+    "witch": {
+      "size": [64, 128],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [1, 1, 1, 1], "at": [4, 6]}
+      ]
+    },
+    "wither": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "wolf": {
+      "size": [64, 32],
+      "canvas": [6, 8],
+      "layers": [
+        {"uv": [17, 15, 2, 2], "at": [0, 0], "shade": 0.9},
+        {"uv": [17, 15, 2, 2], "at": [4, 0], "mirror": true, "shade": 0.9},
+        {"uv": [4, 4, 6, 6], "at": [0, 2]},
+        {"uv": [4, 14, 3, 3], "at": [1.25, 5], "display_size": [3.5, 3]}
+      ]
+    },
+    "wolf_2": {
+      "size": [32, 32],
+      "canvas": [6, 7],
+      "layers": [
+        {"uv": [1, 6, 2, 2], "at": [0, 0], "shade": 0.9},
+        {"uv": [21, 6, 2, 2], "at": [4, 0], "shade": 0.9},
+        {"uv": [5, 17, 6, 5], "at": [0, 2]},
+        {"uv": [19, 14, 3, 2], "at": [1.25, 5], "display_size": [3.5, 2]}
+      ]
+    },
+    "zombie": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 8], "at": [0, 0]},
+        {"uv": [40, 8, 8, 8], "at": [0, 0]}
+      ]
+    },
+    "zombie_2": {
+      "size": [64, 64],
+      "canvas": [6, 6],
+      "layers": [
+        {"uv": [9, 9, 6, 6], "at": [0, 0]},
+        {"uv": [41, 9, 6, 6], "at": [0, 0]}
+      ]
+    },
+    "zombie_villager": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_10": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/snow.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/snow.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/snow.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/snow.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/snow.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_11": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/snow.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/snow.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/snow.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/snow.png"], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_12": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/swamp.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/swamp.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/swamp.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/swamp.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/swamp.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_13": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/swamp.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/swamp.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/swamp.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/swamp.png"], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_14": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/taiga.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/taiga.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/taiga.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/taiga.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/taiga.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_15": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/taiga.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/taiga.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/taiga.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/taiga.png"], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_2": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/desert.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/desert.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/desert.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/desert.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/desert.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_3": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/desert.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/desert.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/desert.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/desert.png"], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_4": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/jungle.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/jungle.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/jungle.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/jungle.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/jungle.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_5": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/jungle.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/jungle.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/jungle.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/jungle.png"], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_6": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/plains.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/plains.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/plains.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/plains.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/plains.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_7": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/plains.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/plains.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/plains.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/plains.png"], "display_size": [8, 1]}
+      ]
+    },
+    "zombie_villager_8": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2]},
+        {"uv": [8, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/savanna.png"], "display_size": [8, 2]},
+        {"uv": [8, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/savanna.png"]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2]},
+        {"uv": [40, 8, 8, 4], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/type/savanna.png"], "display_size": [8, 2]},
+        {"uv": [40, 12, 8, 6], "at": [0, 2], "texture": ["minecraft:textures/entity/zombie_villager/type/savanna.png"]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "display_size": [2, 3]},
+        {"uv": [26, 2, 2, 4], "at": [3, 5], "texture": ["minecraft:textures/entity/zombie_villager/type/savanna.png"], "display_size": [2, 3]}
+      ]
+    },
+    "zombie_villager_9": {
+      "size": [64, 64],
+      "canvas": [8, 8],
+      "layers": [
+        {"uv": [7, 7, 8, 8], "at": [0, 0]},
+        {"uv": [7, 7, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/savanna.png"]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0]},
+        {"uv": [7, 38, 8, 8], "at": [0, 0], "texture": ["minecraft:textures/entity/zombie_villager/baby/savanna.png"]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6]},
+        {"uv": [24, 1, 2, 2], "at": [3, 6], "texture": ["minecraft:textures/entity/zombie_villager/baby/savanna.png"]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "display_size": [8, 1]},
+        {"uv": [12, 58, 14, 1], "at": [0, 3], "texture": ["minecraft:textures/entity/zombie_villager/baby/savanna.png"], "display_size": [8, 1]}
+      ]
+    }
+  },
+  "heads": [
+    {
+      "id": "allay",
+      "icon": "betterlb:textures/gui/mob_icons/allay.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/allay/allay.png"], "model": "allay"}
+      ]
+    },
+    {
+      "id": "armadillo",
+      "icon": "betterlb:textures/gui/mob_icons/armadillo.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/armadillo/armadillo.png", "minecraft:textures/entity/armadillo.png"], "model": "armadillo"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/armadillo_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/armadillo/armadillo_baby.png"], "model": "armadillo_baby"}
+        ]
+      }
+    },
+    {
+      "id": "axolotl",
+      "icon": "betterlb:textures/gui/mob_icons/axolotl.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/axolotl/axolotl_lucy.png"], "model": "axolotl"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/axolotl_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/axolotl/axolotl_lucy_baby.png"], "model": "axolotl_2"}
+        ]
+      },
+      "variants": {
+        "lucy": {
+          "icon": "betterlb:textures/gui/mob_icons/axolotl/lucy.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/axolotl/axolotl_lucy.png"], "model": "axolotl"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/axolotl/lucy_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/axolotl/axolotl_lucy_baby.png"], "model": "axolotl_2"}
+            ]
+          }
+        },
+        "wild": {
+          "icon": "betterlb:textures/gui/mob_icons/axolotl/wild.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/axolotl/axolotl_wild.png"], "model": "axolotl"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/axolotl/wild_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/axolotl/axolotl_wild_baby.png"], "model": "axolotl_2"}
+            ]
+          }
+        },
+        "gold": {
+          "icon": "betterlb:textures/gui/mob_icons/axolotl/gold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/axolotl/axolotl_gold.png"], "model": "axolotl"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/axolotl/gold_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/axolotl/axolotl_gold_baby.png"], "model": "axolotl_2"}
+            ]
+          }
+        },
+        "cyan": {
+          "icon": "betterlb:textures/gui/mob_icons/axolotl/cyan.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/axolotl/axolotl_cyan.png"], "model": "axolotl"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/axolotl/cyan_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/axolotl/axolotl_cyan_baby.png"], "model": "axolotl_2"}
+            ]
+          }
+        },
+        "blue": {
+          "icon": "betterlb:textures/gui/mob_icons/axolotl/blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/axolotl/axolotl_blue.png"], "model": "axolotl"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/axolotl/blue_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/axolotl/axolotl_blue_baby.png"], "model": "axolotl_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "bat",
+      "icon": "betterlb:textures/gui/mob_icons/bat.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/bat/bat.png"], "model": "bat"},
+        {"textures": ["minecraft:textures/entity/bat.png"], "model": "bat", "texture_size": [32, 32]},
+        {"textures": ["minecraft:textures/entity/bat.png"], "model": "bat_old", "texture_aspect": [1, 1]}
+      ]
+    },
+    {
+      "id": "bee",
+      "icon": "betterlb:textures/gui/mob_icons/bee.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/bee/bee.png"], "model": "bee"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/bee_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/bee/bee_baby.png"], "model": "bee_2"}
+        ]
+      }
+    },
+    {
+      "id": "blaze",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/blaze.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/blaze/blaze.png", "minecraft:textures/entity/blaze.png"], "model": "blaze"}
+      ]
+    },
+    {
+      "id": "bogged",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/bogged.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/skeleton/bogged.png"], "model": "bogged"}
+      ]
+    },
+    {
+      "id": "breeze",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/breeze.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/breeze/breeze.png"], "model": "breeze"}
+      ]
+    },
+    {
+      "id": "camel",
+      "icon": "betterlb:textures/gui/mob_icons/camel.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/camel/camel.png"], "model": "camel"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/camel_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/camel/camel_baby.png"], "model": "camel_3"}
+        ]
+      }
+    },
+    {
+      "id": "camel_husk",
+      "icon": "betterlb:textures/gui/mob_icons/camel_husk.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/camel/camel_husk.png"], "model": "camel"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/camel_husk_baby.png"
+      }
+    },
+    {
+      "id": "cat",
+      "icon": "betterlb:textures/gui/mob_icons/cat.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/cat/cat_tabby.png", "minecraft:textures/entity/cat/tabby.png"], "model": "cat"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/cat_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/cat/cat_tabby_baby.png"], "model": "cat_2"}
+        ]
+      },
+      "variants": {
+        "tabby": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/tabby.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_tabby.png", "minecraft:textures/entity/cat/tabby.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/tabby_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_tabby_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "black": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_black.png", "minecraft:textures/entity/cat/black.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/black_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_black_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "red": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/red.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_red.png", "minecraft:textures/entity/cat/red.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/red_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_red_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "siamese": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/siamese.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_siamese.png", "minecraft:textures/entity/cat/siamese.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/siamese_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_siamese_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "british_shorthair": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/british_shorthair.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_british_shorthair.png", "minecraft:textures/entity/cat/british_shorthair.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/british_shorthair_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_british_shorthair_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "calico": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/calico.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_calico.png", "minecraft:textures/entity/cat/calico.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/calico_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_calico_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "persian": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/persian.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_persian.png", "minecraft:textures/entity/cat/persian.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/persian_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_persian_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "ragdoll": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/ragdoll.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_ragdoll.png", "minecraft:textures/entity/cat/ragdoll.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/ragdoll_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_ragdoll_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_white.png", "minecraft:textures/entity/cat/white.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/white_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_white_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "jellie": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/jellie.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_jellie.png", "minecraft:textures/entity/cat/jellie.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/jellie_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_jellie_baby.png"], "model": "cat_2"}
+            ]
+          }
+        },
+        "all_black": {
+          "icon": "betterlb:textures/gui/mob_icons/cat/all_black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cat/cat_all_black.png", "minecraft:textures/entity/cat/all_black.png"], "model": "cat"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cat/all_black_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cat/cat_all_black_baby.png"], "model": "cat_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cave_spider",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/cave_spider.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/spider/cave_spider.png"], "model": "spider"}
+      ]
+    },
+    {
+      "id": "chicken",
+      "icon": "betterlb:textures/gui/mob_icons/chicken.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/chicken/chicken_temperate.png", "minecraft:textures/entity/chicken/temperate_chicken.png", "minecraft:textures/entity/chicken.png"], "model": "chicken"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/chicken_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/chicken/chicken_temperate_baby.png"], "model": "chicken_2"}
+        ]
+      },
+      "variants": {
+        "temperate": {
+          "icon": "betterlb:textures/gui/mob_icons/chicken/temperate.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/chicken/chicken_temperate.png", "minecraft:textures/entity/chicken/temperate_chicken.png"], "model": "chicken"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/chicken/temperate_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/chicken/chicken_temperate_baby.png"], "model": "chicken_2"}
+            ]
+          }
+        },
+        "warm": {
+          "icon": "betterlb:textures/gui/mob_icons/chicken/warm.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/chicken/chicken_warm.png", "minecraft:textures/entity/chicken/warm_chicken.png"], "model": "chicken"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/chicken/warm_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/chicken/chicken_warm_baby.png"], "model": "chicken_2"}
+            ]
+          }
+        },
+        "cold": {
+          "icon": "betterlb:textures/gui/mob_icons/chicken/cold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/chicken/chicken_cold.png", "minecraft:textures/entity/chicken/cold_chicken.png"], "model": "chicken_3"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/chicken/cold_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/chicken/chicken_cold_baby.png"], "model": "chicken_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "cod",
+      "icon": "betterlb:textures/gui/mob_icons/cod.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/fish/cod.png"], "model": "cod"}
+      ]
+    },
+    {
+      "id": "copper_golem",
+      "icon": "betterlb:textures/gui/mob_icons/copper_golem.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/copper_golem/copper_golem.png"], "model": "copper_golem"}
+      ],
+      "variants": {
+        "exposed": {
+          "icon": "betterlb:textures/gui/mob_icons/copper_golem/exposed.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/copper_golem/copper_golem_exposed.png", "minecraft:textures/entity/copper_golem/exposed_copper_golem.png"], "model": "copper_golem_exposed"}
+          ]
+        },
+        "weathered": {
+          "icon": "betterlb:textures/gui/mob_icons/copper_golem/weathered.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/copper_golem/copper_golem_weathered.png", "minecraft:textures/entity/copper_golem/weathered_copper_golem.png"], "model": "copper_golem_weathered"}
+          ]
+        },
+        "oxidized": {
+          "icon": "betterlb:textures/gui/mob_icons/copper_golem/oxidized.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/copper_golem/copper_golem_oxidized.png", "minecraft:textures/entity/copper_golem/oxidized_copper_golem.png"], "model": "copper_golem_oxidized"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "cow",
+      "icon": "betterlb:textures/gui/mob_icons/cow.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/cow/cow_temperate.png", "minecraft:textures/entity/cow/temperate_cow.png"], "model": "cow"},
+        {"textures": ["minecraft:textures/entity/cow/cow.png"], "model": "cow_2"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/cow_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/cow/cow_temperate_baby.png"], "model": "cow_3"}
+        ]
+      },
+      "variants": {
+        "temperate": {
+          "icon": "betterlb:textures/gui/mob_icons/cow/temperate.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cow/cow_temperate.png", "minecraft:textures/entity/cow/temperate_cow.png"], "model": "cow"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cow/temperate_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cow/cow_temperate_baby.png"], "model": "cow_3"}
+            ]
+          }
+        },
+        "warm": {
+          "icon": "betterlb:textures/gui/mob_icons/cow/warm.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cow/cow_warm.png", "minecraft:textures/entity/cow/warm_cow.png"], "model": "cow_4"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cow/warm_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cow/cow_warm_baby.png"], "model": "cow_3"}
+            ]
+          }
+        },
+        "cold": {
+          "icon": "betterlb:textures/gui/mob_icons/cow/cold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cow/cow_cold.png", "minecraft:textures/entity/cow/cold_cow.png"], "model": "cow_5"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/cow/cold_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cow/cow_cold_baby.png"], "model": "cow_3"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "creaking",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/creaking.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/creaking/creaking.png"], "model": "creaking"}
+      ]
+    },
+    {
+      "id": "creeper",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/creeper.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/creeper/creeper.png"], "model": "creeper"}
+      ]
+    },
+    {
+      "id": "dolphin",
+      "icon": "betterlb:textures/gui/mob_icons/dolphin.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/dolphin/dolphin.png", "minecraft:textures/entity/dolphin.png"], "model": "dolphin"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/dolphin_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/dolphin/dolphin_baby.png"], "model": "dolphin_baby"}
+        ]
+      }
+    },
+    {
+      "id": "donkey",
+      "icon": "betterlb:textures/gui/mob_icons/donkey.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/horse/donkey.png"], "model": "donkey_head"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/donkey_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/horse/donkey_baby.png"], "model": "donkey_baby"}
+        ]
+      }
+    },
+    {
+      "id": "drowned",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/drowned.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/zombie/drowned.png"], "model": "drowned"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/drowned_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/zombie/drowned_baby.png"], "model": "drowned_2"}
+        ]
+      }
+    },
+    {
+      "id": "elder_guardian",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/elder_guardian.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/guardian/guardian_elder.png", "minecraft:textures/entity/guardian_elder.png"], "model": "guardian"}
+      ]
+    },
+    {
+      "id": "ender_dragon",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/ender_dragon.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/enderdragon/dragon.png"], "model": "ender_dragon"}
+      ]
+    },
+    {
+      "id": "enderman",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/enderman.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/enderman/enderman.png"], "model": "enderman"}
+      ]
+    },
+    {
+      "id": "endermite",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/endermite.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/endermite/endermite.png", "minecraft:textures/entity/endermite.png"], "model": "endermite"}
+      ]
+    },
+    {
+      "id": "evoker",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/evoker.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/illager/evoker.png"], "model": "pillager"}
+      ]
+    },
+    {
+      "id": "fox",
+      "icon": "betterlb:textures/gui/mob_icons/fox.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/fox/fox.png"], "model": "fox"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/fox_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/fox/fox_baby.png"], "model": "fox_2"}
+        ]
+      },
+      "variants": {
+        "red": {
+          "icon": "betterlb:textures/gui/mob_icons/fox/red.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fox/fox.png"], "model": "fox"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/fox/red_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/fox/fox_baby.png"], "model": "fox_2"}
+            ]
+          }
+        },
+        "snow": {
+          "icon": "betterlb:textures/gui/mob_icons/fox/snow.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fox/fox_snow.png", "minecraft:textures/entity/fox/snow_fox.png"], "model": "fox"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/fox/snow_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/fox/fox_snow_baby.png"], "model": "fox_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "frog",
+      "icon": "betterlb:textures/gui/mob_icons/frog.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/frog/frog_temperate.png", "minecraft:textures/entity/frog/temperate_frog.png"], "model": "frog"}
+      ],
+      "variants": {
+        "temperate": {
+          "icon": "betterlb:textures/gui/mob_icons/frog/temperate.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/frog/frog_temperate.png", "minecraft:textures/entity/frog/temperate_frog.png"], "model": "frog"}
+          ]
+        },
+        "warm": {
+          "icon": "betterlb:textures/gui/mob_icons/frog/warm.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/frog/frog_warm.png", "minecraft:textures/entity/frog/warm_frog.png"], "model": "frog"}
+          ]
+        },
+        "cold": {
+          "icon": "betterlb:textures/gui/mob_icons/frog/cold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/frog/frog_cold.png", "minecraft:textures/entity/frog/cold_frog.png"], "model": "frog"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "frostbite",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/frostbite.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/zombie/frostbite.png"], "model": "frostbite"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/frostbite_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/zombie/frostbite_baby.png"], "model": "zombie_2"}
+        ]
+      }
+    },
+    {
+      "id": "ghast",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/ghast.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/ghast/ghast.png"], "model": "ghast"}
+      ]
+    },
+    {
+      "id": "giant",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/giant.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/zombie/zombie.png"], "model": "zombie"}
+      ]
+    },
+    {
+      "id": "glow_squid",
+      "icon": "betterlb:textures/gui/mob_icons/glow_squid.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/squid/glow_squid.png"], "model": "squid"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/glow_squid_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/squid/glow_squid_baby.png"], "model": "squid_baby"}
+        ]
+      }
+    },
+    {
+      "id": "goat",
+      "icon": "betterlb:textures/gui/mob_icons/goat.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/goat/goat.png"], "model": "goat"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/goat_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/goat/goat_baby.png"], "model": "goat_2"}
+        ]
+      }
+    },
+    {
+      "id": "guardian",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/guardian.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/guardian/guardian.png", "minecraft:textures/entity/guardian.png"], "model": "guardian"}
+      ]
+    },
+    {
+      "id": "happy_ghast",
+      "icon": "betterlb:textures/gui/mob_icons/happy_ghast.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/ghast/happy_ghast.png"], "model": "happy_ghast"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/happy_ghast_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/ghast/happy_ghast_baby.png"], "model": "happy_ghast_baby"}
+        ]
+      }
+    },
+    {
+      "id": "hoglin",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/hoglin.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/hoglin/hoglin.png"], "model": "hoglin"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/hoglin_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/hoglin/hoglin_baby.png"], "model": "hoglin_2"}
+        ]
+      }
+    },
+    {
+      "id": "horse",
+      "icon": "betterlb:textures/gui/mob_icons/horse.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/horse/horse_brown.png"], "model": "horse"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/horse_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/horse/horse_brown_baby.png"], "model": "horse_3"}
+        ]
+      },
+      "variants": {
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_white.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/white_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_white_baby.png"], "model": "horse_3"}
+            ]
+          }
+        },
+        "creamy": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/creamy.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_creamy.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/creamy_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_creamy_baby.png"], "model": "horse_3"}
+            ]
+          }
+        },
+        "chestnut": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/chestnut.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_chestnut.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/chestnut_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_chestnut_baby.png"], "model": "horse_3"}
+            ]
+          }
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_brown.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_brown_baby.png"], "model": "horse_3"}
+            ]
+          }
+        },
+        "black": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_black.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/black_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_black_baby.png"], "model": "horse_3"}
+            ]
+          }
+        },
+        "gray": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_gray.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/gray_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_gray_baby.png"], "model": "horse_3"}
+            ]
+          }
+        },
+        "dark_brown": {
+          "icon": "betterlb:textures/gui/mob_icons/horse/dark_brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/horse/horse_darkbrown.png"], "model": "horse"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/horse/dark_brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/horse/horse_darkbrown_baby.png"], "model": "horse_3"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "husk",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/husk.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/zombie/husk.png"], "model": "zombie"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/husk_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/zombie/husk_baby.png"], "model": "zombie_2"}
+        ]
+      }
+    },
+    {
+      "id": "illusioner",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/illusioner.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/illager/illusioner.png"], "model": "pillager"}
+      ]
+    },
+    {
+      "id": "iron_golem",
+      "icon": "betterlb:textures/gui/mob_icons/iron_golem.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/iron_golem/iron_golem.png"], "model": "iron_golem"}
+      ]
+    },
+    {
+      "id": "llama",
+      "icon": "betterlb:textures/gui/mob_icons/llama.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/llama/llama_creamy.png", "minecraft:textures/entity/llama/creamy.png"], "model": "llama"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/llama_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/llama/llama_creamy_baby.png"], "model": "llama_2"}
+        ]
+      },
+      "variants": {
+        "creamy": {
+          "icon": "betterlb:textures/gui/mob_icons/llama/creamy.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_creamy.png", "minecraft:textures/entity/llama/creamy.png"], "model": "llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/llama/creamy_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_creamy_baby.png"], "model": "llama_2"}
+            ]
+          }
+        },
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/llama/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_white.png", "minecraft:textures/entity/llama/white.png"], "model": "llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/llama/white_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_white_baby.png"], "model": "llama_2"}
+            ]
+          }
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/llama/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_brown.png", "minecraft:textures/entity/llama/brown.png"], "model": "llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/llama/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_brown_baby.png"], "model": "llama_2"}
+            ]
+          }
+        },
+        "gray": {
+          "icon": "betterlb:textures/gui/mob_icons/llama/gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_gray.png", "minecraft:textures/entity/llama/gray.png"], "model": "llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/llama/gray_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_gray_baby.png"], "model": "llama_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "magma_cube",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/magma_cube.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/slime/magmacube.png"], "model": "magma_cube", "texture_aspect": [1, 1]},
+        {"textures": ["minecraft:textures/entity/slime/magmacube.png"], "model": "magma_cube_old", "texture_aspect": [2, 1]}
+      ],
+      "baby": "betterlb:textures/gui/mob_icons/hostile/magma_cube_baby.png"
+    },
+    {
+      "id": "mooshroom",
+      "icon": "betterlb:textures/gui/mob_icons/mooshroom.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/cow/mooshroom_red.png", "minecraft:textures/entity/cow/red_mooshroom.png"], "model": "cow", "texture_aspect": [1, 1]},
+        {"textures": ["minecraft:textures/entity/cow/red_mooshroom.png"], "model": "cow_2", "texture_aspect": [2, 1]}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/mooshroom_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/cow/mooshroom_red_baby.png"], "model": "cow_3"}
+        ]
+      },
+      "variants": {
+        "red": {
+          "icon": "betterlb:textures/gui/mob_icons/mooshroom/red.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cow/mooshroom_red.png", "minecraft:textures/entity/cow/red_mooshroom.png"], "model": "cow", "texture_aspect": [1, 1]},
+            {"textures": ["minecraft:textures/entity/cow/red_mooshroom.png"], "model": "cow_2", "texture_aspect": [2, 1]}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/mooshroom/red_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cow/mooshroom_red_baby.png"], "model": "cow_3"}
+            ]
+          }
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/mooshroom/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/cow/mooshroom_brown.png", "minecraft:textures/entity/cow/brown_mooshroom.png"], "model": "cow", "texture_aspect": [1, 1]},
+            {"textures": ["minecraft:textures/entity/cow/brown_mooshroom.png"], "model": "cow_2", "texture_aspect": [2, 1]}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/mooshroom/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/cow/mooshroom_brown_baby.png"], "model": "cow_3"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mule",
+      "icon": "betterlb:textures/gui/mob_icons/mule.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/horse/mule.png"], "model": "donkey_head"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/mule_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/horse/mule_baby.png"], "model": "donkey_baby"}
+        ]
+      }
+    },
+    {
+      "id": "nautilus",
+      "icon": "betterlb:textures/gui/mob_icons/nautilus.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/nautilus/nautilus.png"], "model": "nautilus"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/nautilus_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/nautilus/nautilus_baby.png"], "model": "nautilus_baby"}
+        ]
+      }
+    },
+    {
+      "id": "ocelot",
+      "icon": "betterlb:textures/gui/mob_icons/ocelot.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/cat/ocelot.png"], "model": "cat"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/ocelot_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/cat/ocelot_baby.png"], "model": "cat_2"}
+        ]
+      }
+    },
+    {
+      "id": "panda",
+      "icon": "betterlb:textures/gui/mob_icons/panda.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/panda/panda.png"], "model": "panda"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/panda_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/panda/panda_baby.png"], "model": "panda_2"}
+        ]
+      },
+      "variants": {
+        "normal": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/normal.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/normal_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        },
+        "lazy": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/lazy.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda_lazy.png", "minecraft:textures/entity/panda/lazy_panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/lazy_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/lazy_panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        },
+        "worried": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/worried.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda_worried.png", "minecraft:textures/entity/panda/worried_panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/worried_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/worried_panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        },
+        "playful": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/playful.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda_playful.png", "minecraft:textures/entity/panda/playful_panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/playful_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/playful_panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda_brown.png", "minecraft:textures/entity/panda/brown_panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/brown_panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        },
+        "weak": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/weak.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda_weak.png", "minecraft:textures/entity/panda/weak_panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/weak_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/weak_panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        },
+        "aggressive": {
+          "icon": "betterlb:textures/gui/mob_icons/panda/aggressive.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/panda/panda_aggressive.png", "minecraft:textures/entity/panda/aggressive_panda.png"], "model": "panda"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/panda/aggressive_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/panda/aggressive_panda_baby.png"], "model": "panda_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "parched",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/parched.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/skeleton/parched.png"], "model": "parched"}
+      ]
+    },
+    {
+      "id": "parrot",
+      "icon": "betterlb:textures/gui/mob_icons/parrot.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/parrot/parrot_red_blue.png"], "model": "parrot"}
+      ],
+      "variants": {
+        "red_blue": {
+          "icon": "betterlb:textures/gui/mob_icons/parrot/red_blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/parrot/parrot_red_blue.png"], "model": "parrot"}
+          ]
+        },
+        "blue": {
+          "icon": "betterlb:textures/gui/mob_icons/parrot/blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/parrot/parrot_blue.png"], "model": "parrot"}
+          ]
+        },
+        "green": {
+          "icon": "betterlb:textures/gui/mob_icons/parrot/green.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/parrot/parrot_green.png"], "model": "parrot"}
+          ]
+        },
+        "yellow_blue": {
+          "icon": "betterlb:textures/gui/mob_icons/parrot/yellow_blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/parrot/parrot_yellow_blue.png"], "model": "parrot"}
+          ]
+        },
+        "gray": {
+          "icon": "betterlb:textures/gui/mob_icons/parrot/gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/parrot/parrot_grey.png"], "model": "parrot"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "phantom",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/phantom.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/phantom/phantom.png", "minecraft:textures/entity/phantom.png"], "model": "phantom"}
+      ]
+    },
+    {
+      "id": "pig",
+      "icon": "betterlb:textures/gui/mob_icons/pig.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/pig/pig_temperate.png", "minecraft:textures/entity/pig/temperate_pig.png"], "model": "pig"},
+        {"textures": ["minecraft:textures/entity/pig/pig.png"], "model": "pig_2"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/pig_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/pig/pig_temperate_baby.png"], "model": "pig_3"}
+        ]
+      },
+      "variants": {
+        "temperate": {
+          "icon": "betterlb:textures/gui/mob_icons/pig/temperate.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/pig/pig_temperate.png", "minecraft:textures/entity/pig/temperate_pig.png"], "model": "pig"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/pig/temperate_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/pig/pig_temperate_baby.png"], "model": "pig_3"}
+            ]
+          }
+        },
+        "warm": {
+          "icon": "betterlb:textures/gui/mob_icons/pig/warm.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/pig/pig_warm.png", "minecraft:textures/entity/pig/warm_pig.png"], "model": "pig"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/pig/warm_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/pig/pig_warm_baby.png"], "model": "pig_3"}
+            ]
+          }
+        },
+        "cold": {
+          "icon": "betterlb:textures/gui/mob_icons/pig/cold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/pig/pig_cold.png", "minecraft:textures/entity/pig/cold_pig.png"], "model": "pig"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/pig/cold_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/pig/pig_cold_baby.png"], "model": "pig_3"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "piglin",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/piglin.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/piglin/piglin.png"], "model": "piglin"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/piglin_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/piglin/piglin_baby.png"], "model": "piglin_3"}
+        ]
+      }
+    },
+    {
+      "id": "piglin_brute",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/piglin_brute.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/piglin/piglin_brute.png"], "model": "piglin"}
+      ]
+    },
+    {
+      "id": "pillager",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/pillager.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/illager/pillager.png"], "model": "pillager"}
+      ]
+    },
+    {
+      "id": "polar_bear",
+      "icon": "betterlb:textures/gui/mob_icons/polar_bear.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/bear/polarbear.png"], "model": "polar_bear"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/polar_bear_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/bear/polarbear_baby.png"], "model": "polar_bear_2"}
+        ]
+      }
+    },
+    {
+      "id": "pufferfish",
+      "icon": "betterlb:textures/gui/mob_icons/pufferfish.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/fish/pufferfish.png"], "model": "pufferfish"}
+      ]
+    },
+    {
+      "id": "rabbit",
+      "icon": "betterlb:textures/gui/mob_icons/rabbit.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/rabbit/rabbit_brown.png"], "model": "rabbit"},
+        {"textures": ["minecraft:textures/entity/rabbit/brown.png"], "model": "rabbit_2"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/rabbit_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/rabbit/rabbit_brown_baby.png"], "model": "rabbit_3"}
+        ]
+      },
+      "variants": {
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_brown.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/brown.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_brown_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        },
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_white.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/white.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/white_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_white_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        },
+        "black": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_black.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/black.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/black_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_black_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        },
+        "white_splotched": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/white_splotched.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_white_splotched.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/white_splotched.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/white_splotched_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_white_splotched_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        },
+        "gold": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/gold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_gold.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/gold.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/gold_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_gold_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        },
+        "salt": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/salt.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_salt.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/salt.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/salt_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_salt_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        },
+        "evil": {
+          "icon": "betterlb:textures/gui/mob_icons/rabbit/evil.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/rabbit/rabbit_caerbannog.png"], "model": "rabbit"},
+            {"textures": ["minecraft:textures/entity/rabbit/caerbannog.png"], "model": "rabbit_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/rabbit/evil_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/rabbit/rabbit_caerbannog_baby.png"], "model": "rabbit_3"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "ravager",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/ravager.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/illager/ravager.png"], "model": "ravager"}
+      ]
+    },
+    {
+      "id": "salmon",
+      "icon": "betterlb:textures/gui/mob_icons/salmon.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/fish/salmon.png"], "model": "salmon"}
+      ],
+      "variants": {
+        "small": "betterlb:textures/gui/mob_icons/salmon/small.png",
+        "medium": "betterlb:textures/gui/mob_icons/salmon/medium.png",
+        "large": "betterlb:textures/gui/mob_icons/salmon/large.png"
+      }
+    },
+    {
+      "id": "sheep",
+      "icon": "betterlb:textures/gui/mob_icons/sheep.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_white"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/sheep_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_2"}
+        ]
+      },
+      "variants": {
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_white"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/white_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_2"}
+            ]
+          }
+        },
+        "orange": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/orange.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_orange"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/orange_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_3"}
+            ]
+          }
+        },
+        "magenta": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/magenta.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_magenta"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/magenta_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_4"}
+            ]
+          }
+        },
+        "light_blue": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/light_blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_light_blue"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/light_blue_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_5"}
+            ]
+          }
+        },
+        "yellow": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/yellow.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_yellow"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/yellow_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_6"}
+            ]
+          }
+        },
+        "lime": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/lime.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_lime"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/lime_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_7"}
+            ]
+          }
+        },
+        "pink": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/pink.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_pink"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/pink_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_8"}
+            ]
+          }
+        },
+        "gray": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_gray"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/gray_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_9"}
+            ]
+          }
+        },
+        "light_gray": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/light_gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_light_gray"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/light_gray_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_10"}
+            ]
+          }
+        },
+        "cyan": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/cyan.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_cyan"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/cyan_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_11"}
+            ]
+          }
+        },
+        "purple": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/purple.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_purple"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/purple_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_12"}
+            ]
+          }
+        },
+        "blue": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_blue"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/blue_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_13"}
+            ]
+          }
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_brown"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_14"}
+            ]
+          }
+        },
+        "green": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/green.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_green"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/green_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_15"}
+            ]
+          }
+        },
+        "red": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/red.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_red"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/red_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_16"}
+            ]
+          }
+        },
+        "black": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep_black"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/sheep/black_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/sheep/sheep_baby.png"], "model": "sheep_17"}
+            ]
+          }
+        },
+        "sheared": {
+          "icon": "betterlb:textures/gui/mob_icons/sheep/sheared.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/sheep/sheep.png"], "model": "sheep"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "shulker",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/shulker.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/shulker/shulker.png"], "model": "shulker"}
+      ],
+      "variants": {
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_white.png"], "model": "shulker"}
+          ]
+        },
+        "orange": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/orange.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_orange.png"], "model": "shulker"}
+          ]
+        },
+        "magenta": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/magenta.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_magenta.png"], "model": "shulker"}
+          ]
+        },
+        "light_blue": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/light_blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_light_blue.png"], "model": "shulker"}
+          ]
+        },
+        "yellow": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/yellow.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_yellow.png"], "model": "shulker"}
+          ]
+        },
+        "lime": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/lime.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_lime.png"], "model": "shulker"}
+          ]
+        },
+        "pink": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/pink.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_pink.png"], "model": "shulker"}
+          ]
+        },
+        "gray": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_gray.png"], "model": "shulker"}
+          ]
+        },
+        "light_gray": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/light_gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_light_gray.png"], "model": "shulker"}
+          ]
+        },
+        "cyan": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/cyan.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_cyan.png"], "model": "shulker"}
+          ]
+        },
+        "purple": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/purple.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_purple.png"], "model": "shulker"}
+          ]
+        },
+        "blue": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/blue.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_blue.png"], "model": "shulker"}
+          ]
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_brown.png"], "model": "shulker"}
+          ]
+        },
+        "green": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/green.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_green.png"], "model": "shulker"}
+          ]
+        },
+        "red": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/red.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_red.png"], "model": "shulker"}
+          ]
+        },
+        "black": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/shulker/black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/shulker/shulker_black.png"], "model": "shulker"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "silverfish",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/silverfish.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/silverfish/silverfish.png", "minecraft:textures/entity/silverfish.png"], "model": "silverfish"}
+      ]
+    },
+    {
+      "id": "skeleton",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/skeleton.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/skeleton/skeleton.png"], "model": "skeleton"}
+      ]
+    },
+    {
+      "id": "skeleton_horse",
+      "icon": "betterlb:textures/gui/mob_icons/skeleton_horse.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/horse/horse_skeleton.png"], "model": "horse"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/skeleton_horse_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/horse/horse_skeleton_baby.png"], "model": "horse_3"}
+        ]
+      }
+    },
+    {
+      "id": "slime",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/slime.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/slime/slime.png"], "model": "slime"}
+      ],
+      "baby": "betterlb:textures/gui/mob_icons/hostile/slime_baby.png"
+    },
+    {
+      "id": "sniffer",
+      "icon": "betterlb:textures/gui/mob_icons/sniffer.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/sniffer/sniffer.png"], "model": "sniffer"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/sniffer_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/sniffer/snifflet.png"], "model": "snifflet"}
+        ]
+      }
+    },
+    {
+      "id": "snow_golem",
+      "icon": "betterlb:textures/gui/mob_icons/snow_golem.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/snow_golem/snow_golem.png", "minecraft:textures/entity/snow_golem.png"], "model": "snow_golem"}
+      ],
+      "variants": {
+        "pumpkin": {
+          "icon": "betterlb:textures/gui/mob_icons/snow_golem/pumpkin.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/block/carved_pumpkin.png"], "model": "snow_golem_pumpkin"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "spider",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/spider.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/spider/spider.png"], "model": "spider"}
+      ]
+    },
+    {
+      "id": "squid",
+      "icon": "betterlb:textures/gui/mob_icons/squid.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/squid/squid.png"], "model": "squid"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/squid_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/squid/squid_baby.png"], "model": "squid_baby"}
+        ]
+      }
+    },
+    {
+      "id": "stray",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/stray.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/skeleton/stray.png"], "model": "stray"}
+      ]
+    },
+    {
+      "id": "strider",
+      "icon": "betterlb:textures/gui/mob_icons/strider.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/strider/strider.png"], "model": "strider"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/strider_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/strider/strider_baby.png"], "model": "strider_baby"}
+        ]
+      },
+      "variants": {
+        "cold": {
+          "icon": "betterlb:textures/gui/mob_icons/strider/cold.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/strider/strider_cold.png"], "model": "strider"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/strider/cold_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/strider/strider_cold_baby.png"], "model": "strider_baby"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sulfur_cube",
+      "icon": "betterlb:textures/gui/mob_icons/sulfur_cube.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/sulfur_cube/sulfur_cube_inner.png"], "model": "sulfur_cube"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/sulfur_cube_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/sulfur_cube/sulfur_cube_inner_small.png"], "model": "sulfur_cube_small"}
+        ]
+      }
+    },
+    {
+      "id": "tadpole",
+      "icon": "betterlb:textures/gui/mob_icons/tadpole.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/tadpole/tadpole.png"], "model": "tadpole"}
+      ]
+    },
+    {
+      "id": "trader_llama",
+      "icon": "betterlb:textures/gui/mob_icons/trader_llama.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/llama/llama_creamy.png", "minecraft:textures/entity/llama/creamy.png"], "model": "trader_llama"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/trader_llama_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/llama/llama_creamy_baby.png"], "model": "trader_llama_baby"}
+        ]
+      },
+      "variants": {
+        "creamy": {
+          "icon": "betterlb:textures/gui/mob_icons/trader_llama/creamy.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_creamy.png", "minecraft:textures/entity/llama/creamy.png"], "model": "trader_llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/trader_llama/creamy_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_creamy_baby.png"], "model": "trader_llama_baby"}
+            ]
+          }
+        },
+        "white": {
+          "icon": "betterlb:textures/gui/mob_icons/trader_llama/white.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_white.png", "minecraft:textures/entity/llama/white.png"], "model": "trader_llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/trader_llama/white_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_white_baby.png"], "model": "trader_llama_baby"}
+            ]
+          }
+        },
+        "brown": {
+          "icon": "betterlb:textures/gui/mob_icons/trader_llama/brown.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_brown.png", "minecraft:textures/entity/llama/brown.png"], "model": "trader_llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/trader_llama/brown_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_brown_baby.png"], "model": "trader_llama_baby"}
+            ]
+          }
+        },
+        "gray": {
+          "icon": "betterlb:textures/gui/mob_icons/trader_llama/gray.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/llama/llama_gray.png", "minecraft:textures/entity/llama/gray.png"], "model": "trader_llama"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/trader_llama/gray_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/llama/llama_gray_baby.png"], "model": "trader_llama_baby"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "tropical_fish",
+      "icon": "betterlb:textures/gui/mob_icons/tropical_fish.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_kob"}
+      ],
+      "variants": {
+        "kob": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/kob.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_kob"}
+          ]
+        },
+        "sunstreak": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/sunstreak.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_sunstreak"}
+          ]
+        },
+        "snooper": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/snooper.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_snooper"}
+          ]
+        },
+        "dasher": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/dasher.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_dasher"}
+          ]
+        },
+        "brinely": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/brinely.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_brinely"}
+          ]
+        },
+        "spotty": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/spotty.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_a.png"], "model": "tropical_fish_spotty"}
+          ]
+        },
+        "flopper": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/flopper.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_b.png"], "model": "tropical_fish_flopper"}
+          ]
+        },
+        "stripey": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/stripey.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_b.png"], "model": "tropical_fish_stripey"}
+          ]
+        },
+        "glitter": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/glitter.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_b.png"], "model": "tropical_fish_glitter"}
+          ]
+        },
+        "blockfish": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/blockfish.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_b.png"], "model": "tropical_fish_blockfish"}
+          ]
+        },
+        "betty": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/betty.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_b.png"], "model": "tropical_fish_betty"}
+          ]
+        },
+        "clayfish": {
+          "icon": "betterlb:textures/gui/mob_icons/tropical_fish/clayfish.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/fish/tropical_b.png"], "model": "tropical_fish_clayfish"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "turtle",
+      "icon": "betterlb:textures/gui/mob_icons/turtle.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/turtle/turtle.png", "minecraft:textures/entity/turtle/big_sea_turtle.png"], "model": "turtle"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/turtle_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/turtle/turtle_baby.png"], "model": "turtle_baby"}
+        ]
+      }
+    },
+    {
+      "id": "vex",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/vex.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/illager/vex.png"], "model": "allay"}
+      ]
+    },
+    {
+      "id": "villager",
+      "icon": "betterlb:textures/gui/mob_icons/villager.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/villager_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_2"}
+        ]
+      },
+      "variants": {
+        "desert": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/desert.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_3"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/desert_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_4"}
+            ]
+          }
+        },
+        "jungle": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/jungle.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_5"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/jungle_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_6"}
+            ]
+          }
+        },
+        "plains": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/plains.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_7"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/plains_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_8"}
+            ]
+          }
+        },
+        "savanna": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/savanna.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_9"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/savanna_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_10"}
+            ]
+          }
+        },
+        "snow": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/snow.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_11"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/snow_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_12"}
+            ]
+          }
+        },
+        "swamp": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/swamp.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_13"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/swamp_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_14"}
+            ]
+          }
+        },
+        "taiga": {
+          "icon": "betterlb:textures/gui/mob_icons/villager/taiga.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/villager/villager.png"], "model": "villager_15"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/villager/taiga_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/villager/villager_baby.png"], "model": "villager_16"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "vindicator",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/vindicator.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/illager/vindicator.png"], "model": "pillager"}
+      ]
+    },
+    {
+      "id": "wandering_trader",
+      "icon": "betterlb:textures/gui/mob_icons/wandering_trader.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/wandering_trader/wandering_trader.png", "minecraft:textures/entity/wandering_trader.png"], "model": "villager"}
+      ]
+    },
+    {
+      "id": "warden",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/warden.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/warden/warden.png"], "model": "warden"}
+      ]
+    },
+    {
+      "id": "witch",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/witch.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/witch/witch.png", "minecraft:textures/entity/witch.png"], "model": "witch"}
+      ]
+    },
+    {
+      "id": "wither",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/wither.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/wither/wither.png"], "model": "wither"}
+      ]
+    },
+    {
+      "id": "wither_skeleton",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/wither_skeleton.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/skeleton/wither_skeleton.png"], "model": "skeleton"}
+      ]
+    },
+    {
+      "id": "wolf",
+      "icon": "betterlb:textures/gui/mob_icons/wolf.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/wolf/wolf.png"], "model": "wolf"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/wolf_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/wolf/wolf_baby.png"], "model": "wolf_2"}
+        ]
+      },
+      "variants": {
+        "pale": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/pale.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/pale_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "ashen": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/ashen.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_ashen.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/ashen_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_ashen_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "black": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/black.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_black.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/black_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_black_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "chestnut": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/chestnut.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_chestnut.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/chestnut_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_chestnut_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "rusty": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/rusty.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_rusty.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/rusty_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_rusty_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "spotted": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/spotted.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_spotted.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/spotted_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_spotted_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "snowy": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/snowy.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_snowy.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/snowy_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_snowy_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "striped": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/striped.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_striped.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/striped_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_striped_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        },
+        "woods": {
+          "icon": "betterlb:textures/gui/mob_icons/wolf/woods.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/wolf/wolf_woods.png"], "model": "wolf"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/wolf/woods_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/wolf/wolf_woods_baby.png"], "model": "wolf_2"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "zoglin",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/zoglin.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/hoglin/zoglin.png"], "model": "hoglin"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/zoglin_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/hoglin/zoglin_baby.png"], "model": "hoglin_2"}
+        ]
+      }
+    },
+    {
+      "id": "zombie",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/zombie.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/zombie/zombie.png"], "model": "zombie"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/zombie/zombie_baby.png"], "model": "zombie_2"}
+        ]
+      }
+    },
+    {
+      "id": "zombie_horse",
+      "icon": "betterlb:textures/gui/mob_icons/zombie_horse.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/horse/horse_zombie.png"], "model": "horse"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/zombie_horse_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/horse/horse_zombie_baby.png"], "model": "horse_3"}
+        ]
+      }
+    },
+    {
+      "id": "zombie_nautilus",
+      "icon": "betterlb:textures/gui/mob_icons/zombie_nautilus.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/nautilus/zombie_nautilus.png"], "model": "nautilus"}
+      ],
+      "baby": "betterlb:textures/gui/mob_icons/zombie_nautilus_baby.png",
+      "variants": {
+        "temperate": {
+          "icon": "betterlb:textures/gui/mob_icons/zombie_nautilus/temperate.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/nautilus/zombie_nautilus.png"], "model": "nautilus"}
+          ],
+          "baby": "betterlb:textures/gui/mob_icons/zombie_nautilus/temperate_baby.png"
+        },
+        "warm": {
+          "icon": "betterlb:textures/gui/mob_icons/zombie_nautilus/warm.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/nautilus/zombie_nautilus_coral.png"], "model": "nautilus"}
+          ],
+          "baby": "betterlb:textures/gui/mob_icons/zombie_nautilus/warm_baby.png"
+        }
+      }
+    },
+    {
+      "id": "zombie_villager",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "villager"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager"}
+        ]
+      },
+      "variants": {
+        "desert": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/desert.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_2"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/desert_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_3"}
+            ]
+          }
+        },
+        "jungle": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/jungle.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_4"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/jungle_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_5"}
+            ]
+          }
+        },
+        "plains": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/plains.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_6"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/plains_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_7"}
+            ]
+          }
+        },
+        "savanna": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/savanna.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_8"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/savanna_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_9"}
+            ]
+          }
+        },
+        "snow": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/snow.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_10"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/snow_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_11"}
+            ]
+          }
+        },
+        "swamp": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/swamp.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_12"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/swamp_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_13"}
+            ]
+          }
+        },
+        "taiga": {
+          "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/taiga.png",
+          "layouts": [
+            {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager.png"], "model": "zombie_villager_14"}
+          ],
+          "baby": {
+            "icon": "betterlb:textures/gui/mob_icons/hostile/zombie_villager/taiga_baby.png",
+            "layouts": [
+              {"textures": ["minecraft:textures/entity/zombie_villager/zombie_villager_baby.png"], "model": "zombie_villager_15"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "zombified_piglin",
+      "icon": "betterlb:textures/gui/mob_icons/hostile/zombified_piglin.png",
+      "layouts": [
+        {"textures": ["minecraft:textures/entity/piglin/zombified_piglin.png"], "model": "piglin"}
+      ],
+      "baby": {
+        "icon": "betterlb:textures/gui/mob_icons/hostile/zombified_piglin_baby.png",
+        "layouts": [
+          {"textures": ["minecraft:textures/entity/piglin/zombified_piglin_baby.png"], "model": "piglin_3"}
+        ]
+      }
+    }
+  ]
+}

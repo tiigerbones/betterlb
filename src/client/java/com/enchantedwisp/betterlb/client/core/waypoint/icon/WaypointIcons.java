@@ -27,6 +27,7 @@ public final class WaypointIcons {
 
     public static void reload() {
         textures = null;
+        MobHeads.reload();
         revision++;
     }
 
@@ -71,6 +72,8 @@ public final class WaypointIcons {
     public static Component label(String icon) {
         if (icon == null || icon.isEmpty()) return Component.translatable("waypoint_icon.betterlb.dot");
         if (isPlayer(icon)) return Component.translatable("waypoint_icon.betterlb.player", icon.substring(PLAYER.length()));
+        String mobName = MobHeads.nameKey(icon);
+        if (mobName != null) return Component.translatableWithFallback(mobName, icon.substring("mob:".length()));
         var id = textures().get(icon);
         if (id == null) return Component.translatable("screen.betterlb.icons.missing", icon);
         String path = id.getPath();
@@ -90,13 +93,18 @@ public final class WaypointIcons {
 
     public static boolean drawTexture(GuiGraphicsExtractor graphics, String icon, int x, int y, int size) {
         if (icon == null || icon.isEmpty()) return false;
-        var texture = textures().get(icon);
+        var texture = icon.startsWith("mob:") ? MobHeads.textureFor(icon) : textures().get(icon);
         if (texture == null) return false;
-        //? if >=26.4 {
-        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16);
-        //?} else {
-        /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16);
-        *///?}
+        drawImage(graphics, texture, x, y, size, 255);
         return true;
+    }
+
+    public static void drawImage(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int size, int alpha) {
+        int tint = (alpha << 24) | 0x00FFFFFF;
+        //? if >=26.4 {
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16, tint);
+        //?} else {
+        /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16, tint);
+        *///?}
     }
 }

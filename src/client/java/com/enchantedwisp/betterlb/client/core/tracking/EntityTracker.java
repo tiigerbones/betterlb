@@ -2,10 +2,12 @@ package com.enchantedwisp.betterlb.client.core.tracking;
 
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.MobHeads;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
@@ -26,9 +28,10 @@ public final class EntityTracker {
     private static final int TAMED_COLOR = 0xFF55DD77;
     private static final int HOSTILE_COLOR = 0xFFE04040;
     private static final int PASSIVE_COLOR = 0xFFE8D24A;
+    private static final float MIN_HEAD_ALPHA = 0.3F;
 
     public record Marker(int color, PlayerInfo info, String name, double relativeYaw, double distanceSquared,
-                         double deltaY, Waypoint waypoint) {
+                         double deltaY, Waypoint waypoint, Identifier portrait, boolean outlined, int alpha) {
         public String label() {
             if (!Double.isFinite(distanceSquared)) return name;
             return name + " (" + Math.round(Math.sqrt(distanceSquared)) + "m)";
@@ -36,6 +39,13 @@ public final class EntityTracker {
     }
 
     private EntityTracker() {}
+
+    private static int headAlpha(double distanceSquared, double rangeSquared) {
+        if (rangeSquared <= 0) return 255;
+        float t = (float) Math.sqrt(distanceSquared / rangeSquared);
+        float eased = t * t * (3F - 2F * t);
+        return Math.round(255 * (1F - (1F - MIN_HEAD_ALPHA) * eased));
+    }
 
     private static int playerColor(UUID id) {
         float hue = (id.hashCode() & 0xFFFF) / 65535F;
@@ -71,7 +81,8 @@ public final class EntityTracker {
             if (distanceSquared > limit) continue;
             double angle = relativeYaw(viewer, x, z, yaw);
             if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
-            markers.add(new Marker(0xFF000000 | point.color, null, point.name, angle, distanceSquared, point.y - viewer.y, point));
+            markers.add(new Marker(0xFF000000 | point.color, null, point.name, angle, distanceSquared,
+                point.y - viewer.y, point, null, true, 255));
         }
     }
 
@@ -98,12 +109,15 @@ public final class EntityTracker {
             if (entity == client.player || entity == camera) continue;
             double limit;
             int color;
+            boolean mobHead = false;
+            boolean outlined;
             if (entity instanceof Player player) {
                 // Reserve loaded players before filtering so a waypoint cannot bypass stealth or range.
                 if (!config.showPlayers || !seen.add(player.getUUID()) || !player.isAlive()) continue;
                 if (respectStealth && (player.isCrouching() || player.isInvisible() || player.isSpectator())) continue;
                 limit = rangeSquared;
                 color = playerColor(player.getUUID());
+                outlined = config.playerHeadOutlines;
             } else if (entity instanceof Mob mob && mob.isAlive()) {
                 // Only a confirmed owner counts. A hidden pet must not fall through to passive tracking.
                 var owner = mob instanceof OwnableEntity ownable ? ownable.getOwnerReference() : null;
@@ -111,14 +125,20 @@ public final class EntityTracker {
                     if (!config.showTamed) continue;
                     limit = config.tamedRange * config.tamedRange;
                     color = TAMED_COLOR;
+                    mobHead = config.tamedHeads;
+                    outlined = config.tamedHeadOutlines;
                 } else if (mob instanceof Enemy) {
                     if (!config.showHostile) continue;
                     limit = config.hostileRange * config.hostileRange;
                     color = HOSTILE_COLOR;
+                    mobHead = config.hostileHeads;
+                    outlined = config.hostileHeadOutlines;
                 } else {
                     if (!config.showPassive) continue;
                     limit = config.passiveRange * config.passiveRange;
                     color = PASSIVE_COLOR;
+                    mobHead = config.passiveHeads;
+                    outlined = config.passiveHeadOutlines;
                 }
             } else {
                 continue;
@@ -131,7 +151,10 @@ public final class EntityTracker {
             double relativeYaw = relativeYaw(viewer, target.x, target.z, yaw);
             if (Math.abs(relativeYaw) > halfFov) continue;
             PlayerInfo info = entity instanceof Player && config.playerHeads ? connection.getPlayerInfo(entity.getUUID()) : null;
-            markers.add(new Marker(color, info, entity.getName().getString(), relativeYaw, distanceSquared, target.y - viewer.y, null));
+            Identifier portrait = mobHead && entity instanceof Mob mob ? MobHeads.iconFor(mob) : null;
+            int alpha = portrait != null && config.headsFadeWithDistance ? headAlpha(distanceSquared, limit) : 255;
+            markers.add(new Marker(color, info, entity.getName().getString(), relativeYaw, distanceSquared,
+                target.y - viewer.y, null, portrait, outlined, alpha));
         }
 
         if (config.showPlayers && camera != null) {
@@ -148,7 +171,8 @@ public final class EntityTracker {
                 double relativeYaw = waypoint.yawAngleToCamera(camera.level(), mainCamera, entity -> partialTick);
                 if (!Double.isFinite(relativeYaw) || Math.abs(relativeYaw) > halfFov) return;
                 // Distant waypoints do not reliably provide a player's elevation.
-                markers.add(new Marker(playerColor(id), info, info.getProfile().name(), relativeYaw, distanceSquared, Double.NaN, null));
+                markers.add(new Marker(playerColor(id), info, info.getProfile().name(), relativeYaw, distanceSquared,
+                    Double.NaN, null, null, config.playerHeadOutlines, 255));
             });
         }
     }

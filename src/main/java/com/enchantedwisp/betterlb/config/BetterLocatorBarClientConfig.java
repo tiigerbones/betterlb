@@ -67,6 +67,8 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public boolean showPlayers = true;
     @Comment("Draw player faces instead of coloured dots. Default: true")
     public boolean playerHeads = true;
+    @Comment("Draw a border around each player head in the player’s dot color. Default: true")
+    public boolean playerHeadOutlines = false;
     @Comment("Player range in blocks, including players beyond render distance. 0 means no limit (0-1024). Default: 0")
     public int playerRange = 0;
 
@@ -76,18 +78,24 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public int tamedRange = 64;
     @Comment("Draw tamed animals as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: true")
     public boolean tamedHeads = true;
+    @Comment("Draw a green border around your tamed animal heads. Default: true")
+    public boolean tamedHeadOutlines = false;
     @Comment("Show hostile mobs on the bar. Default: false")
     public boolean showHostile = false;
     @Comment("Hostile mob range in blocks (0-256). Default: 24")
     public int hostileRange = 24;
     @Comment("Draw hostile mobs as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: false")
     public boolean hostileHeads = false;
+    @Comment("Draw a red border around hostile mob heads. Default: true")
+    public boolean hostileHeadOutlines = false;
     @Comment("Show passive mobs (animals, villagers, golems, fish...) on the bar. Your own tamed animals stay in their own group. Default: false")
     public boolean showPassive = false;
     @Comment("Passive mob range in blocks (0-256). Default: 24")
     public int passiveRange = 24;
     @Comment("Draw passive mobs as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: true")
     public boolean passiveHeads = true;
+    @Comment("Draw a yellow border around passive mob heads. Default: true")
+    public boolean passiveHeadOutlines = false;
 
     @Comment("Show waypoints on the bar. Default: true")
     public boolean waypointsEnabled = true;

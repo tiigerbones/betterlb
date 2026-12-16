@@ -1,5 +1,6 @@
 package com.enchantedwisp.betterlb.client.core.waypoint.screen;
 
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.MobHeads;
 import com.enchantedwisp.betterlb.client.core.waypoint.icon.WaypointIcons;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -10,16 +11,19 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 
 final class WaypointIconPickerScreen extends WaypointScreenBase {
+    private enum Tab { ICONS, MOBS, PLAYERS }
+
     private static final int CELL = 26;
     private final String current;
     private final int color;
     private final Consumer<String> onPick;
     private final List<String> items = new ArrayList<>();
-    private boolean players;
+    private Tab tab;
     private String playerName;
     private int revision;
     private int page;
@@ -34,8 +38,8 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
         this.current = current == null ? "" : current;
         this.color = color;
         this.onPick = onPick;
-        players = WaypointIcons.isPlayer(current);
-        playerName = players ? current.substring(WaypointIcons.PLAYER.length()) : "";
+        tab = WaypointIcons.isPlayer(current) ? Tab.PLAYERS : this.current.startsWith("mob:") ? Tab.MOBS : Tab.ICONS;
+        playerName = tab == Tab.PLAYERS ? current.substring(WaypointIcons.PLAYER.length()) : "";
         page = -1;
     }
 
@@ -50,15 +54,16 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
         revision = WaypointIcons.revision();
         columns = Math.clamp((width - 24) / CELL, 1, 10);
         left = (width - columns * CELL) / 2;
-        top = players ? 80 : 54;
+        top = tab == Tab.PLAYERS ? 80 : 54;
         capacity = columns * Math.max(1, (height - top - 36) / CELL);
         int center = width / 2;
-        button(tr("icons.images"), center - 128, 26, 82, b -> switchTab(false)).active = players;
-        button(tr("icons.players"), center - 41, 26, 82, b -> switchTab(true)).active = !players;
-        button(tr("icons.dot"), center + 46, 26, 82, b -> pick(""));
+        button(tr("icons.images"), center - 130, 26, 62, b -> switchTab(Tab.ICONS)).active = tab != Tab.ICONS;
+        button(tr("icons.mobs"), center - 64, 26, 62, b -> switchTab(Tab.MOBS)).active = tab != Tab.MOBS;
+        button(tr("icons.players"), center + 2, 26, 62, b -> switchTab(Tab.PLAYERS)).active = tab != Tab.PLAYERS;
+        button(tr("icons.dot"), center + 68, 26, 62, b -> pick(""));
 
         items.clear();
-        if (players) {
+        if (tab == Tab.PLAYERS) {
             var box = new EditBox(font, center - 128, 53, 190, 20, tr("icons.name"));
             box.setMaxLength(16);
             box.setHint(tr("icons.name"));
@@ -77,6 +82,9 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
                 }
             }
             items.sort(String.CASE_INSENSITIVE_ORDER);
+        } else if (tab == Tab.MOBS) {
+            items.addAll(MobHeads.available());
+            items.sort(Comparator.comparing(icon -> WaypointIcons.label(icon).getString(), String.CASE_INSENSITIVE_ORDER));
         } else {
             items.addAll(WaypointIcons.available());
         }
@@ -87,7 +95,7 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
         for (int i = 0; i < visibleCount(); i++) {
             String item = items.get(page * capacity + i);
             Component label = WaypointIcons.label(item);
-            var tooltip = players ? label : label.copy().append("\n" + item.substring("icon:".length()));
+            var tooltip = tab == Tab.PLAYERS ? label : label.copy().append("\n" + item.substring(item.indexOf(':') + 1));
             addRenderableWidget(Button.builder(Component.empty(), b -> pick(item))
                 .bounds(cellX(i) + 1, cellY(i) + 1, CELL - 2, CELL - 2)
                 .tooltip(Tooltip.create(tooltip)).build());
@@ -98,8 +106,8 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
         button(CommonComponents.GUI_CANCEL, center + 28, footer, 100, b -> onClose());
     }
 
-    private void switchTab(boolean showPlayers) {
-        players = showPlayers;
+    private void switchTab(Tab next) {
+        tab = next;
         page = -1;
         rebuildWidgets();
     }
@@ -130,7 +138,7 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
             if (icon.equalsIgnoreCase(current)) graphics.outline(x, y, CELL, CELL, 0xFFFFC860);
             WaypointIcons.drawPreview(graphics, icon, color, x + 5, y + 5);
         }
-        if (items.isEmpty()) graphics.centeredText(font, tr(players ? "icons.no_players" : "icons.empty"), width / 2, top + 8, MUTED);
+        if (items.isEmpty()) graphics.centeredText(font, tr(tab == Tab.PLAYERS ? "icons.no_players" : "icons.empty"), width / 2, top + 8, MUTED);
         graphics.centeredText(font, (page + 1) + " / " + pages, width / 2 - 75, height - 20, MUTED);
     }
 }

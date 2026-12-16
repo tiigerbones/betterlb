@@ -4,6 +4,7 @@ import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClient;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.client.core.tracking.EntityTracker;
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.MobHeads;
 import com.enchantedwisp.betterlb.client.core.waypoint.icon.WaypointIcons;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import net.minecraft.client.Minecraft;
@@ -50,7 +51,9 @@ public final class BarRenderer {
     private BarRenderer() {}
 
     private static int iconSize(BetterLocatorBarClientConfig config) {
-        int size = config.showPlayers && config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
+        boolean heads = (config.showPlayers && config.playerHeads) || (config.showTamed && config.tamedHeads)
+            || (config.showHostile && config.hostileHeads) || (config.showPassive && config.passiveHeads);
+        int size = heads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
         return config.waypointsEnabled ? Math.max(size, config.waypointIconSize.pixels + 2) : size;
     }
 
@@ -160,12 +163,11 @@ public final class BarRenderer {
         int middle = compact ? top + VANILLA_HEIGHT / 2 : rowTop + padding + iconSize / 2;
         int limit = Math.max(0, (width - iconSize) / 2);
         for (var marker : markers) {
-            if (marker != focused) drawMarker(graphics, config, marker, center, middle, width, limit);
+            drawMarker(graphics, config, marker, center, middle, width, limit);
         }
 
         String text = null;
         if (focused != null) {
-            drawMarker(graphics, config, focused, center, middle, width, limit);
             text = focused.label();
         } else if (!compact && config.showHeading) {
             String direction = DIRECTIONS[(int) Math.round(heading / 45) % DIRECTIONS.length];
@@ -194,8 +196,8 @@ public final class BarRenderer {
         }
     }
 
-    private static void drawIconOutline(GuiGraphicsExtractor graphics, int x, int y, int size, int color) {
-        int outline = (Math.round(ICON_OUTLINE_OPACITY * 255) << 24) | (color & 0x00FFFFFF);
+    private static void drawIconOutline(GuiGraphicsExtractor graphics, int x, int y, int size, int color, int alpha) {
+        int outline = (Math.round(ICON_OUTLINE_OPACITY * alpha) << 24) | (color & 0x00FFFFFF);
         graphics.outline(x - 1, y - 1, size + 2, size + 2, outline);
     }
 
@@ -207,7 +209,8 @@ public final class BarRenderer {
         int waypointSize = config.waypointIconSize.pixels;
         var skin = config.playerHeads && marker.info() != null ? marker.info().getSkin() : null;
         if (marker.waypoint() != null) skin = WaypointIcons.playerSkin(marker.waypoint().icon);
-        if (skin != null) {
+        Identifier portrait = marker.waypoint() == null ? marker.portrait() : MobHeads.textureFor(marker.waypoint().icon);
+        if (skin != null || portrait != null) {
             int size = marker.waypoint() == null ? config.headSize.pixels : waypointSize;
             int left = x - size / 2;
             int y = middle - size / 2;
@@ -217,8 +220,9 @@ public final class BarRenderer {
             graphics.pose().pushMatrix();
             try {
                 graphics.pose().translate(0.5F, 0.0F);
-                drawIconOutline(graphics, left, y, size, marker.color());
-                PlayerFaceExtractor.extractRenderState(graphics, skin, left, y, size);
+                if (marker.outlined()) drawIconOutline(graphics, left, y, size, marker.color(), marker.alpha());
+                if (skin != null) PlayerFaceExtractor.extractRenderState(graphics, skin, left, y, size);
+                else WaypointIcons.drawImage(graphics, portrait, left, y, size, marker.alpha());
             } finally {
                 graphics.pose().popMatrix();
             }
