@@ -25,6 +25,7 @@ public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
 
     private static volatile LocalConfig local;
     private static BetterLocatorBarServerConfig synced;
+    private static boolean syncUnavailable;
     private static int syncedRevision;
 
     @Override
@@ -60,17 +61,30 @@ public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
     public static boolean receive(String json) {
         try {
             synced = ConfigIO.fromJson(json, BetterLocatorBarServerConfig.class);
+            syncUnavailable = false;
             syncedRevision++;
             return true;
         } catch (JsonParseException e) {
             LOGGER.warn("Ignoring unreadable server config", e);
+            markSyncUnavailable();
             return false;
         }
     }
 
+    public static void markSyncUnavailable() {
+        if (synced != null || syncUnavailable) return;
+        syncUnavailable = true;
+        syncedRevision++;
+    }
+
+    public static boolean syncUnavailable() {
+        return syncUnavailable;
+    }
+
     public static void clearSynced() {
-        if (synced == null) return;
+        if (synced == null && !syncUnavailable) return;
         synced = null;
+        syncUnavailable = false;
         syncedRevision++;
     }
 
@@ -84,6 +98,14 @@ public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
 
     public static BetterLocatorBarServerConfig effective() {
         return synced != null ? synced : local();
+    }
+
+    public static boolean locksPlayers() {
+        return synced != null && !synced.allowPlayerTracking;
+    }
+
+    public static int syncedMaxPlayerRange() {
+        return synced == null ? 0 : synced.maxPlayerRange;
     }
 
     public void apply(BetterLocatorBarClientConfig client) {

@@ -17,14 +17,14 @@ public final class BetterLocatorBarConfigScreen {
     private static final String SERVER = "Server";
     private static final String CLIENT = "Client";
 
-    private final BetterLocatorBarServerConfig server;
+    private final BetterLocatorBarServerConfig localEdit;
     private String savedServerConfig;
 
     private BetterLocatorBarConfigScreen() {
         Minecraft mc = Minecraft.getInstance();
         boolean remote = mc.getConnection() != null && mc.getSingleplayerServer() == null;
-        server = remote ? null : ConfigIO.copy(BetterLocatorBarServerConfig.local(), BetterLocatorBarServerConfig.class);
-        if (server != null) savedServerConfig = ConfigIO.toJson(server);
+        localEdit = remote ? null : ConfigIO.copy(BetterLocatorBarServerConfig.local(), BetterLocatorBarServerConfig.class);
+        if (localEdit != null) savedServerConfig = ConfigIO.toJson(localEdit);
     }
 
     public static Screen createConfigScreen(Screen parent) {
@@ -32,23 +32,36 @@ public final class BetterLocatorBarConfigScreen {
     }
 
     private Screen create(Screen parent) {
-        List<SettingsPage> pages = new ArrayList<>();
-        addServerPages(pages);
-        addClientPages(pages);
+        List<SettingsPage> configPages = new ArrayList<>(serverPages());
+        addClientPages(configPages);
         return new SettingsScreen(parent, Component.literal("Better Locator Bar Settings"),
-                BetterLocatorBarCommon.VERSION, pages,
-                () -> BetterLocatorBarClientSettings.hasChanges() || serverChanged(), this::save);
+                BetterLocatorBarCommon.VERSION, configPages,
+                () -> BetterLocatorBarClientSettings.hasChanges() || serverChanged(), this::save) {
+            private int revision = BetterLocatorBarServerConfig.syncedRevision();
+
+            @Override
+            public void tick() {
+                super.tick();
+                if (revision == BetterLocatorBarServerConfig.syncedRevision()) return;
+                revision = BetterLocatorBarServerConfig.syncedRevision();
+                if (localEdit == null) {
+                    configPages.removeIf(page -> SERVER.equals(page.group()));
+                    configPages.addAll(0, serverPages());
+                }
+                refreshPage();
+            }
+        };
     }
 
     private boolean serverChanged() {
-        return server != null && !ConfigIO.toJson(server).equals(savedServerConfig);
+        return localEdit != null && !ConfigIO.toJson(localEdit).equals(savedServerConfig);
     }
 
     private boolean save() {
         boolean clientSaved = BetterLocatorBarClientSettings.save();
         if (serverChanged()) {
-            if (!BetterLocatorBarServerConfig.save(server)) return false;
-            savedServerConfig = ConfigIO.toJson(server);
+            if (!BetterLocatorBarServerConfig.save(localEdit)) return false;
+            savedServerConfig = ConfigIO.toJson(localEdit);
             var hosted = Minecraft.getInstance().getSingleplayerServer();
             if (hosted != null) {
                 hosted.execute(() -> hosted.getPlayerList().getPlayers()
@@ -58,14 +71,21 @@ public final class BetterLocatorBarConfigScreen {
         return clientSaved;
     }
 
-    private void addServerPages(List<SettingsPage> configPages) {
-        if (server == null) {
-            configPages.add(new SettingsPage(SERVER, "General", "Server config is unavailable on remote connections."));
-            return;
+    private List<SettingsPage> serverPages() {
+        boolean remote = localEdit == null;
+        BetterLocatorBarServerConfig synced = BetterLocatorBarServerConfig.synced();
+        if (remote && synced == null) {
+            String status = BetterLocatorBarServerConfig.syncUnavailable()
+                    ? "No server config received. Your local settings apply."
+                    : "Waiting for server config...";
+            return List.of(new SettingsPage(SERVER, "General", status), new SettingsPage(SERVER, "Players", status));
         }
+        BetterLocatorBarServerConfig server = remote
+                ? ConfigIO.copy(synced, BetterLocatorBarServerConfig.class) : localEdit;
+        List<SettingsPage> configPages = new ArrayList<>();
         BetterLocatorBarServerConfig serverDefaults = new BetterLocatorBarServerConfig();
 
-        String serverDescription = "Server side settings";
+        String serverDescription = remote ? "Server side settings (read-only)" : "Server side settings";
         configPages.add(new SettingsPage(SERVER, "General", serverDescription)
                 .add(SettingOption.toggle("Require Compass", "Require a compass or recovery compass to display the bar.",
                         () -> server.requireCompass, v -> server.requireCompass = v, serverDefaults.requireCompass))
@@ -78,6 +98,12 @@ public final class BetterLocatorBarConfigScreen {
                         () -> server.respectStealth, v -> server.respectStealth = v, serverDefaults.respectStealth))
                 .add(SettingOption.integer("Max Player Range (blocks)", "Furthest a player can be and still show on the bar,\nincluding players beyond render distance.\n0 means no limit.",
                         0, 1024, () -> server.maxPlayerRange, v -> server.maxPlayerRange = v, serverDefaults.maxPlayerRange)));
+        if (remote) {
+            for (SettingsPage page : configPages) {
+                for (SettingOption option : page.options()) option.lockedWhen(() -> true);
+            }
+        }
+        return configPages;
     }
 
     private static void addClientPages(List<SettingsPage> configPages) {
@@ -130,11 +156,20 @@ public final class BetterLocatorBarConfigScreen {
         SettingsPage entities = new SettingsPage(CLIENT, "Entities", "Players and mobs on the bar. Only affects your game.")
                 .add(SettingOption.header("Players"))
                 .add(SettingOption.toggle("Show Players", "Show other players on the bar.",
-                        () -> config.showPlayers, v -> config.showPlayers = v, defaults.showPlayers))
+                        () -> !BetterLocatorBarServerConfig.locksPlayers() && config.showPlayers,
+                        v -> config.showPlayers = v, defaults.showPlayers)
+                        .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
                 .add(SettingOption.toggle("Player Heads", "Draw player faces instead of coloured dots.",
-                        () -> config.playerHeads, v -> config.playerHeads = v, defaults.playerHeads))
+                        () -> config.playerHeads, v -> config.playerHeads = v, defaults.playerHeads)
+                        .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
                 .add(SettingOption.integer("Player Range (blocks)", "How far away players can be, including players\nbeyond render distance.\n0 means no limit.",
-                        0, 1024, () -> config.playerRange, v -> config.playerRange = v, defaults.playerRange));
+                        0, 1024, () -> config.playerRange, v -> config.playerRange = v, defaults.playerRange)
+                        .lockedWhen(BetterLocatorBarServerConfig::locksPlayers)
+                        .serverNote(() -> {
+                            int limit = BetterLocatorBarServerConfig.syncedMaxPlayerRange();
+                            return limit > 0 && !BetterLocatorBarServerConfig.locksPlayers()
+                                    ? "Server limit: " + limit + " blocks\nThe slider shows your preference." : null;
+                        }));
         entities.add(SettingOption.header("Tamed Animals"))
                 .add(SettingOption.toggle("Show Tamed Animals", "Show your own tamed animals on the bar.",
                         () -> config.showTamed, v -> config.showTamed = v, defaults.showTamed))

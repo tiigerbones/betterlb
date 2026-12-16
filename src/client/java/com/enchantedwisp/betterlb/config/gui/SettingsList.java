@@ -126,6 +126,7 @@ public class SettingsList extends ContainerObjectSelectionList<SettingsList.Row>
         private OptionRow(SettingOption option, AbstractWidget widget, boolean striped) {
             this.option = option;
             this.widget = widget;
+            option.refresh(widget);
             this.striped = striped;
             this.name = Component.literal(option.name);
         }

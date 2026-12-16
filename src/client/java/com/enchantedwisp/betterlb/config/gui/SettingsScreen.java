@@ -31,6 +31,7 @@ public class SettingsScreen extends Screen {
 
     private int selectedPage;
     private double sidebarScroll;
+    private SettingsList optionsList;
 
     public SettingsScreen(Screen parent, Component title, String version, List<SettingsPage> pages,
                           BooleanSupplier hasChanges, BooleanSupplier saveAction) {
@@ -58,7 +59,8 @@ public class SettingsScreen extends Screen {
 
         if (!pages.isEmpty()) {
             for (SettingOption option : pages.get(selectedPage).options()) option.onChange(this::refreshApply);
-            addRenderableWidget(new SettingsList(minecraft, font, panelX, panelTop, panelWidth, panelBottom - panelTop, pages.get(selectedPage)));
+            optionsList = addRenderableWidget(new SettingsList(minecraft, font, panelX, panelTop, panelWidth,
+                    panelBottom - panelTop, pages.get(selectedPage)));
         }
 
         int buttonWidth = Math.min(100, (panelWidth - 16) / 3);
@@ -66,8 +68,9 @@ public class SettingsScreen extends Screen {
         int buttonY = height - FOOTER_HEIGHT + (FOOTER_HEIGHT - 20) / 2;
         addRenderableWidget(Button.builder(Component.literal("Reset"), button -> resetPage())
                 .bounds(buttonX, buttonY, buttonWidth, 20)
-                .tooltip(Tooltip.create(Component.literal("Reset every setting on this page to its default.")))
-                .build()).active = !pages.isEmpty() && pages.get(selectedPage).options().stream().anyMatch(option -> !option.locked());
+                .tooltip(Tooltip.create(Component.literal("Reset unlocked settings on this page to their defaults.")))
+                .build()).active = !pages.isEmpty() && pages.get(selectedPage).options().stream()
+                    .anyMatch(option -> !(option instanceof SettingOption.Header) && !option.locked());
         applyButton = addRenderableWidget(Button.builder(Component.literal("Apply"), button -> applyChanges())
                 .bounds(buttonX + buttonWidth + 4, buttonY, buttonWidth, 20)
                 .tooltip(Tooltip.create(Component.literal("Save changes on all pages and keep this screen open.")))
@@ -92,7 +95,14 @@ public class SettingsScreen extends Screen {
     private void resetPage() {
         if (pages.isEmpty()) return;
         pages.get(selectedPage).reset();
+        refreshPage();
+    }
+
+    protected final void refreshPage() {
+        if (optionsList == null) return;
+        double scroll = optionsList.scrollAmount();
         rebuildWidgets();
+        optionsList.setScrollAmount(scroll);
     }
 
     private void selectPage(int index) {

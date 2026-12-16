@@ -22,6 +22,11 @@ public final class BetterLocatorBarNeoForgeClient {
         BetterLocatorBarClient.init();
         modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
             event.register(ServerConfigPayload.TYPE, (payload, context) -> BetterLocatorBarClient.onServerConfig(payload)));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> {
+            if (!event.getPlayer().connection.hasChannel(ServerConfigPayload.TYPE)) {
+                BetterLocatorBarServerConfig.markSyncUnavailable();
+            }
+        });
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class,
             event -> BetterLocatorBarServerConfig.clearSynced());
         container.registerExtensionPoint(IConfigScreenFactory.class,

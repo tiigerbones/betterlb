@@ -73,7 +73,7 @@ public abstract class SettingOption {
     /** Called every frame by the settings list: keeps the control's enabled state and tooltip in step with the server. */
     public void refresh(AbstractWidget widget) {
         boolean isLocked = locked();
-        String state = isLocked + "|" + serverNote.get();
+        String state = isLocked ? "locked" : serverNote.get();
         widget.active = !isLocked;
         if (!Objects.equals(state, shownState)) {
             shownState = state;
@@ -194,6 +194,7 @@ public abstract class SettingOption {
         @Override
         public AbstractWidget createWidget(Font font, int width) {
             return Button.builder(label(), button -> {
+                        if (locked()) return;
                         setter.accept(!getter.getAsBoolean());
                         changed();
                         button.setMessage(label());
@@ -242,6 +243,7 @@ public abstract class SettingOption {
         @Override
         public AbstractWidget createWidget(Font font, int width) {
             return Button.builder(label(), button -> {
+                        if (locked()) return;
                         setter.accept(values[(getter.get().ordinal() + 1) % values.length]);
                         changed();
                         button.setMessage(label());
@@ -324,6 +326,11 @@ public abstract class SettingOption {
 
             @Override
             protected void applyValue() {
+                // A sync can lock a slider while the mouse is still dragging it.
+                if (NumberSlider.this.locked()) {
+                    readValue();
+                    return;
+                }
                 double raw = min + value * (max - min);
                 double snapped = min + Math.round((raw - min) / step) * step;
                 if (value >= 1.0) snapped = max;
