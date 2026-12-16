@@ -226,6 +226,10 @@ public final class BarRenderer {
             } finally {
                 graphics.pose().popMatrix();
             }
+        } else if (marker.waypoint() != null && marker.waypoint().symbol != null) {
+            top = middle - waypointSize / 2;
+            bottom = top + waypointSize;
+            WaypointIcons.drawSymbol(graphics, marker.waypoint().symbol, marker.color(), x - waypointSize / 2, top, waypointSize);
         } else if (marker.waypoint() != null && WaypointIcons.drawTexture(graphics, marker.waypoint().icon,
                 x - waypointSize / 2, middle - waypointSize / 2, waypointSize)) {
             top = middle - waypointSize / 2;

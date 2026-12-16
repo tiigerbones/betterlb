@@ -1,7 +1,7 @@
 package com.enchantedwisp.betterlb.client.core.tracking;
 
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
-import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
+import com.enchantedwisp.betterlb.client.core.waypoint.WaypointSource;
 import com.enchantedwisp.betterlb.client.core.waypoint.icon.MobHeads;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
@@ -73,16 +73,16 @@ public final class EntityTracker {
                                          float yaw, List<Marker> markers) {
         String dimension = client.level.dimension().identifier().toString();
         double limit = config.waypointRange == 0 ? Double.POSITIVE_INFINITY : (double) config.waypointRange * config.waypointRange;
-        for (var point : WaypointStore.all(client)) {
+        for (var point : WaypointSource.all(client, config)) {
             if (!point.enabled || !dimension.equals(point.dimension)) continue;
             double x = point.x + 0.5;
             double z = point.z + 0.5;
-            double distanceSquared = viewer.distanceToSqr(x, point.y, z);
+            double distanceSquared = viewer.distanceToSqr(x, point.hasY ? point.y : viewer.y, z);
             if (distanceSquared > limit) continue;
             double angle = relativeYaw(viewer, x, z, yaw);
             if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
             markers.add(new Marker(0xFF000000 | point.color, null, point.name, angle, distanceSquared,
-                point.y - viewer.y, point, null, true, 255));
+                point.hasY ? point.y - viewer.y : Double.NaN, point, null, true, 255));
         }
     }
 

@@ -19,7 +19,15 @@ def requiredJava =
 def compatibleVersions = (sc.properties.rawOrNull('mod', 'mc_releases')?.asList() ?: [])
     .collect { it.toString() }
 
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
+    def xaero = "maven.modrinth:xaeros-minimap:${sc.properties.get('deps.xaero')}"
+    compileOnly xaero
+    if (providers.gradleProperty('withXaero').isPresent()) localRuntime xaero
 }
 
 // Adds the `client` source set used by Fabric to the main sources.

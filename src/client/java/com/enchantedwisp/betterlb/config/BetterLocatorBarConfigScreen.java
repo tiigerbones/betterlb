@@ -207,14 +207,14 @@ public final class BetterLocatorBarConfigScreen {
         configPages.add(entities);
 
         configPages.add(new SettingsPage(CLIENT, "Waypoints", "Waypoints on the bar. Only affects your game.")
-                .add(SettingOption.action("Waypoint Manager", "Add, edit, hide or delete local waypoints. Waypoint changes save independently of these settings.",
+                .add(SettingOption.action("Waypoint Manager", "Manage local waypoints or view the active Xaero set. Edit Xaero waypoints in Xaero's Minimap.",
                         "Manage", () -> {
                             var gui = Minecraft.getInstance().gui;
                             gui.setScreen(new WaypointManagerScreen(gui.screen()));
                         }).lockedWhen(() -> Minecraft.getInstance().level == null, "Join a world to manage waypoints."))
                 .add(SettingOption.toggle("Enable Waypoints", "Show saved waypoints in this dimension. Bind Add Waypoint Here and Remove Waypoint in View in Controls. Removal selects the waypoint closest to the center of the bar.",
                         () -> config.waypointsEnabled, v -> config.waypointsEnabled = v, defaults.waypointsEnabled))
-                .add(SettingOption.toggle("Prefer Own Waypoints", "Local waypoints are used until Xaero's Minimap support is available.",
+                .add(SettingOption.toggle("Prefer Own Waypoints", "Turn off to show Xaero's active waypoint set read-only. Local death tracking and cleanup pause while using Xaero. Without Xaero, local waypoints stay active.",
                         () -> config.preferOwnWaypoints, v -> config.preferOwnWaypoints = v, defaults.preferOwnWaypoints))
                 .add(SettingOption.integer("Waypoint Range (blocks)", "How far away waypoints can be.\n0 means unlimited.",
                         0, 10000, () -> config.waypointRange, v -> config.waypointRange = v, defaults.waypointRange))

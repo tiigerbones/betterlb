@@ -15,6 +15,10 @@ public final class Waypoint {
     public String icon = "";
     public boolean death;
 
+    // Display information from an external waypoint set, never part of local saves.
+    public transient boolean hasY = true;
+    public transient String symbol;
+
     public Waypoint copy() {
         Waypoint result = new Waypoint();
         result.name = name;

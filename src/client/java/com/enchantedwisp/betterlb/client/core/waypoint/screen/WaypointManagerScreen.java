@@ -2,6 +2,7 @@ package com.enchantedwisp.betterlb.client.core.waypoint.screen;
 
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
+import com.enchantedwisp.betterlb.client.core.waypoint.WaypointSource;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
 import com.enchantedwisp.betterlb.client.core.waypoint.icon.WaypointIcons;
 import net.minecraft.ChatFormatting;
@@ -33,6 +34,7 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
     private int listWidth;
     private boolean failed;
     private boolean available;
+    private boolean readOnly;
 
     public WaypointManagerScreen(Screen parent) {
         super(parent, tr("waypoints.title"));
@@ -44,14 +46,16 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
 
     @Override
     protected void init() {
-        available = minecraft.level != null && minecraft.player != null && WaypointStore.open(minecraft);
+        var config = BetterLocatorBarClientSettings.get();
+        available = WaypointSource.openManager(minecraft, config);
+        readOnly = WaypointSource.usesXaero(config);
         listWidth = Math.min(width - 16, 420);
         left = (width - listWidth) / 2;
         int footer = height - 26;
         button(CommonComponents.GUI_DONE, left + listWidth - 90, footer, 90, b -> onClose());
         if (!available) return;
 
-        var all = WaypointStore.all(minecraft);
+        var all = WaypointSource.all(minecraft, config);
         var dimensions = new LinkedHashSet<String>();
         dimensions.add(dimension());
         dimensions.add(ALL);
@@ -69,20 +73,20 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
             case ADDED -> { }
         }
 
-        int filterWidth = listWidth - 172;
+        int filterWidth = listWidth - (readOnly ? 108 : 172);
         String label = ALL.equals(filter) ? tr("waypoints.all").getString() : dimensionName(filter);
         button(Component.literal(fit(label, filterWidth - 12)), left, 25, filterWidth, b -> {
             filter = options.get((options.indexOf(filter) + 1) % options.size());
             page = 0;
             rebuildWidgets();
-        });
+        }).active = !readOnly;
         button(tr("waypoints.sort", tr("waypoints.sort." + sort.name().toLowerCase(Locale.ROOT))),
             left + filterWidth + 4, 25, 104, b -> {
                 sort = Sort.values()[(sort.ordinal() + 1) % Sort.values().length];
                 page = 0;
                 rebuildWidgets();
             });
-        button(tr("waypoints.add"), left + listWidth - 60, 25, 60, b -> {
+        if (!readOnly) button(tr("waypoints.add"), left + listWidth - 60, 25, 60, b -> {
             if (minecraft.player != null && minecraft.level != null) {
                 var draft = WaypointStore.create(dimension(), minecraft.player.blockPosition());
                 minecraft.gui.setScreen(new WaypointEditScreen(this, null, draft));
@@ -96,7 +100,7 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
         }
         page = Math.clamp(page, 0, pages - 1);
         int right = left + listWidth - 3;
-        for (int i = 0; i < visibleCount(); i++) {
+        for (int i = 0; !readOnly && i < visibleCount(); i++) {
             var point = rows.get(page * perPage() + i);
             int y = TOP + i * ROW + 3;
             var state = point.enabled ? tr("waypoints.shown").copy().withStyle(ChatFormatting.GREEN)
@@ -138,11 +142,12 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
         if (minecraft.player == null || minecraft.level == null || !point.dimension.equals(dimension())) {
             return Double.POSITIVE_INFINITY;
         }
-        return minecraft.player.position().distanceToSqr(point.x + 0.5, point.y, point.z + 0.5);
+        var viewer = minecraft.player.position();
+        return viewer.distanceToSqr(point.x + 0.5, point.hasY ? point.y : viewer.y, point.z + 0.5);
     }
 
     private String details(Waypoint point) {
-        String coords = point.x + ", " + point.y + ", " + point.z;
+        String coords = point.x + ", " + (point.hasY ? Integer.toString(point.y) : "?") + ", " + point.z;
         double distance = distanceSquared(point);
         if (Double.isFinite(distance)) coords += "   " + Math.round(Math.sqrt(distance)) + " m";
         if (ALL.equals(filter)) coords += "   " + dimensionName(point.dimension);
@@ -157,6 +162,8 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
         }
         if (failed) {
             graphics.centeredText(font, Component.translatable("message.betterlb.waypoint_save_failed"), width / 2, 50, ERROR);
+        } else if (readOnly) {
+            graphics.centeredText(font, tr("waypoints.xaero"), width / 2, 50, 0xFFFFC860);
         } else if (!BetterLocatorBarClientSettings.effective().waypointsEnabled) {
             graphics.centeredText(font, tr("waypoints.disabled"), width / 2, 50, 0xFFFFC860);
         }
@@ -164,9 +171,11 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
         for (int i = 0; i < visibleCount(); i++) {
             var point = rows.get(page * perPage() + i);
             int y = TOP + i * ROW;
-            graphics.fill(left, y, left + listWidth - 158, y + ROW - 1, i % 2 == 0 ? 0x30FFFFFF : 0x18FFFFFF);
-            WaypointIcons.drawPreview(graphics, point.icon, point.color, left + 2, y + 5);
-            int space = listWidth - 182;
+            int rowWidth = readOnly ? listWidth : listWidth - 158;
+            graphics.fill(left, y, left + rowWidth, y + ROW - 1, i % 2 == 0 ? 0x30FFFFFF : 0x18FFFFFF);
+            if (point.symbol != null) WaypointIcons.drawSymbol(graphics, point.symbol, point.color, left + 2, y + 5, 16);
+            else WaypointIcons.drawPreview(graphics, point.icon, point.color, left + 2, y + 5);
+            int space = rowWidth - 24;
             graphics.text(font, fit(point.name, space), left + 19, y + 3, point.enabled ? TEXT : MUTED);
             graphics.text(font, fit(details(point), space), left + 19, y + 14, MUTED);
         }

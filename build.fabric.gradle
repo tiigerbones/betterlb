@@ -102,6 +102,9 @@ dependencies {
     def modMenu = "com.terraformersmc:modmenu:${sc.properties.get('deps.modmenu')}"
     modCompileOnly modMenu
     modLocalRuntime modMenu
+    def xaero = "maven.modrinth:xaeros-minimap:${sc.properties.get('deps.xaero')}"
+    modCompileOnly xaero
+    if (providers.gradleProperty('withXaero').isPresent()) modLocalRuntime xaero
     // Mod Menu also needs the screen, key mapping and resource loader APIs in development.
     modLocalRuntime "net.fabricmc.fabric-api:fabric-api:${sc.properties.get('deps.fabric_api')}"
 }

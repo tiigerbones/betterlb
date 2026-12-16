@@ -82,6 +82,21 @@ public final class WaypointIcons {
         return Component.translatableWithFallback("waypoint_icon." + id.getNamespace() + "." + name, fallback);
     }
 
+    public static void drawSymbol(GuiGraphicsExtractor graphics, String symbol, int color, int x, int y, int size) {
+        var font = Minecraft.getInstance().font;
+        int width = font.width(symbol);
+        float scale = (float) size / Math.max(font.lineHeight, width + 1);
+        graphics.fill(x, y, x + size, y + size, 0xAA000000 | (color & 0xFFFFFF));
+        graphics.pose().pushMatrix();
+        try {
+            graphics.pose().translate(x + (size - (width - 1) * scale) / 2F, y + (size - (font.lineHeight - 2) * scale) / 2F);
+            graphics.pose().scale(scale, scale);
+            graphics.text(font, symbol, 0, 0, 0xFFFFFFFF, false);
+        } finally {
+            graphics.pose().popMatrix();
+        }
+    }
+
     public static void drawPreview(GuiGraphicsExtractor graphics, String icon, int color, int x, int y) {
         var skin = playerSkin(icon);
         if (skin != null) {

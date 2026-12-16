@@ -8,6 +8,8 @@
   "waypoint.betterlb.latest_death": "Latest Death",
   "waypoint.betterlb.old_death": "Old Death",
   "screen.betterlb.waypoints.title": "Waypoint Manager",
+  "screen.betterlb.waypoints.xaero": "Xaero's Minimap (read-only)",
+  "message.betterlb.waypoints_xaero": "Manage these waypoints in Xaero's Minimap",
   "screen.betterlb.waypoints.all": "All Dimensions",
   "screen.betterlb.waypoints.sort": "Sort by %s",
   "screen.betterlb.waypoints.sort.name": "Name",

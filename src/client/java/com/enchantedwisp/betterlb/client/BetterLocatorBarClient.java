@@ -3,6 +3,7 @@ package com.enchantedwisp.betterlb.client;
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.core.tracking.EntityTracker;
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
+import com.enchantedwisp.betterlb.client.core.waypoint.WaypointSource;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
 import com.enchantedwisp.betterlb.client.core.waypoint.screen.WaypointManagerScreen;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
@@ -33,6 +34,7 @@ public final class BetterLocatorBarClient {
         deadPlayer = null;
         failedRemoval = null;
         WaypointStore.clear();
+        WaypointSource.clear();
         BetterLocatorBarServerConfig.clearSynced();
         hasCompass = false;
     }
@@ -41,7 +43,8 @@ public final class BetterLocatorBarClient {
         var player = client.player;
         if (player == null || client.level == null || player == deadPlayer) return;
         deadPlayer = player;
-        if (!BetterLocatorBarClientSettings.effective().deathWaypoint) return;
+        var config = BetterLocatorBarClientSettings.effective();
+        if (!config.deathWaypoint || WaypointSource.usesXaero(config)) return;
         if (!WaypointStore.open(client)) {
             client.gui.hud.setOverlayMessage(Component.translatable("message.betterlb.waypoints_unavailable"), false);
         } else if (!WaypointStore.recordDeath(client.level.dimension().identifier().toString(), player.blockPosition())) {
@@ -69,6 +72,7 @@ public final class BetterLocatorBarClient {
         if (client.player != deadPlayer) deadPlayer = null;
         if (client.player == null || client.level == null) {
             hasCompass = false;
+            WaypointSource.clear();
             return;
         }
         hasCompass = BetterLocatorBarServerConfig.effective().requireCompass
@@ -98,7 +102,8 @@ public final class BetterLocatorBarClient {
             }
         }
         var config = BetterLocatorBarClientSettings.effective();
-        boolean loaded = config.waypointsEnabled && WaypointStore.open(client);
+        WaypointSource.tick(client, config);
+        boolean loaded = config.waypointsEnabled && !WaypointSource.usesXaero(config) && WaypointStore.open(client);
         if (loaded && config.removeDeathWaypointOnArrival) checkArrival(client);
         while (Keybinds.ADD_WAYPOINT.consumeClick()) {
             client.gui.hud.setOverlayMessage(editWaypoint(client, config, loaded, true), false);
@@ -113,6 +118,7 @@ public final class BetterLocatorBarClient {
 
     private static Component editWaypoint(Minecraft client, BetterLocatorBarClientConfig config, boolean loaded, boolean add) {
         if (!config.waypointsEnabled) return Component.translatable("message.betterlb.waypoints_disabled");
+        if (WaypointSource.usesXaero(config)) return Component.translatable("message.betterlb.waypoints_xaero");
         if (!loaded) return Component.translatable("message.betterlb.waypoints_unavailable");
         if (add) {
             var point = WaypointStore.add(client.level.dimension().identifier().toString(), client.player.blockPosition());

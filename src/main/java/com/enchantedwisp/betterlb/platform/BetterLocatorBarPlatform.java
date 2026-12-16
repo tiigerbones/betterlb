@@ -25,6 +25,14 @@ public final class BetterLocatorBarPlatform {
         *///?}
     }
 
+    public static boolean isModLoaded(String id) {
+        //? if fabric {
+        return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(id);
+        //?} else {
+        /*return net.neoforged.fml.ModList.get().isLoaded(id);
+        *///?}
+    }
+
     public static String loaderName() {
         //? if fabric {
         return "Fabric";
