@@ -8,6 +8,7 @@ public final class BetterLocatorBarClient {
 
     public static void init() {
         BetterLocatorBarCommon.LOGGER.info("Initializing Better Locator Bar client");
+        BetterLocatorBarClientSettings.register();
     }
 
     public static void tick(Minecraft client) {
