@@ -46,6 +46,17 @@ if (activeProject != null) {
         dependsOn ":${activeProject}:runServer"
     }
 
+    tasks.register('runActiveDatagen', Zip) {
+        group = 'stonecutter'
+        description = "Generate the example portrait pack for ${activeProject}."
+        dependsOn(activeProject.endsWith('-fabric') ? ":${activeProject}:runDatagen" : ":${activeProject}:runClientData")
+        from(project(":${activeProject}").layout.buildDirectory.dir('generated/datagen')) {
+            include 'pack.mcmeta', 'assets/betterlb/**'
+        }
+        archiveFileName = 'betterlb-portrait-examples.zip'
+        destinationDirectory = rootProject.layout.projectDirectory.dir('run/resourcepacks')
+    }
+
     def cleanPath = ":${activeProject}:clean"
     tasks.register('rebuildActive') {
         group = 'stonecutter'

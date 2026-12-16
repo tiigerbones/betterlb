@@ -1,0 +1,66 @@
+package com.enchantedwisp.betterlb.client.datagen;
+
+import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
+import com.enchantedwisp.betterlb.api.icon.MobIconProvider;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import net.minecraft.SharedConstants;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.server.packs.PackType;
+
+import java.nio.file.Path;
+import java.util.concurrent.CompletableFuture;
+
+/** Standalone example pack. Real providers use their registered entity IDs here. */
+public final class ExampleMobIcons extends MobIconProvider {
+    private final Path root;
+
+    public ExampleMobIcons(PackOutput output) {
+        super(output, BetterLocatorBarCommon.MOD_ID);
+        root = output.getOutputFolder();
+    }
+
+    @Override
+    protected void addIcons() {
+        entry("example_pig")
+            .textures("minecraft:textures/entity/pig/pig_temperate.png")
+            .size(64, 64)
+            .offset(0, 12, -6)
+            .cube(0, 0, -4, -4, -8, 8, 8, 8)
+            .cube(16, 16, -2, 0, -9, 4, 3, 1)
+            .variant("warm", "minecraft:textures/entity/pig/pig_warm.png")
+            .variant("cold", "minecraft:textures/entity/pig/pig_cold.png")
+            .baby(baby -> baby.textures("minecraft:textures/entity/pig/pig_temperate_baby.png")
+                .size(32, 32)
+                .layer(6, 21, 7, 6, 0, 0).styleLastLayer(8, 6, 0, 1)
+                .layer(7, 28, 3, 2, 2, 3).styleLastLayer(4, 2, 0, 1));
+
+        entry("example_creeper")
+            .textures("minecraft:textures/entity/creeper/creeper.png")
+            .size(64, 32)
+            .cube(0, 0, -4, -8, -4, 8, 8, 8);
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        var version = SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES);
+        JsonArray format = new JsonArray();
+        format.add(version.major());
+        format.add(version.minor());
+        JsonObject pack = new JsonObject();
+        pack.addProperty("description", "Better Locator Bar portrait examples");
+        pack.add("min_format", format);
+        pack.add("max_format", format);
+        JsonObject metadata = new JsonObject();
+        metadata.add("pack", pack);
+
+        JsonObject labels = new JsonObject();
+        labels.addProperty("entity.betterlb.example_pig", "Example Pig");
+        labels.addProperty("entity.betterlb.example_creeper", "Example Creeper");
+        return CompletableFuture.allOf(super.run(cache),
+            DataProvider.saveStable(cache, metadata, root.resolve("pack.mcmeta")),
+            DataProvider.saveStable(cache, labels, root.resolve("assets/betterlb/lang/en_us.json")));
+    }
+}

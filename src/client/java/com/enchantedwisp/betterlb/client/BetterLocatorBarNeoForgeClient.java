@@ -3,6 +3,7 @@ package com.enchantedwisp.betterlb.client;
 //? if neoforge {
 /*import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.core.bar.BarRenderer;
+import com.enchantedwisp.betterlb.client.datagen.ExampleMobIcons;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarConfigScreen;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.ServerConfigPayload;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 //? if >=26.4 {
 /^import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
@@ -29,6 +31,13 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 public final class BetterLocatorBarNeoForgeClient {
     public BetterLocatorBarNeoForgeClient(IEventBus modBus, ModContainer container) {
         BetterLocatorBarClient.init();
+        modBus.addListener(GatherDataEvent.Client.class, event -> {
+            //? if >=26.4 {
+            /^event.addProvider(ExampleMobIcons::new);
+            ^///?} else {
+            /^event.createProvider(ExampleMobIcons::new);
+            ^///?}
+        });
         modBus.addListener(RegisterKeyMappingsEvent.class, event -> {
             event.registerCategory(Keybinds.CATEGORY);
             event.register(Keybinds.TOGGLE);

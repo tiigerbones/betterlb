@@ -59,6 +59,13 @@ neoForge {
             gameDirectory = rootProject.file('run')
             server()
         }
+
+        clientData {
+            clientData()
+            programArguments.addAll(['--mod', sc.properties.get('mod.id') as String, '--all',
+                '--output', file('build/generated/datagen').absolutePath,
+                '--existing', rootProject.file('src/main/resources').absolutePath])
+        }
     }
 }
 

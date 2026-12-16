@@ -8,6 +8,7 @@ public class BetterLocatorBarDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void onInitializeDataGenerator(FabricDataGenerator generator) {
         FabricDataGenerator.Pack pack = generator.createPack();
+        pack.addProvider((FabricDataGenerator.Pack.Factory<ExampleMobIcons>) ExampleMobIcons::new);
     }
 }
 //?}

@@ -70,6 +70,8 @@ fabricApi {
     configureDataGeneration {
         client = true
         modId = sc.properties.get('mod.id')
+        outputDirectory = file('build/generated/datagen')
+        addToResources = false
     }
 }
 
