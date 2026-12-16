@@ -7,6 +7,7 @@ import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 //? if >=26.4 {
@@ -19,8 +20,19 @@ import net.minecraft.client.renderer.RenderPipelines;
 public final class BarRenderer {
     public static final Identifier ID = Identifier.fromNamespaceAndPath("better-lb", "locator_bar");
     private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("hud/locator_bar_background");
-    private static final Identifier PLAYER_DOT = Identifier.withDefaultNamespace("hud/locator_bar_dot/default_0");
+    private static final Identifier[] DOTS = {
+        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_0"),
+        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_1"),
+        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_2"),
+        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_3")
+    };
+    private static final Identifier ARROW_UP = Identifier.withDefaultNamespace("hud/locator_bar_arrow_up");
+    private static final Identifier ARROW_DOWN = Identifier.withDefaultNamespace("hud/locator_bar_arrow_down");
     private static final int DOT_SIZE = 9;
+    private static final int ARROW_SPACE = 5;
+    private static final int BAR_GAP = 1;
+    private static final float LABEL_SCALE = 0.8F;
+    private static final double FOCUS_DEGREES = 3.0;
     private static final String[] DIRECTIONS = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
     private static final int HEIGHT = 12;
     private static final float DIRECTION_SCALE = 0.7F;
@@ -59,23 +71,96 @@ public final class BarRenderer {
         graphics.fill(center, top + HEIGHT - 2, center + 1, top + HEIGHT, ACCENT);
 
         var players = PlayerTracker.collect(client, config, partialTick, yaw);
-        // Keep the heading stationary as players enter and leave the field of view.
-        int markerHeight = config.showPlayers ? DOT_SIZE + 2 : 0;
-        int contentHeight = markerHeight + (config.showHeading ? client.font.lineHeight + 2 : 0);
-        boolean above = top + HEIGHT + contentHeight > graphics.guiHeight();
-        int dotY = above ? top - DOT_SIZE - 2 : top + HEIGHT + 2;
-        for (PlayerTracker.Marker player : players) {
-            int x = center + (int) Math.round(player.relativeYaw() * width / config.fieldOfView);
-            int dotX = Math.clamp(x - DOT_SIZE / 2, left, left + Math.max(0, width - DOT_SIZE));
-            drawSprite(graphics, PLAYER_DOT, dotX, dotY, DOT_SIZE, DOT_SIZE, player.color());
+        PlayerTracker.Marker focused = null;
+        if (config.showLabels) {
+            double closest = FOCUS_DEGREES;
+            // Markers are sorted farthest first, so the nearer one wins a tie.
+            for (var player : players) {
+                double angle = Math.abs(player.relativeYaw());
+                if (angle <= closest) {
+                    closest = angle;
+                    focused = player;
+                }
+            }
         }
 
-        if (config.showHeading) {
-            String direction = DIRECTIONS[(int) Math.round(heading / 45) % DIRECTIONS.length];
-            String text = direction + " " + Math.round(heading) % 360 + "°";
-            int labelY = above ? top - contentHeight : top + HEIGHT + markerHeight + 2;
-            graphics.centeredText(client.font, text, center, labelY, 0xFFFFFFFF);
+        // Reserve both arrow slots so the row stays still when a player changes height.
+        int iconSize = config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
+        int padding = config.showElevationArrows ? ARROW_SPACE : 0;
+        int markerHeight = config.showPlayers ? iconSize + 2 * padding + BAR_GAP : 0;
+        int labelHeight = (int) Math.ceil(client.font.lineHeight * LABEL_SCALE);
+        int contentHeight = markerHeight + (config.showHeading || config.showLabels ? labelHeight + 2 : 0);
+        boolean above = top + HEIGHT + contentHeight > graphics.guiHeight();
+        int rowTop = above ? top - markerHeight : top + HEIGHT + BAR_GAP;
+        int middle = rowTop + padding + iconSize / 2;
+        int limit = Math.max(0, (width - iconSize) / 2);
+        for (var player : players) {
+            if (player != focused) drawPlayer(graphics, config, player, center, middle, width, limit);
         }
+
+        String text = null;
+        if (focused != null) {
+            drawPlayer(graphics, config, focused, center, middle, width, limit);
+            text = focused.label();
+        } else if (config.showHeading) {
+            String direction = DIRECTIONS[(int) Math.round(heading / 45) % DIRECTIONS.length];
+            text = direction + " " + Math.round(heading) % 360 + "°";
+        }
+        if (text != null) {
+            int labelY = above ? top - contentHeight : top + HEIGHT + markerHeight + 2;
+            int halfText = (int) Math.ceil(client.font.width(text) * LABEL_SCALE / 2);
+            int labelX = Math.clamp(center, halfText, Math.max(halfText, graphics.guiWidth() - halfText));
+            graphics.pose().pushMatrix();
+            try {
+                graphics.pose().translate(labelX, labelY);
+                graphics.pose().scale(LABEL_SCALE, LABEL_SCALE);
+                graphics.centeredText(client.font, text, 0, 0, 0xFFFFFFFF);
+            } finally {
+                graphics.pose().popMatrix();
+            }
+        }
+    }
+
+    private static void drawPlayer(GuiGraphicsExtractor graphics, BetterLocatorBarClientConfig config,
+                                   PlayerTracker.Marker player, int center, int middle, int width, int limit) {
+        int offset = (int) Math.round(player.relativeYaw() * width / config.fieldOfView);
+        int x = center + Math.clamp(offset, -limit, limit);
+        int top, bottom;
+        var skin = config.playerHeads && player.info() != null ? player.info().getSkin() : null;
+        if (skin != null) {
+            int size = config.headSize.pixels;
+            int left = x - size / 2;
+            int y = middle - size / 2;
+            top = y - 1;
+            bottom = y + size + 1;
+            // Center even-sized faces on the same pixel column as the arrows and dots.
+            graphics.pose().pushMatrix();
+            try {
+                graphics.pose().translate(0.5F, 0.0F);
+                graphics.fill(left - 1, top, left + size + 1, bottom, 0xFF000000);
+                PlayerFaceExtractor.extractRenderState(graphics, skin, left, y, size);
+            } finally {
+                graphics.pose().popMatrix();
+            }
+        } else {
+            int index = config.dotsShrinkWithDistance ? dotIndex(player.distanceSquared()) : 1;
+            top = middle - DOT_SIZE / 2;
+            bottom = top + DOT_SIZE;
+            drawSprite(graphics, DOTS[index], x - DOT_SIZE / 2, top, DOT_SIZE, DOT_SIZE, player.color());
+        }
+        if (!config.showElevationArrows) return;
+        if (player.deltaY() >= 4) {
+            drawSprite(graphics, ARROW_UP, x - 3, top - ARROW_SPACE, 7, 5, 0xFFFFFFFF);
+        } else if (player.deltaY() <= -4) {
+            drawSprite(graphics, ARROW_DOWN, x - 3, bottom, 7, 5, 0xFFFFFFFF);
+        }
+    }
+
+    private static int dotIndex(double distanceSquared) {
+        if (distanceSquared < 128 * 128) return 0;
+        if (distanceSquared < 230 * 230) return 1;
+        if (distanceSquared < 332 * 332) return 2;
+        return 3;
     }
 
     private static void drawBackground(GuiGraphicsExtractor graphics, int left, int top, int width, int tint) {

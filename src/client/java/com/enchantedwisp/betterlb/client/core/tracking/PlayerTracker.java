@@ -18,10 +18,15 @@ import java.util.Set;
 import java.util.UUID;
 
 public final class PlayerTracker {
-    public record Marker(UUID id, double relativeYaw, double distanceSquared) {
+    public record Marker(UUID id, PlayerInfo info, String name, double relativeYaw, double distanceSquared, double deltaY) {
         public int color() {
             float hue = (id.hashCode() & 0xFFFF) / 65535F;
             return 0xFF000000 | Mth.hsvToRgb(hue, 0.6F, 0.95F);
+        }
+
+        public String label() {
+            if (!Double.isFinite(distanceSquared)) return name;
+            return name + " (" + Math.round(Math.sqrt(distanceSquared)) + "m)";
         }
     }
 
@@ -31,6 +36,7 @@ public final class PlayerTracker {
         if (!config.showPlayers || client.level == null || client.player == null) return List.of();
 
         Vec3 viewer = client.player.getPosition(partialTick);
+        var connection = client.player.connection;
         Entity camera = client.getCameraEntity();
         boolean respectStealth = BetterLocatorBarServerConfig.effective().respectStealth;
         double rangeSquared = config.playerRange == 0 ? Double.POSITIVE_INFINITY : (double) config.playerRange * config.playerRange;
@@ -54,11 +60,12 @@ public final class PlayerTracker {
             double dz = target.z - viewer.z;
             double relativeYaw = dx == 0 && dz == 0 ? 0 : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
             if (Math.abs(relativeYaw) > halfFov) continue;
-            markers.add(new Marker(player.getUUID(), relativeYaw, distanceSquared));
+            UUID id = player.getUUID();
+            PlayerInfo info = config.playerHeads ? connection.getPlayerInfo(id) : null;
+            markers.add(new Marker(id, info, player.getName().getString(), relativeYaw, distanceSquared, target.y - viewer.y));
         }
 
         if (camera != null) {
-            var connection = client.player.connection;
             var mainCamera = client.gameRenderer.mainCamera();
             connection.getWaypointManager().forEachWaypoint(camera, waypoint -> {
                 UUID id = waypoint.id().left().orElse(null);
@@ -71,7 +78,8 @@ public final class PlayerTracker {
                 if (distanceSquared > rangeSquared) return;
                 double relativeYaw = waypoint.yawAngleToCamera(camera.level(), mainCamera, entity -> partialTick);
                 if (!Double.isFinite(relativeYaw) || Math.abs(relativeYaw) > halfFov) return;
-                markers.add(new Marker(id, relativeYaw, distanceSquared));
+                // Distant waypoints do not reliably provide a player's elevation.
+                markers.add(new Marker(id, info, info.getProfile().name(), relativeYaw, distanceSquared, Double.NaN));
             });
         }
         markers.sort(Comparator.comparingDouble(Marker::distanceSquared).reversed());
