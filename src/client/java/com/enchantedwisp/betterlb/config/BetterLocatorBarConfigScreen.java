@@ -2,6 +2,7 @@ package com.enchantedwisp.betterlb.config;
 
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
+import com.enchantedwisp.betterlb.client.core.waypoint.screen.WaypointManagerScreen;
 import com.enchantedwisp.betterlb.config.gui.SettingOption;
 import com.enchantedwisp.betterlb.config.gui.SettingsPage;
 import com.enchantedwisp.betterlb.config.gui.SettingsScreen;
@@ -197,6 +198,11 @@ public final class BetterLocatorBarConfigScreen {
         configPages.add(entities);
 
         configPages.add(new SettingsPage(CLIENT, "Waypoints", "Waypoints on the bar. Only affects your game.")
+                .add(SettingOption.action("Waypoint Manager", "Add, edit, hide or delete local waypoints. Waypoint changes save independently of these settings.",
+                        "Manage", () -> {
+                            var gui = Minecraft.getInstance().gui;
+                            gui.setScreen(new WaypointManagerScreen(gui.screen()));
+                        }).lockedWhen(() -> Minecraft.getInstance().level == null, "Join a world to manage waypoints."))
                 .add(SettingOption.toggle("Enable Waypoints", "Show saved waypoints in this dimension. Bind Add Waypoint Here and Remove Waypoint in View in Controls. Removal selects the waypoint closest to the center of the bar.",
                         () -> config.waypointsEnabled, v -> config.waypointsEnabled = v, defaults.waypointsEnabled))
                 .add(SettingOption.toggle("Prefer Own Waypoints", "Local waypoints are used until Xaero's Minimap support is available.",

@@ -101,6 +101,11 @@ public final class WaypointStore {
     }
 
     public static Waypoint add(String dimension, BlockPos pos) {
+        Waypoint point = create(dimension, pos);
+        return commit(null, point) ? point : null;
+    }
+
+    public static Waypoint create(String dimension, BlockPos pos) {
         var point = new Waypoint();
         var names = new HashSet<String>();
         for (var entry : entries) names.add(entry.name);
@@ -112,9 +117,20 @@ public final class WaypointStore {
         point.y = pos.getY();
         point.z = pos.getZ();
         point.color = PALETTE[(number - 1) % PALETTE.length];
+        return point;
+    }
+
+    /** Replace an existing entry in place, or append a new draft when original is null. */
+    public static boolean commit(Waypoint original, Waypoint draft) {
         var updated = new ArrayList<>(entries);
-        updated.add(point);
-        return save(updated) ? point : null;
+        if (original == null) {
+            updated.add(draft);
+        } else {
+            int index = updated.indexOf(original);
+            if (index < 0) return false;
+            updated.set(index, draft);
+        }
+        return save(updated);
     }
 
     public static boolean remove(Waypoint point) {

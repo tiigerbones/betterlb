@@ -11,4 +11,18 @@ public final class Waypoint {
     public boolean enabled = true;
     public String icon = "";
     public boolean death;
+
+    public Waypoint copy() {
+        Waypoint result = new Waypoint();
+        result.name = name;
+        result.dimension = dimension;
+        result.x = x;
+        result.y = y;
+        result.z = z;
+        result.color = color;
+        result.enabled = enabled;
+        result.icon = icon;
+        result.death = death;
+        return result;
+    }
 }

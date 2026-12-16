@@ -21,6 +21,7 @@ public final class BetterLocatorBarFabricClient implements ClientModInitializer 
         KeyMappingHelper.registerKeyMapping(Keybinds.CYCLE_MODE);
         KeyMappingHelper.registerKeyMapping(Keybinds.ADD_WAYPOINT);
         KeyMappingHelper.registerKeyMapping(Keybinds.REMOVE_WAYPOINT);
+        KeyMappingHelper.registerKeyMapping(Keybinds.WAYPOINT_MANAGER);
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, BarRenderer.ID, BarRenderer::render);
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
             (payload, context) -> BetterLocatorBarClient.onServerConfig(payload));

@@ -3,6 +3,7 @@ package com.enchantedwisp.betterlb.client;
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.core.tracking.EntityTracker;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
+import com.enchantedwisp.betterlb.client.core.waypoint.screen.WaypointManagerScreen;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.ServerConfigPayload;
@@ -68,6 +69,9 @@ public final class BetterLocatorBarClient {
         }
         while (Keybinds.REMOVE_WAYPOINT.consumeClick()) {
             client.gui.hud.setOverlayMessage(editWaypoint(client, config, loaded, false), false);
+        }
+        while (Keybinds.WAYPOINT_MANAGER.consumeClick()) {
+            if (client.gui.screen() == null) client.gui.setScreen(new WaypointManagerScreen(null));
         }
     }
 

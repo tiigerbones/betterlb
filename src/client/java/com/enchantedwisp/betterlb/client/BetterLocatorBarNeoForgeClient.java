@@ -35,6 +35,7 @@ public final class BetterLocatorBarNeoForgeClient {
             event.register(Keybinds.CYCLE_MODE);
             event.register(Keybinds.ADD_WAYPOINT);
             event.register(Keybinds.REMOVE_WAYPOINT);
+            event.register(Keybinds.WAYPOINT_MANAGER);
         });
         //? if >=26.4 {
         /^modBus.addListener(RegisterHudLayersEvent.class, event ->

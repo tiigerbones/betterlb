@@ -15,6 +15,7 @@ public final class Keybinds {
     public static final KeyMapping CYCLE_MODE = key("cycle_mode");
     public static final KeyMapping ADD_WAYPOINT = key("add_waypoint");
     public static final KeyMapping REMOVE_WAYPOINT = key("remove_waypoint");
+    public static final KeyMapping WAYPOINT_MANAGER = key("waypoint_manager");
 
     private static KeyMapping key(String name) {
         return new KeyMapping("key.better-lb." + name, InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);

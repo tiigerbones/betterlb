@@ -110,11 +110,32 @@ public abstract class SettingOption {
         if (note != null) {
             text.append(Component.literal(note).withStyle(ChatFormatting.YELLOW)).append("\n\n");
         }
-        if (tooltip != null && !tooltip.isEmpty()) {
-            text.append(Component.literal(tooltip)).append("\n\n");
+        if (tooltip != null && !tooltip.isEmpty()) text.append(Component.literal(tooltip));
+        String value = defaultText();
+        if (!value.isEmpty()) {
+            if (tooltip != null && !tooltip.isEmpty()) text.append("\n\n");
+            text.append(Component.literal("Default: " + value).withStyle(ChatFormatting.GRAY));
         }
-        text.append(Component.literal("Default: " + defaultText()).withStyle(ChatFormatting.GRAY));
         return text;
+    }
+
+    public static SettingOption action(String name, String tooltip, String label, Runnable action) {
+        return new SettingOption(name, tooltip) {
+            @Override
+            public AbstractWidget createWidget(Font font, int width) {
+                return Button.builder(Component.literal(label), button -> {
+                    if (!locked()) action.run();
+                }).size(width, ROW_HEIGHT).tooltip(buildTooltip()).build();
+            }
+
+            @Override
+            public void reset() {}
+
+            @Override
+            protected String defaultText() {
+                return "";
+            }
+        };
     }
 
     public static SettingOption header(String title) {
