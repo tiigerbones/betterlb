@@ -23,7 +23,7 @@ public final class BarRenderer {
     private static final int DOT_SIZE = 9;
     private static final String[] DIRECTIONS = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
     private static final int HEIGHT = 12;
-    private static final float DIRECTION_SCALE = 0.6F;
+    private static final float DIRECTION_SCALE = 0.7F;
     private static final int VANILLA_HEIGHT = 5;
     private static final int ACCENT = 0xFFFFD24A;
 
@@ -58,7 +58,7 @@ public final class BarRenderer {
         graphics.fill(center, top, center + 1, top + 2, ACCENT);
         graphics.fill(center, top + HEIGHT - 2, center + 1, top + HEIGHT, ACCENT);
 
-        var players = PlayerTracker.nearby(client, config, partialTick, yaw);
+        var players = PlayerTracker.collect(client, config, partialTick, yaw);
         // Keep the heading stationary as players enter and leave the field of view.
         int markerHeight = config.showPlayers ? DOT_SIZE + 2 : 0;
         int contentHeight = markerHeight + (config.showHeading ? client.font.lineHeight + 2 : 0);
