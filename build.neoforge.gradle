@@ -76,6 +76,7 @@ tasks.named('processResources') {
     def props = [:]
     register(props, 'id', 'mod.id')
     register(props, 'name', 'mod.name')
+    register(props, 'description', 'mod.description')
     register(props, 'version', 'mod.version')
     register(props, 'minecraft', 'mod.mc_compat')
 

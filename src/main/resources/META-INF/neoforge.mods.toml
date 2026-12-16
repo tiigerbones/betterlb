@@ -8,11 +8,9 @@ modId = "${id}"
 displayName = "${name}"
 version = "${version}"
 authors = "tiigerbones"
-description = "This is an example description! Tell everyone what your mod is about!"
-
-#logoFile = "assets/${id}/icon.png"
-#displayURL = "..."
-#issueTrackerUrl = "..."
+description = "${description}"
+iconFile = "assets/${id}/icon.png"
+displayURL = "https://github.com/tiigerbones/betterlb"
 
 [[mixins]]
 config = "betterlb.mixins.json"

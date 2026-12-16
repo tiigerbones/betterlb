@@ -47,6 +47,16 @@ loom {
         runDirectory = rootProject.file('run') // Shares the run directory between versions
         jvmArguments.add('-Dmixin.debug.export=true') // Exports transformed classes for debugging
     }
+
+    runConfigs.named('client') {
+        programArguments.addAll(['--username', 'Dev'])
+    }
+
+    runConfigs.create('testClient') {
+        client()
+        runDirectory = rootProject.file('run/test-client')
+        programArguments.addAll(['--username', 'Test Player'])
+    }
 }
 
 fabricApi {
@@ -106,6 +116,8 @@ tasks.named('processResources') {
     def props = [:]
     register(props, 'id', 'mod.id')
     register(props, 'name', 'mod.name')
+    register(props, 'description', 'mod.description')
+    register(props, 'fabric_loader_min', 'mod.fabric_loader_min')
     register(props, 'version', 'mod.version')
     register(props, 'minecraft', 'mod.mc_compat')
 
