@@ -1,7 +1,10 @@
 package com.enchantedwisp.betterlb.client.core.waypoint;
 
-/** Field names and defaults match the original waypoint JSON, including optional icon and death data. */
+import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
+
 public final class Waypoint {
+    public static final String SKULL = "icon:" + BetterLocatorBarCommon.MOD_ID + ":skull";
+
     public String name = "Waypoint";
     public String dimension = "minecraft:overworld";
     public int x;

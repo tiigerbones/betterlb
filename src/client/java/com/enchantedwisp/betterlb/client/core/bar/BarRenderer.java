@@ -1,8 +1,10 @@
 package com.enchantedwisp.betterlb.client.core.bar;
 
+import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClient;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.client.core.tracking.EntityTracker;
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.WaypointIcons;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -20,7 +22,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import java.util.List;
 
 public final class BarRenderer {
-    public static final Identifier ID = Identifier.fromNamespaceAndPath("better-lb", "locator_bar");
+    public static final Identifier ID = Identifier.fromNamespaceAndPath(BetterLocatorBarCommon.MOD_ID, "locator_bar");
     private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("hud/locator_bar_background");
     private static final Identifier[] DOTS = {
         Identifier.withDefaultNamespace("hud/locator_bar_dot/default_0"),
@@ -48,7 +50,8 @@ public final class BarRenderer {
     private BarRenderer() {}
 
     private static int iconSize(BetterLocatorBarClientConfig config) {
-        return config.showPlayers && config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
+        int size = config.showPlayers && config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
+        return config.waypointsEnabled ? Math.max(size, config.waypointIconSize.pixels) : size;
     }
 
     public static boolean prepareHotbar() {
@@ -201,6 +204,7 @@ public final class BarRenderer {
         int offset = (int) Math.round(marker.relativeYaw() * width / config.fieldOfView);
         int x = center + Math.clamp(offset, -limit, limit);
         int top, bottom;
+        int waypointSize = config.waypointIconSize.pixels;
         var skin = config.playerHeads && marker.info() != null ? marker.info().getSkin() : null;
         if (skin != null) {
             int size = config.headSize.pixels;
@@ -217,6 +221,10 @@ public final class BarRenderer {
             } finally {
                 graphics.pose().popMatrix();
             }
+        } else if (marker.waypoint() != null && WaypointIcons.draw(graphics, marker.waypoint(),
+                x - waypointSize / 2, middle - waypointSize / 2, waypointSize)) {
+            top = middle - waypointSize / 2;
+            bottom = top + waypointSize;
         } else {
             int index = config.dotsShrinkWithDistance ? dotIndex(marker.distanceSquared()) : (marker.waypoint() != null ? 0 : 1);
             top = middle - DOT_SIZE / 2;

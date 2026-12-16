@@ -3,6 +3,7 @@ package com.enchantedwisp.betterlb.client.core.waypoint.screen;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.WaypointIcons;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
@@ -151,11 +152,11 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
     @Override
     protected void drawContent(GuiGraphicsExtractor graphics) {
         if (!available) {
-            graphics.centeredText(font, Component.translatable("message.better-lb.waypoints_unavailable"), width / 2, TOP, ERROR);
+            graphics.centeredText(font, Component.translatable("message.betterlb.waypoints_unavailable"), width / 2, TOP, ERROR);
             return;
         }
         if (failed) {
-            graphics.centeredText(font, Component.translatable("message.better-lb.waypoint_save_failed"), width / 2, 50, ERROR);
+            graphics.centeredText(font, Component.translatable("message.betterlb.waypoint_save_failed"), width / 2, 50, ERROR);
         } else if (!BetterLocatorBarClientSettings.effective().waypointsEnabled) {
             graphics.centeredText(font, tr("waypoints.disabled"), width / 2, 50, 0xFFFFC860);
         }
@@ -164,7 +165,9 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
             var point = rows.get(page * perPage() + i);
             int y = TOP + i * ROW;
             graphics.fill(left, y, left + listWidth - 158, y + ROW - 1, i % 2 == 0 ? 0x30FFFFFF : 0x18FFFFFF);
-            graphics.fill(left + 5, y + 8, left + 14, y + 17, 0xFF000000 | point.color);
+            if (!WaypointIcons.draw(graphics, point, left + 2, y + 5, 16)) {
+                graphics.fill(left + 5, y + 8, left + 14, y + 17, 0xFF000000 | point.color);
+            }
             int space = listWidth - 182;
             graphics.text(font, fit(point.name, space), left + 19, y + 3, point.enabled ? TEXT : MUTED);
             graphics.text(font, fit(details(point), space), left + 19, y + 14, MUTED);

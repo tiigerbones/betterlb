@@ -9,6 +9,7 @@ import com.google.gson.JsonParseException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.storage.LevelResource;
 
 import java.io.IOException;
@@ -29,8 +30,7 @@ public final class WaypointStore {
     private static ClientPacketListener connection;
     private static Path file;
     private static List<Waypoint> entries = List.of();
-
-    private record Storage(Path source, Path destination) {}
+    private static Waypoint latestDeath;
 
     private WaypointStore() {}
 
@@ -38,6 +38,7 @@ public final class WaypointStore {
         connection = null;
         file = null;
         entries = List.of();
+        latestDeath = null;
     }
 
     public static List<Waypoint> all(Minecraft client) {
@@ -49,9 +50,8 @@ public final class WaypointStore {
         if (connection == current) return file != null;
         clear();
         if (current == null) return false;
-        Storage storage = storageFor(client);
-        if (storage == null) return false;
-        Path path = storage.source();
+        Path path = pathFor(client);
+        if (path == null) return false;
         connection = current;
         try {
             if (!Files.notExists(path)) {
@@ -62,9 +62,9 @@ public final class WaypointStore {
                         throw new JsonParseException("Invalid waypoint entry");
                     }
                 }
-                entries = List.of(saved);
+                setEntries(List.of(saved));
             }
-            file = storage.destination();
+            file = path;
             return true;
         } catch (IOException | JsonParseException e) {
             // Keep writes disabled for this session rather than replacing unreadable data.
@@ -73,7 +73,7 @@ public final class WaypointStore {
         }
     }
 
-    private static Storage storageFor(Minecraft client) {
+    private static Path pathFor(Minecraft client) {
         String prefix;
         String name;
         var server = client.getSingleplayerServer();
@@ -88,16 +88,52 @@ public final class WaypointStore {
             prefix = "mp_";
             name = data.ip;
         }
-        // Legacy names replaced spaces, ports and other special characters with underscores.
-        Path directory = BetterLocatorBarPlatform.configDir().resolve("better-lb").resolve("waypoints");
+        Path directory = BetterLocatorBarPlatform.configDir().resolve(BetterLocatorBarCommon.MOD_ID).resolve("waypoints");
         String safe = name.replaceAll("[^a-zA-Z0-9._-]", "_");
-        Path legacy = directory.resolve(prefix + safe + ".json");
-        if (!safe.contains("_") && safe.length() <= 120) return new Storage(legacy, legacy);
-        var id = UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
-        Path distinct = directory.resolve(prefix + safe.substring(0, Math.min(80, safe.length())) + "~" + id + ".json");
-        // An ambiguous legacy file is an import source only. Never write edits back to a shared name.
-        Path source = Files.notExists(distinct) && Files.exists(legacy) ? legacy : distinct;
-        return new Storage(source, distinct);
+        // Keep names distinct when replacing special characters or shortening long paths.
+        if (!safe.equals(name) || safe.length() > 120) {
+            var id = UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
+            safe = safe.substring(0, Math.min(80, safe.length())) + "~" + id;
+        }
+        return directory.resolve(prefix + safe + ".json");
+    }
+
+    private static void setEntries(List<Waypoint> points) {
+        entries = points;
+        latestDeath = null;
+        for (Waypoint point : entries) {
+            if (point.death) latestDeath = point;
+        }
+    }
+
+    public static boolean recordDeath(String dimension, BlockPos pos) {
+        String latest = Component.translatable("waypoint.betterlb.latest_death").getString();
+        var updated = new ArrayList<Waypoint>(entries.size() + 1);
+        for (Waypoint point : entries) {
+            if (point.death) {
+                point = point.copy();
+                point.death = false;
+                if (latest.equals(point.name)) {
+                    point.name = Component.translatable("waypoint.betterlb.old_death").getString();
+                }
+            }
+            updated.add(point);
+        }
+        Waypoint point = new Waypoint();
+        point.name = latest;
+        point.dimension = dimension;
+        point.x = pos.getX();
+        point.y = pos.getY();
+        point.z = pos.getZ();
+        point.color = 0xFFFF5555;
+        point.icon = Waypoint.SKULL;
+        point.death = true;
+        updated.add(point);
+        return save(updated);
+    }
+
+    public static Waypoint latestDeath() {
+        return latestDeath;
     }
 
     public static Waypoint add(String dimension, BlockPos pos) {
@@ -142,7 +178,7 @@ public final class WaypointStore {
         if (file == null) return false;
         try {
             ConfigIO.writeAtomically(file, GSON.toJson(updated));
-            entries = List.copyOf(updated);
+            setEntries(List.copyOf(updated));
             return true;
         } catch (IOException e) {
             BetterLocatorBarCommon.LOGGER.error("Could not save waypoints to {}", file, e);

@@ -3,6 +3,7 @@
   "package": "com.enchantedwisp.betterlb.client.mixin",
   "compatibilityLevel": "${java}",
   "client": [
+    "ClientPacketListenerMixin",
     "HudMixin",
     "LocatorBarMixin"
   ],

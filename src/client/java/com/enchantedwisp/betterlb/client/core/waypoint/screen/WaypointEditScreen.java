@@ -108,7 +108,7 @@ final class WaypointEditScreen extends WaypointScreenBase {
         draft.y = py;
         draft.z = pz;
         if (!WaypointStore.commit(original, draft)) {
-            error = Component.translatable("message.better-lb.waypoint_save_failed");
+            error = Component.translatable("message.betterlb.waypoint_save_failed");
             return;
         }
         manager.saved(draft);

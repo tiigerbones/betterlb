@@ -89,16 +89,16 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     @Comment("Draw passive mobs as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: true")
     public boolean passiveHeads = true;
 
-    @Comment("Show waypoints on the bar. Default: false")
-    public boolean waypointsEnabled = false;
+    @Comment("Show waypoints on the bar. Default: true")
+    public boolean waypointsEnabled = true;
     @Comment("Use Better Locator Bar waypoints. Turn off to use Xaero's Minimap waypoints when installed. Default: true")
     public boolean preferOwnWaypoints = true;
     @Comment("Waypoint range in blocks, 0 means unlimited (0-10000). Default: 0")
     public int waypointRange = 0;
     @Comment("Create a Latest Death skull waypoint when you die and keep previous markers as Old Death. Default: true")
     public boolean deathWaypoint = true;
-    @Comment("Remove the enabled Latest Death waypoint within 3 blocks in the same dimension. Default: false")
-    public boolean removeDeathWaypointOnArrival = false;
+    @Comment("Remove the enabled Latest Death waypoint within 3 blocks in the same dimension. Default: true")
+    public boolean removeDeathWaypointOnArrival = true;
 
     @Override
     public void sanitize() {

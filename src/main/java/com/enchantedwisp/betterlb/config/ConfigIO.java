@@ -1,5 +1,6 @@
 package com.enchantedwisp.betterlb.config;
 
+import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.platform.BetterLocatorBarPlatform;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -28,9 +29,8 @@ public final class ConfigIO {
 
     private ConfigIO() {}
 
-    // Keep the original filenames independent of the loader ID.
     public static Path file(String side) {
-        return BetterLocatorBarPlatform.configDir().resolve("better-lb-" + side + ".json5");
+        return BetterLocatorBarPlatform.configDir().resolve(BetterLocatorBarCommon.MOD_ID + "-" + side + ".json5");
     }
 
     public static <T extends Settings> T load(Path file, Supplier<T> defaults) {

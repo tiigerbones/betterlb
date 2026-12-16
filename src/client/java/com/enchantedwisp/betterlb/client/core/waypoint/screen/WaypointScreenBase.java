@@ -31,7 +31,7 @@ abstract class WaypointScreenBase extends Screen {
     }
 
     static Component tr(String key, Object... args) {
-        return Component.translatable("screen.better-lb." + key, args);
+        return Component.translatable("screen.betterlb." + key, args);
     }
 
     static String dimensionName(String id) {

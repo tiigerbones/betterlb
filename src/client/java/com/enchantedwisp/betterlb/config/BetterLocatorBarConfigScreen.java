@@ -209,9 +209,9 @@ public final class BetterLocatorBarConfigScreen {
                         () -> config.preferOwnWaypoints, v -> config.preferOwnWaypoints = v, defaults.preferOwnWaypoints))
                 .add(SettingOption.integer("Waypoint Range (blocks)", "How far away waypoints can be.\n0 means unlimited.",
                         0, 10000, () -> config.waypointRange, v -> config.waypointRange = v, defaults.waypointRange))
-                .add(SettingOption.toggle("Create Death Waypoint", "Mark each death with a Latest Death skull.\nEarlier markers remain as Old Death.\nTurning this off keeps existing markers. Applies to this mod's waypoints.",
+                .add(SettingOption.toggle("Create Death Waypoint", "Save a Latest Death skull even when waypoint display is off. Earlier markers remain as Old Death. Turning this off keeps existing markers.",
                         () -> config.deathWaypoint, v -> config.deathWaypoint = v, defaults.deathWaypoint))
-                .add(SettingOption.toggle("Remove Death Waypoint on Arrival", "Remove Latest Death within 3 blocks in the same dimension.\nHidden markers and Old Death waypoints are kept.",
+                .add(SettingOption.toggle("Remove Death Waypoint on Arrival", "With waypoints enabled, remove Latest Death within 3 blocks in the same dimension. Hidden markers and Old Death waypoints are kept.",
                         () -> config.removeDeathWaypointOnArrival, v -> config.removeDeathWaypointOnArrival = v, defaults.removeDeathWaypointOnArrival)));
     }
 }
