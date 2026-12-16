@@ -1,0 +1,43 @@
+# See https://stonecutter.kikugie.dev/wiki/v2/reference/gradle-api/structured-properties
+mod.id = "betterlb"
+mod.name = "Better Locator Bar"
+mod.group = "com.enchantedwisp.betterlb"
+mod.version = "0.1.0"
+
+publish.status = "stable"
+publish.dry_run = false
+publish.modrinth = true
+publish.modrinth_id = "AAAAAAAA"
+publish.curseforge = true
+publish.curseforge_id = "000000"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20.2"
+
+["26.4"]
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.4.1-rc-1", "26.4"]
+
+[fabric."26.4"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = ">=26.4.1-rc-1 <=26.4"
+deps.fabric_api = "0.169.4+26.4.1"
+
+[neoforge."26.4"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "[26.4]"
+deps.neo_loader = "26.4.0.34-beta"
+
+["26.3"]
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.3"]
+
+[fabric."26.3"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "26.3"
+deps.fabric_api = "0.169.4+26.3"
+
+[neoforge."26.3"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "[26.3]"
+deps.neo_loader = "26.3.0.119"

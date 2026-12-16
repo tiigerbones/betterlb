@@ -1,0 +1,26 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.150' apply false
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1' apply false
+    id 'co.uzzu.dotenv.gradle' version '4.0.0'
+}
+
+stonecutter.active '26.4-fabric'
+
+// See https://stonecutter.kikugie.dev/wiki/config/params
+stonecutter.parameters {
+    def (version, loader) = current.project.split('-', 2)
+
+    // Makes version- and loader-specific properties apply from `stonecutter.properties.toml`
+    properties.tags(version, loader)
+
+    // Adds constants to Stonecutter comments (i.e. for `//? if fabric {...`)
+    constants.match(loader, 'fabric', 'neoforge')
+
+    swaps['mod_version'] = "\"${properties.get('mod.version')}\";".toString()
+    swaps['minecraft'] = "\"${current.version}\";".toString()
+}
+
+stonecutter.tasks {
+    order 'publishModrinth'
+    order 'publishCurseforge'
+}
