@@ -1,9 +1,29 @@
 package com.enchantedwisp.betterlb.platform;
 
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+//? if fabric {
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+//?} else {
+/*import net.neoforged.neoforge.network.PacketDistributor;
+*///?}
+
 import java.nio.file.Path;
 
 public final class BetterLocatorBarPlatform {
     private BetterLocatorBarPlatform() {}
+
+    public static void send(ServerPlayer player, CustomPacketPayload payload) {
+        //? if fabric {
+        if (ServerPlayNetworking.canSend(player, payload.type())) {
+            ServerPlayNetworking.send(player, payload);
+        }
+        //?} else {
+        /*if (player.connection.hasChannel(payload.type())) {
+            PacketDistributor.sendToPlayer(player, payload);
+        }
+        *///?}
+    }
 
     public static String loaderName() {
         //? if fabric {

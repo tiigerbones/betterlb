@@ -1,5 +1,7 @@
 package com.enchantedwisp.betterlb.config;
 
+import com.google.gson.JsonParseException;
+
 import static com.enchantedwisp.betterlb.BetterLocatorBarCommon.LOGGER;
 
 public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
@@ -14,7 +16,16 @@ public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
     @Comment("Maximum player tracking distance in blocks (0-1024). 0 means unlimited. Default: 0")
     public int maxPlayerRange = 0;
 
-    private static BetterLocatorBarServerConfig local;
+    // Publish the config and its wire representation together for LAN hosts.
+    private record LocalConfig(BetterLocatorBarServerConfig config, String json) {
+        LocalConfig(BetterLocatorBarServerConfig config) {
+            this(config, ConfigIO.toJson(config));
+        }
+    }
+
+    private static volatile LocalConfig local;
+    private static BetterLocatorBarServerConfig synced;
+    private static int syncedRevision;
 
     @Override
     public void sanitize() {
@@ -26,17 +37,59 @@ public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
     }
 
     public static void load() {
-        local = ConfigIO.load(ConfigIO.file("server"), BetterLocatorBarServerConfig::new);
+        local = new LocalConfig(ConfigIO.load(ConfigIO.file("server"), BetterLocatorBarServerConfig::new));
     }
 
     public static BetterLocatorBarServerConfig local() {
         if (local == null) load();
-        return local;
+        return local.config();
+    }
+
+    public static String json() {
+        if (local == null) load();
+        return local.json();
     }
 
     public static boolean save(BetterLocatorBarServerConfig edited) {
         if (!ConfigIO.save(ConfigIO.file("server"), edited)) return false;
-        local = ConfigIO.copy(edited, BetterLocatorBarServerConfig.class);
+        local = new LocalConfig(ConfigIO.copy(edited, BetterLocatorBarServerConfig.class));
         return true;
+    }
+
+    // Client session only. Never persist a config received from a server.
+    public static boolean receive(String json) {
+        try {
+            synced = ConfigIO.fromJson(json, BetterLocatorBarServerConfig.class);
+            syncedRevision++;
+            return true;
+        } catch (JsonParseException e) {
+            LOGGER.warn("Ignoring unreadable server config", e);
+            return false;
+        }
+    }
+
+    public static void clearSynced() {
+        if (synced == null) return;
+        synced = null;
+        syncedRevision++;
+    }
+
+    public static BetterLocatorBarServerConfig synced() {
+        return synced;
+    }
+
+    public static int syncedRevision() {
+        return syncedRevision;
+    }
+
+    public static BetterLocatorBarServerConfig effective() {
+        return synced != null ? synced : local();
+    }
+
+    public void apply(BetterLocatorBarClientConfig client) {
+        if (!allowPlayerTracking) client.showPlayers = false;
+        if (maxPlayerRange > 0 && (client.playerRange == 0 || client.playerRange > maxPlayerRange)) {
+            client.playerRange = maxPlayerRange;
+        }
     }
 }

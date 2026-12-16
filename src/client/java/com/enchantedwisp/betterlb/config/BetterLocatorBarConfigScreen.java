@@ -5,6 +5,7 @@ import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.config.gui.SettingOption;
 import com.enchantedwisp.betterlb.config.gui.SettingsPage;
 import com.enchantedwisp.betterlb.config.gui.SettingsScreen;
+import com.enchantedwisp.betterlb.network.BetterLocatorBarNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -48,6 +49,11 @@ public final class BetterLocatorBarConfigScreen {
         if (serverChanged()) {
             if (!BetterLocatorBarServerConfig.save(server)) return false;
             savedServerConfig = ConfigIO.toJson(server);
+            var hosted = Minecraft.getInstance().getSingleplayerServer();
+            if (hosted != null) {
+                hosted.execute(() -> hosted.getPlayerList().getPlayers()
+                    .forEach(BetterLocatorBarNetworking::sendServerConfig));
+            }
         }
         return clientSaved;
     }

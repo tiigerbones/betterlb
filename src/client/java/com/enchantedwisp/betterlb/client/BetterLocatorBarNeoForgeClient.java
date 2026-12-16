@@ -3,19 +3,27 @@ package com.enchantedwisp.betterlb.client;
 //? if neoforge {
 /*import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarConfigScreen;
+import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
+import com.enchantedwisp.betterlb.network.ServerConfigPayload;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = BetterLocatorBarCommon.MOD_ID, dist = Dist.CLIENT)
 public final class BetterLocatorBarNeoForgeClient {
     public BetterLocatorBarNeoForgeClient(IEventBus modBus, ModContainer container) {
         BetterLocatorBarClient.init();
+        modBus.addListener(RegisterClientPayloadHandlersEvent.class, event ->
+            event.register(ServerConfigPayload.TYPE, (payload, context) -> BetterLocatorBarClient.onServerConfig(payload)));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class,
+            event -> BetterLocatorBarServerConfig.clearSynced());
         container.registerExtensionPoint(IConfigScreenFactory.class,
             (IConfigScreenFactory) (mod, parent) -> BetterLocatorBarConfigScreen.createConfigScreen(parent));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,

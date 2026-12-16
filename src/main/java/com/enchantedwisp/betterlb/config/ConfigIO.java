@@ -128,6 +128,13 @@ public final class ConfigIO {
         return GSON.toJson(settings);
     }
 
+    public static <T extends Settings> T fromJson(String json, Class<T> type) {
+        T settings = GSON.fromJson(json, type);
+        if (settings == null) throw new JsonParseException("Missing config");
+        settings.sanitize();
+        return settings;
+    }
+
     public static <T extends Settings> T copy(T settings, Class<T> type) {
         return GSON.fromJson(toJson(settings), type);
     }

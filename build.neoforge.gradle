@@ -52,7 +52,7 @@ neoForge {
         testClient {
             gameDirectory = rootProject.file('run/test-client')
             client()
-            programArguments.addAll(['--username', 'Test Player'])
+            programArguments.addAll(['--username', 'TestPlayer'])
         }
 
         server {
