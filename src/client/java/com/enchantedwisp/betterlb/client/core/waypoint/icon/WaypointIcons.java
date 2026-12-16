@@ -1,26 +1,101 @@
 package com.enchantedwisp.betterlb.client.core.waypoint.icon;
 
-import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
-import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerSkin;
 //? if >=26.4 {
 import net.minecraft.client.gui.GuiPipeline;
 //?} else {
 /*import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
 public final class WaypointIcons {
-    private static final Identifier SKULL = Identifier.fromNamespaceAndPath(BetterLocatorBarCommon.MOD_ID, "textures/gui/waypoint_icons/skull.png");
+    public static final String PLAYER = "player:";
+    private static final String FOLDER = "textures/gui/waypoint_icons";
+    private static Map<String, Identifier> textures;
+    private static int revision;
 
     private WaypointIcons() {}
 
-    public static boolean draw(GuiGraphicsExtractor graphics, Waypoint point, int x, int y, int size) {
-        if (!Waypoint.SKULL.equals(point.icon)) return false;
+    public static void reload() {
+        textures = null;
+        revision++;
+    }
+
+    public static int revision() {
+        return revision;
+    }
+
+    private static Map<String, Identifier> textures() {
+        if (textures == null) {
+            var found = new TreeMap<String, Identifier>();
+            var resources = Minecraft.getInstance().getResourceManager();
+            for (var id : resources.listResources(FOLDER, path -> path.getPath().endsWith(".png")).keySet()) {
+                String path = id.getPath();
+                String name = path.substring(FOLDER.length() + 1, path.length() - 4);
+                if (!name.isEmpty()) found.put("icon:" + id.getNamespace() + ":" + name, id);
+            }
+            textures = found;
+        }
+        return textures;
+    }
+
+    public static List<String> available() {
+        return List.copyOf(textures().keySet());
+    }
+
+    public static boolean isPlayer(String icon) {
+        return icon != null && icon.startsWith(PLAYER) && icon.length() > PLAYER.length();
+    }
+
+    public static PlayerSkin playerSkin(String icon) {
+        if (!isPlayer(icon)) return null;
+        var connection = Minecraft.getInstance().getConnection();
+        if (connection != null) {
+            String name = icon.substring(PLAYER.length());
+            for (var info : connection.getOnlinePlayers()) {
+                if (name.equalsIgnoreCase(info.getProfile().name())) return info.getSkin();
+            }
+        }
+        return DefaultPlayerSkin.getDefaultSkin();
+    }
+
+    public static Component label(String icon) {
+        if (icon == null || icon.isEmpty()) return Component.translatable("waypoint_icon.betterlb.dot");
+        if (isPlayer(icon)) return Component.translatable("waypoint_icon.betterlb.player", icon.substring(PLAYER.length()));
+        var id = textures().get(icon);
+        if (id == null) return Component.translatable("screen.betterlb.icons.missing", icon);
+        String path = id.getPath();
+        String name = path.substring(FOLDER.length() + 1, path.length() - 4);
+        String fallback = Character.toUpperCase(name.charAt(0)) + name.substring(1).replace('_', ' ');
+        return Component.translatableWithFallback("waypoint_icon." + id.getNamespace() + "." + name, fallback);
+    }
+
+    public static void drawPreview(GuiGraphicsExtractor graphics, String icon, int color, int x, int y) {
+        var skin = playerSkin(icon);
+        if (skin != null) {
+            PlayerFaceExtractor.extractRenderState(graphics, skin, x, y, 16);
+        } else if (!drawTexture(graphics, icon, x, y, 16)) {
+            graphics.fill(x + 3, y + 4, x + 12, y + 13, 0xFF000000 | color);
+        }
+    }
+
+    public static boolean drawTexture(GuiGraphicsExtractor graphics, String icon, int x, int y, int size) {
+        if (icon == null || icon.isEmpty()) return false;
+        var texture = textures().get(icon);
+        if (texture == null) return false;
         //? if >=26.4 {
-        graphics.blit(GuiPipeline.TEXTURED, SKULL, x, y, 0, 0, size, size, 16, 16, 16, 16);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16);
         //?} else {
-        /*graphics.blit(RenderPipelines.GUI_TEXTURED, SKULL, x, y, 0, 0, size, size, 16, 16, 16, 16);
+        /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16);
         *///?}
         return true;
     }

@@ -51,7 +51,7 @@ public final class BarRenderer {
 
     private static int iconSize(BetterLocatorBarClientConfig config) {
         int size = config.showPlayers && config.playerHeads ? Math.max(DOT_SIZE, config.headSize.pixels + 2) : DOT_SIZE;
-        return config.waypointsEnabled ? Math.max(size, config.waypointIconSize.pixels) : size;
+        return config.waypointsEnabled ? Math.max(size, config.waypointIconSize.pixels + 2) : size;
     }
 
     public static boolean prepareHotbar() {
@@ -206,8 +206,9 @@ public final class BarRenderer {
         int top, bottom;
         int waypointSize = config.waypointIconSize.pixels;
         var skin = config.playerHeads && marker.info() != null ? marker.info().getSkin() : null;
+        if (marker.waypoint() != null) skin = WaypointIcons.playerSkin(marker.waypoint().icon);
         if (skin != null) {
-            int size = config.headSize.pixels;
+            int size = marker.waypoint() == null ? config.headSize.pixels : waypointSize;
             int left = x - size / 2;
             int y = middle - size / 2;
             top = y - 1;
@@ -221,7 +222,7 @@ public final class BarRenderer {
             } finally {
                 graphics.pose().popMatrix();
             }
-        } else if (marker.waypoint() != null && WaypointIcons.draw(graphics, marker.waypoint(),
+        } else if (marker.waypoint() != null && WaypointIcons.drawTexture(graphics, marker.waypoint().icon,
                 x - waypointSize / 2, middle - waypointSize / 2, waypointSize)) {
             top = middle - waypointSize / 2;
             bottom = top + waypointSize;

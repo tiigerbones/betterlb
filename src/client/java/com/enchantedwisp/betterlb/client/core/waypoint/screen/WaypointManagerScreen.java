@@ -165,9 +165,7 @@ public final class WaypointManagerScreen extends WaypointScreenBase {
             var point = rows.get(page * perPage() + i);
             int y = TOP + i * ROW;
             graphics.fill(left, y, left + listWidth - 158, y + ROW - 1, i % 2 == 0 ? 0x30FFFFFF : 0x18FFFFFF);
-            if (!WaypointIcons.draw(graphics, point, left + 2, y + 5, 16)) {
-                graphics.fill(left + 5, y + 8, left + 14, y + 17, 0xFF000000 | point.color);
-            }
+            WaypointIcons.drawPreview(graphics, point.icon, point.color, left + 2, y + 5);
             int space = listWidth - 182;
             graphics.text(font, fit(point.name, space), left + 19, y + 3, point.enabled ? TEXT : MUTED);
             graphics.text(font, fit(details(point), space), left + 19, y + 14, MUTED);

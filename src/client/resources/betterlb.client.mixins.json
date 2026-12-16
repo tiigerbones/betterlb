@@ -4,6 +4,7 @@
   "compatibilityLevel": "${java}",
   "client": [
     "ClientPacketListenerMixin",
+    "MinecraftMixin",
     "HudMixin",
     "LocatorBarMixin"
   ],

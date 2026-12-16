@@ -2,6 +2,7 @@ package com.enchantedwisp.betterlb.client.core.waypoint.screen;
 
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointStore;
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.WaypointIcons;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.CommonComponents;
@@ -35,7 +36,7 @@ final class WaypointEditScreen extends WaypointScreenBase {
     }
 
     private int top() {
-        return Math.max(28, (height - 174) / 2);
+        return Math.max(28, (height - 204) / 2);
     }
 
     @Override
@@ -72,8 +73,10 @@ final class WaypointEditScreen extends WaypointScreenBase {
             }
             draft.color = 0xFF000000 | COLORS[next];
         });
-        button(tr("edit.save"), left, top + 158, 124, b -> save());
-        button(CommonComponents.GUI_CANCEL, left + 128, top + 158, 124, b -> onClose());
+        button(tr("edit.icon"), left, top + 128, 110, b ->
+            minecraft.gui.setScreen(new WaypointIconPickerScreen(this, draft.icon, draft.color, icon -> draft.icon = icon)));
+        button(tr("edit.save"), left, top + 184, 124, b -> save());
+        button(CommonComponents.GUI_CANCEL, left + 128, top + 184, 124, b -> onClose());
     }
 
     private void coordinate(int left, int top, String label, String value, Consumer<String> setter) {
@@ -124,7 +127,9 @@ final class WaypointEditScreen extends WaypointScreenBase {
         graphics.fill(left + 118, top + 103, left + 136, top + 121, 0xFF000000 | draft.color);
         graphics.outline(left + 118, top + 103, 18, 18, MUTED);
         graphics.text(font, String.format("#%06X", draft.color & 0xFFFFFF), left + 143, top + 108, TEXT);
-        graphics.text(font, fit(dimensionName(draft.dimension), WIDTH), left, top + 129, MUTED);
-        if (error != null) graphics.centeredText(font, error, width / 2, top + 144, ERROR);
+        WaypointIcons.drawPreview(graphics, draft.icon, draft.color, left + 119, top + 130);
+        graphics.text(font, fit(WaypointIcons.label(draft.icon).getString(), WIDTH - 143), left + 143, top + 134, TEXT);
+        graphics.text(font, fit(dimensionName(draft.dimension), WIDTH), left, top + 155, MUTED);
+        if (error != null) graphics.centeredText(font, error, width / 2, top + 170, ERROR);
     }
 }

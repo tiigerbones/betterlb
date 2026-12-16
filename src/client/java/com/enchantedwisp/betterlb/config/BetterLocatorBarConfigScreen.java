@@ -149,7 +149,7 @@ public final class BetterLocatorBarConfigScreen {
                 .add(SettingOption.choice("Head Size", "Size of player faces and mob heads on the bar.",
                         BetterLocatorBarClientConfig.IconSize.values(), new String[]{"Small", "Medium", "Large"},
                         () -> config.headSize, v -> config.headSize = v, defaults.headSize))
-                .add(SettingOption.choice("Waypoint Icon Size", "Size of waypoint icons on the bar,\nXaero's Minimap markers included.",
+                .add(SettingOption.choice("Waypoint Icon Size", "Size of waypoint icons and player heads assigned to waypoints on the bar.",
                         BetterLocatorBarClientConfig.IconSize.values(), new String[]{"Small", "Medium", "Large"},
                         () -> config.waypointIconSize, v -> config.waypointIconSize = v, defaults.waypointIconSize))
                 .add(SettingOption.toggle("Dots Shrink With Distance", "Coloured dots get smaller the farther away they are,\nlike vanilla's locator bar. Icons and heads keep their size.",
