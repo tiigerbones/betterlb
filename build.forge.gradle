@@ -81,6 +81,11 @@ java {
 }
 
 tasks.named('processResources') {
+    if (sc.current.version == '1.20.1') {
+        from(rootProject.file('src/overlays/1.20.1/resources'))
+        from(rootProject.file('LICENSE'))
+    }
+
     def props = [id: sc.properties.get('mod.id'), name: sc.properties.get('mod.name'),
         description: sc.properties.get('mod.description'), version: sc.properties.get('mod.version'),
         minecraft: sc.properties.get('mod.mc_compat'), java: "JAVA_${requiredJava.majorVersion}".toString()]

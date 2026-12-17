@@ -1,8 +1,18 @@
 Asset Licensing Notice
 
-All images and textures included in this project were created by or licensed to this project by FossilizeAmber and tiigerbones.
+Original project artwork
+
+The original images and textures created for Better Locator Bar were created by or licensed to this project by FossilizeAmber and tiigerbones.
 
 These assets are provided solely for use as part of this project. Any reproduction, redistribution, modification, extraction, or other use outside of this project requires the prior written permission of the respective copyright holder. All rights are reserved by the designers who own these images and textures.
+
+Minecraft assets
+
+Minecraft textures remain the property of their respective rights holders, including Mojang Studios and Microsoft. This includes the Minecraft 26.4 locator bar background, arrows and default dots bundled with the Minecraft 1.20.1 builds under assets/betterlb/textures/gui/sprites/hud/.
+
+The project authors claim no ownership of Minecraft assets. Neither the artwork terms above nor the MIT License below grant any rights to those assets. See https://www.minecraft.net/eula and https://www.minecraft.net/usage-guidelines.
+
+Better Locator Bar is an unofficial Minecraft mod. It is not approved by or associated with Mojang or Microsoft.
 
 MIT License
 

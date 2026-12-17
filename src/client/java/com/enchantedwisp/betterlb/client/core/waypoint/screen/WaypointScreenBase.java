@@ -2,6 +2,9 @@ package com.enchantedwisp.betterlb.client.core.waypoint.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+//? if <1.21.11 {
+/*import net.minecraft.client.gui.components.EditBox;
+*///?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -40,12 +43,24 @@ abstract class WaypointScreenBase extends Screen {
         return name.isEmpty() ? id : Character.toUpperCase(name.charAt(0)) + name.substring(1);
     }
 
+    //? if <1.21.11 {
+    /*@Override
+    public void tick() {
+        super.tick();
+        if (getFocused() instanceof EditBox box) box.tick();
+    }
+
+    *///?}
     @Override
     //? if >=26.4 {
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
-    //?} else {
+    //?} else if >=1.21.11 {
     /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    *///?} else {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        extractBackground(graphics);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     *///?}
         graphics.centeredText(font, title, width / 2, 10, TEXT);

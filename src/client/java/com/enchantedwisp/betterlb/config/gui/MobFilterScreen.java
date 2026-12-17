@@ -3,6 +3,9 @@ package com.enchantedwisp.betterlb.config.gui;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig.FilterMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+//? if <1.21.11 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?}
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
@@ -96,8 +99,10 @@ public final class MobFilterScreen extends Screen {
             if (!missing.remove(id)) {
                 //? if >=26.1 {
                 if (type == EntityTypes.PLAYER || type == EntityTypes.ARMOR_STAND || type == EntityTypes.MANNEQUIN) continue;
-                //?} else {
+                //?} else if >=1.21.11 {
                 /*if (type == EntityType.PLAYER || type == EntityType.ARMOR_STAND || type == EntityType.MANNEQUIN) continue;
+                *///?} else {
+                /*if (type == EntityType.PLAYER || type == EntityType.ARMOR_STAND) continue;
                 *///?}
                 if (type.getCategory() == MobCategory.MISC && !loaded.containsKey(type) && !DefaultAttributes.hasSupplier(type)) continue;
                 if (loaded.getOrDefault(type, defaultHostile(type)) != hostile) continue;
@@ -113,9 +118,11 @@ public final class MobFilterScreen extends Screen {
         //? if >=26.1 {
         return type.getCategory() == MobCategory.MONSTER && type != EntityTypes.CAMEL_HUSK
             && type != EntityTypes.SULFUR_CUBE && type != EntityTypes.ZOMBIE_HORSE && type != EntityTypes.ZOMBIE_NAUTILUS;
-        //?} else {
+        //?} else if >=1.21.11 {
         /*return type.getCategory() == MobCategory.MONSTER && type != EntityType.CAMEL_HUSK
             && type != EntityType.ZOMBIE_HORSE && type != EntityType.ZOMBIE_NAUTILUS;
+        *///?} else {
+        /*return type.getCategory() == MobCategory.MONSTER && type != EntityType.ZOMBIE_HORSE;
         *///?}
     }
 
@@ -165,7 +172,11 @@ public final class MobFilterScreen extends Screen {
     }
 
     private void refreshResults() {
+        //? if >=1.21.11 {
         double scroll = rows.scrollAmount();
+        //?} else {
+        /*double scroll = rows.getScrollAmount();
+        *///?}
         showResults();
         rows.setScrollAmount(scroll);
     }
@@ -197,6 +208,20 @@ public final class MobFilterScreen extends Screen {
         clear.setMessage(clearLabel());
     }
 
+    //? if <1.21.11 {
+    /*@Override
+    public void tick() {
+        super.tick();
+        if (getFocused() instanceof EditBox search) search.tick();
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        extractBackground(graphics);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    }
+
+    *///?}
     @Override
     public void onClose() {
         minecraft.gui.setScreen(parent);

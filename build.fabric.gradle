@@ -129,6 +129,11 @@ tasks.withType(ProcessResources).configureEach {
 }
 
 tasks.named('processResources') {
+    if (sc.current.version == '1.20.1') {
+        from(rootProject.file('src/overlays/1.20.1/resources'))
+        from(rootProject.file('LICENSE'))
+    }
+
     def register = { Map<String, String> map, String key, String property ->
         def value = sc.properties.get(property)
         inputs.property(key, value)
