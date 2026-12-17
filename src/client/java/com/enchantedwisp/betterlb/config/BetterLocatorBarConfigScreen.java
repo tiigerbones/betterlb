@@ -1,6 +1,9 @@
 package com.enchantedwisp.betterlb.config;
 
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
+//? if <1.21.11 {
+/*import com.enchantedwisp.betterlb.client.BetterLocatorBarClient;
+*///?}
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.client.core.waypoint.screen.WaypointManagerScreen;
 import com.enchantedwisp.betterlb.config.gui.MobFilterScreen;
@@ -45,13 +48,23 @@ public final class BetterLocatorBarConfigScreen {
                 BetterLocatorBarCommon.VERSION, configPages,
                 () -> BetterLocatorBarClientSettings.hasChanges() || serverChanged(), this::save) {
             private int revision = BetterLocatorBarServerConfig.syncedRevision();
+            //? if <1.21.11 {
+            /*private boolean missingTracking = BetterLocatorBarClient.missingServerTracking();
+            *///?}
 
             @Override
             public void tick() {
                 super.tick();
-                if (revision == BetterLocatorBarServerConfig.syncedRevision()) return;
+                boolean configChanged = revision != BetterLocatorBarServerConfig.syncedRevision();
+                boolean refresh = configChanged;
+                //? if <1.21.11 {
+                /*boolean missing = BetterLocatorBarClient.missingServerTracking();
+                refresh |= missing != missingTracking;
+                missingTracking = missing;
+                *///?}
+                if (!refresh) return;
                 revision = BetterLocatorBarServerConfig.syncedRevision();
-                if (localEdit == null) {
+                if (configChanged && localEdit == null) {
                     configPages.removeIf(page -> SERVER.equals(page.group()));
                     configPages.addAll(0, serverPages());
                 }
@@ -181,6 +194,10 @@ public final class BetterLocatorBarConfigScreen {
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
                 .add(SettingOption.integer("Player Range (blocks)", "How far away you can track other players.\n" + PLAYER_RANGE_HELP,
                         0, 1024, () -> config.playerRange, v -> config.playerRange = v, defaults.playerRange)
+                        //? if <1.21.11 {
+                        /*.inlineNote(() -> BetterLocatorBarClient.missingServerTracking()
+                                ? "Long-distance tracking requires Better Locator Bar on the server." : null)
+                        *///?}
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers)
                         .serverNote(() -> {
                             int limit = BetterLocatorBarServerConfig.syncedMaxPlayerRange();
