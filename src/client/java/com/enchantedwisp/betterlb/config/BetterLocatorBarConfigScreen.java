@@ -21,7 +21,7 @@ public final class BetterLocatorBarConfigScreen {
     //? if >=1.21.11 {
     private static final String PLAYER_RANGE_HELP = "Includes players beyond render distance.\n0 means no distance limit.";
     //?} else {
-    /*private static final String PLAYER_RANGE_HELP = "Only players loaded by the client can appear.\n0 removes the distance limit for loaded players.";
+    /*private static final String PLAYER_RANGE_HELP = "Tracking beyond view distance requires Better Locator Bar on the server.\n0 means no additional distance limit.";
     *///?}
 
     private final BetterLocatorBarServerConfig localEdit;

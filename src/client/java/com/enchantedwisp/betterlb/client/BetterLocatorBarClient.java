@@ -9,12 +9,15 @@ import com.enchantedwisp.betterlb.client.core.waypoint.screen.WaypointManagerScr
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.ServerConfigPayload;
+//? if <1.21.11 {
+/*import com.enchantedwisp.betterlb.network.PlayerMarkersPayload;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.network.Connection;
+import java.util.List;
+*///?}
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 import java.util.Locale;
 
@@ -22,6 +25,32 @@ public final class BetterLocatorBarClient {
     private static boolean hasCompass;
     private static LocalPlayer deadPlayer;
     private static Waypoint failedRemoval;
+
+    //? if <1.21.11 {
+    /*private static ClientLevel markerLevel;
+    private static List<PlayerMarkersPayload.Entry> playerMarkers = List.of();
+    private static int markerTicks;
+
+    public static void onPlayerMarkers(Connection connection, PlayerMarkersPayload payload) {
+        Minecraft client = Minecraft.getInstance();
+        var current = client.getConnection();
+        if (current == null || current.getConnection() != connection || !connection.isConnected()
+                || client.level == null || !client.level.dimension().identifier().equals(payload.dimension())) return;
+        markerLevel = client.level;
+        playerMarkers = payload.entries();
+        markerTicks = 40;
+    }
+
+    public static List<PlayerMarkersPayload.Entry> playerMarkers(ClientLevel level) {
+        return level == markerLevel ? playerMarkers : List.of();
+    }
+
+    private static void clearPlayerMarkers() {
+        markerLevel = null;
+        playerMarkers = List.of();
+        markerTicks = 0;
+    }
+    *///?}
 
     private BetterLocatorBarClient() {}
 
@@ -31,6 +60,9 @@ public final class BetterLocatorBarClient {
     }
 
     public static void disconnect() {
+        //? if <1.21.11 {
+        /*clearPlayerMarkers();
+        *///?}
         deadPlayer = null;
         failedRemoval = null;
         WaypointStore.clear();
@@ -69,6 +101,9 @@ public final class BetterLocatorBarClient {
     }
 
     public static void tick(Minecraft client) {
+        //? if <1.21.11 {
+        /*if (markerLevel != null && (markerLevel != client.level || --markerTicks <= 0)) clearPlayerMarkers();
+        *///?}
         if (client.player != deadPlayer) deadPlayer = null;
         if (client.player == null || client.level == null) {
             hasCompass = false;
@@ -76,7 +111,7 @@ public final class BetterLocatorBarClient {
             return;
         }
         hasCompass = BetterLocatorBarServerConfig.effective().requireCompass
-            && carriesCompass(client.player.getInventory());
+            && BetterLocatorBarCommon.carriesCompass(client.player.getInventory());
         while (Keybinds.TOGGLE.consumeClick()) {
             BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.get();
             config.enabled = !config.enabled;
@@ -135,16 +170,11 @@ public final class BetterLocatorBarClient {
         return hasCompass || !BetterLocatorBarServerConfig.effective().requireCompass;
     }
 
-    private static boolean carriesCompass(Inventory inventory) {
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            ItemStack stack = inventory.getItem(slot);
-            if (stack.getItem() == Items.COMPASS || stack.getItem() == Items.RECOVERY_COMPASS) return true;
-        }
-        return false;
-    }
-
     public static void onServerConfig(ServerConfigPayload payload) {
         if (!BetterLocatorBarServerConfig.receive(payload.json())) return;
+        //? if <1.21.11 {
+        /*clearPlayerMarkers();
+        *///?}
         BetterLocatorBarClientConfig client = BetterLocatorBarClientSettings.effective();
         BetterLocatorBarCommon.LOGGER.info("Server config synced (cap {}, player range {})",
             BetterLocatorBarServerConfig.effective().maxPlayerRange, client.showPlayers ? client.playerRange : "off");

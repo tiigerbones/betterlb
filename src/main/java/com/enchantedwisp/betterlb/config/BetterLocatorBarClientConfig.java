@@ -91,7 +91,7 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     //? if >=1.21.11 {
     @Comment("Player range in blocks, including players beyond render distance. 0 means no limit (0-1024). Default: 0")
     //?} else {
-    /*@Comment("Player range in blocks (0-1024). Only loaded players can appear. 0 means no additional distance limit. Default: 0")
+    /*@Comment("Player range in blocks (0-1024). Tracking beyond view distance requires Better Locator Bar on the server. 0 means no additional distance limit. Default: 0")
     *///?}
     public int playerRange = 0;
 

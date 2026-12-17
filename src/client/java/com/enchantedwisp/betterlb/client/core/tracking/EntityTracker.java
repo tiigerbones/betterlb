@@ -12,6 +12,7 @@ import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.component.DataComponents;
 //?} else {
 /*import com.enchantedwisp.betterlb.client.core.waypoint.icon.LegacyMapIcons;
+import com.enchantedwisp.betterlb.client.BetterLocatorBarClient;
 import net.minecraft.nbt.Tag;
 *///?}
 import net.minecraft.resources.Identifier;
@@ -31,9 +32,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 //? if >=1.21.11 {
 import net.minecraft.world.item.component.MapDecorations;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 //?}
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -284,6 +285,21 @@ public final class EntityTracker {
                     Double.NaN, null, null, config.playerHeadOutlines, 255, null, null));
             });
         }
-        //?}
+        //?} else {
+        /*if (!config.showPlayers) return;
+        for (var remote : BetterLocatorBarClient.playerMarkers(client.level)) {
+            UUID id = remote.id();
+            // A loaded player always wins, even when filtered out by stealth or range.
+            if (!seen.add(id)) continue;
+            PlayerInfo info = connection.getPlayerInfo(id);
+            if (info == null || (respectStealth && info.getGameMode() == GameType.SPECTATOR)) continue;
+            double distanceSquared = (double) remote.distance() * remote.distance();
+            if (distanceSquared > rangeSquared) continue;
+            double angle = Mth.wrapDegrees(remote.bearing() / 100.0 - yaw);
+            if (Math.abs(angle) > halfFov) continue;
+            markers.add(new Marker(playerColor(id), info, info.getProfile().name(), angle, distanceSquared,
+                remote.elevation() * 4.0, null, null, config.playerHeadOutlines, 255, null, null));
+        }
+        *///?}
     }
 }

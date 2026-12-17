@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 //?} else {
 /*import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import com.enchantedwisp.betterlb.network.PlayerMarkersPayload;
 *///?}
 
 public final class BetterLocatorBarFabricClient implements ClientModInitializer {
@@ -33,6 +34,8 @@ public final class BetterLocatorBarFabricClient implements ClientModInitializer 
         //?} else {
         /*ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
             (payload, player, sender) -> BetterLocatorBarClient.onServerConfig(payload));
+        ClientPlayNetworking.registerGlobalReceiver(PlayerMarkersPayload.TYPE,
+            (payload, player, sender) -> BetterLocatorBarClient.onPlayerMarkers(player.connection.getConnection(), payload));
         *///?}
         // A clientbound-only channel cannot be detected with canSend. A late sync replaces this fallback.
         ClientChunkEvents.CHUNK_LOAD.register((level, chunk) -> BetterLocatorBarServerConfig.markSyncUnavailable());

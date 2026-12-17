@@ -16,11 +16,7 @@ public final class BetterLocatorBarServerConfig implements ConfigIO.Settings {
     public boolean keepCompassOnDeath = false;
     @Comment("Allow players to track other players on the bar. Default: true")
     public boolean allowPlayerTracking = true;
-    //? if >=1.21.11 {
-    @Comment("Maximum player tracking distance in blocks (0-1024). 0 means unlimited. Default: 0")
-    //?} else {
-    /*@Comment("Maximum player tracking distance in blocks (0-1024). Clients can only track loaded players. 0 means no server cap. Default: 0")
-    *///?}
+    @Comment("Maximum player tracking distance in blocks (0-1024). 0 means no server cap. Default: 0")
     public int maxPlayerRange = 0;
 
     // Publish the config and its wire representation together for LAN hosts.

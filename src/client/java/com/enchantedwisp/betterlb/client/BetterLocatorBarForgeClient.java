@@ -27,13 +27,13 @@ public final class BetterLocatorBarForgeClient {
         modBus.addListener(BetterLocatorBarForgeClient::registerKeys);
         modBus.addListener(BetterLocatorBarForgeClient::registerOverlays);
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForgeClient::onClientTick);
-        BetterLocatorBarNetworking.setClientHandler((connection, payload) -> {
+        BetterLocatorBarNetworking.setClientHandlers((connection, payload) -> {
             // Ignore queued packets from a world the client has already left.
             var current = Minecraft.getInstance().getConnection();
             if (current != null && current.getConnection() == connection && connection.isConnected()) {
                 BetterLocatorBarClient.onServerConfig(payload);
             }
-        });
+        }, BetterLocatorBarClient::onPlayerMarkers);
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForgeClient::onLogin);
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForgeClient::onLogout);
     }
