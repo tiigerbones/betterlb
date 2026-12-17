@@ -1,16 +1,28 @@
 package com.enchantedwisp.betterlb.client;
 
 //? if forge {
-/*import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
+/*import com.enchantedwisp.betterlb.config.BetterLocatorBarConfigScreen;
+import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.BetterLocatorBarNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
 
 public final class BetterLocatorBarForgeClient {
     private BetterLocatorBarForgeClient() {}
 
-    public static void registerNetworking() {
+    public static void init(IEventBus modBus) {
+        BetterLocatorBarClient.init();
+        ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+            () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) ->
+                BetterLocatorBarConfigScreen.createConfigScreen(parent)));
+        modBus.addListener(BetterLocatorBarForgeClient::registerKeys);
+        MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForgeClient::onClientTick);
         BetterLocatorBarNetworking.setClientHandler((connection, payload) -> {
             // Ignore queued packets from a world the client has already left.
             var current = Minecraft.getInstance().getConnection();
@@ -20,6 +32,14 @@ public final class BetterLocatorBarForgeClient {
         });
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForgeClient::onLogin);
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForgeClient::onLogout);
+    }
+
+    private static void registerKeys(RegisterKeyMappingsEvent event) {
+        Keybinds.ALL.forEach(event::register);
+    }
+
+    private static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) BetterLocatorBarClient.tick(Minecraft.getInstance());
     }
 
     private static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {

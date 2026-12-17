@@ -7,6 +7,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 //?}
 
+import java.util.List;
+
 public final class Keybinds {
     //? if >=1.21.11 {
     private static final Identifier CATEGORY_ID = Identifier.fromNamespaceAndPath(BetterLocatorBarCommon.MOD_ID, "main");
@@ -23,6 +25,7 @@ public final class Keybinds {
     public static final KeyMapping ADD_WAYPOINT = key("add_waypoint");
     public static final KeyMapping REMOVE_WAYPOINT = key("remove_waypoint");
     public static final KeyMapping WAYPOINT_MANAGER = key("waypoint_manager");
+    static final List<KeyMapping> ALL = List.of(TOGGLE, CYCLE_MODE, ADD_WAYPOINT, REMOVE_WAYPOINT, WAYPOINT_MANAGER);
 
     private static KeyMapping key(String name) {
         return new KeyMapping("key." + BetterLocatorBarCommon.MOD_ID + "." + name, InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);

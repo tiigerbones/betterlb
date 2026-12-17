@@ -1,7 +1,9 @@
 package com.enchantedwisp.betterlb.client;
 
 //? if fabric {
+//? if >=1.21.11 {
 import com.enchantedwisp.betterlb.client.core.bar.BarRenderer;
+//?}
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.ServerConfigPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -10,19 +12,19 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+//? if >=1.21.11 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+//?}
 
 public final class BetterLocatorBarFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         BetterLocatorBarClient.init();
-        KeyMappingHelper.registerKeyMapping(Keybinds.TOGGLE);
-        KeyMappingHelper.registerKeyMapping(Keybinds.CYCLE_MODE);
-        KeyMappingHelper.registerKeyMapping(Keybinds.ADD_WAYPOINT);
-        KeyMappingHelper.registerKeyMapping(Keybinds.REMOVE_WAYPOINT);
-        KeyMappingHelper.registerKeyMapping(Keybinds.WAYPOINT_MANAGER);
+        Keybinds.ALL.forEach(key -> KeyMappingHelper.registerKeyMapping(key));
+        //? if >=1.21.11 {
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, BarRenderer.ID, BarRenderer::render);
+        //?}
         //? if >=1.20.5 {
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
             (payload, context) -> BetterLocatorBarClient.onServerConfig(payload));

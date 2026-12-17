@@ -9,6 +9,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
 @Mod(BetterLocatorBarCommon.MOD_ID)
@@ -18,7 +19,9 @@ public final class BetterLocatorBarForge {
         BetterLocatorBarNetworking.registerPayloads();
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForge::onServerStarting);
         MinecraftForge.EVENT_BUS.addListener(BetterLocatorBarForge::onDatapackSync);
-        if (FMLEnvironment.dist == Dist.CLIENT) BetterLocatorBarForgeClient.registerNetworking();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            BetterLocatorBarForgeClient.init(FMLJavaModLoadingContext.get().getModEventBus());
+        }
     }
 
     private static void onServerStarting(ServerStartingEvent event) {
