@@ -2,11 +2,14 @@ package com.enchantedwisp.betterlb.client.mixin;
 
 import com.enchantedwisp.betterlb.client.core.bar.BarRenderer;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(Hud.class)
+//? if >=26.1 {
+@Mixin(net.minecraft.client.gui.Hud.class)
+//?} else {
+/*@Mixin(net.minecraft.client.gui.Gui.class)
+*///?}
 public abstract class HudMixin {
     // Only the Vanilla position shares the contextual slot with XP.
     @ModifyExpressionValue(
