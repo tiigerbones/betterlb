@@ -220,7 +220,11 @@ public final class EntityTracker {
         }
 
         if (config.showPlayers && camera != null) {
+            //? if >=26.1 {
             var mainCamera = client.gameRenderer.mainCamera();
+            //?} else {
+            /*var mainCamera = client.gameRenderer.getMainCamera();
+            *///?}
             connection.getWaypointManager().forEachWaypoint(camera, waypoint -> {
                 UUID id = waypoint.id().left().orElse(null);
                 if (id == null || !seen.add(id)) return;

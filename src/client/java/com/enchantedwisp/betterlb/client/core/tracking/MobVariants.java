@@ -32,6 +32,12 @@ public final class MobVariants {
         if (mob instanceof Panda panda) return panda.getVariant().getSerializedName();
         for (DataComponentType<?> type : COMPONENTS) {
             Object value = mob.get(type);
+            //? if <26.1 {
+            /*// Chicken and zombie nautilus variants can be stored as a holder or a registry key.
+            if (value instanceof net.minecraft.world.item.EitherHolder<?> variant) {
+                value = variant.unwrap(mob.registryAccess()).orElse(null);
+            }
+            *///?}
             if (value instanceof Holder<?> holder) {
                 String name = holder.getRegisteredName();
                 return name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;

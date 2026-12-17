@@ -93,8 +93,17 @@ public final class HeadEquipment {
     public static HeadEquipment pet(Mob mob, boolean collars, boolean armor) {
         Collar collar = null;
         if (collars) {
-            if (mob instanceof Wolf wolf) collar = new Collar(collarColor(wolf.getCollarColor()), wolf.isBaby() ? 7 : 8);
-            else if (mob instanceof Cat cat) collar = new Collar(collarColor(cat.getCollarColor()), 0);
+            if (mob instanceof Wolf wolf) {
+                //? if >=26.1 {
+                int height = wolf.isBaby() ? 7 : 8;
+                //?} else {
+                /*// Pups use the adult portrait on 1.21.11.
+                int height = 8;
+                *///?}
+                collar = new Collar(collarColor(wolf.getCollarColor()), height);
+            } else if (mob instanceof Cat cat) {
+                collar = new Collar(collarColor(cat.getCollarColor()), 0);
+            }
         }
         if (armor && !mob.isBaby()) {
             Overlay type = switch (mob) {
