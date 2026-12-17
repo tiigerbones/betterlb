@@ -88,7 +88,11 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public boolean playerHelmets = false;
     @Comment("Draw a border around each player head in the player’s dot color. Default: true")
     public boolean playerHeadOutlines = false;
+    //? if >=1.21.11 {
     @Comment("Player range in blocks, including players beyond render distance. 0 means no limit (0-1024). Default: 0")
+    //?} else {
+    /*@Comment("Player range in blocks (0-1024). Only loaded players can appear. 0 means no additional distance limit. Default: 0")
+    *///?}
     public int playerRange = 0;
 
     @Comment("Show your own tamed animals on the bar. Default: true")

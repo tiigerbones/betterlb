@@ -8,21 +8,29 @@ import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
+//? if >=1.21.11 {
 import net.minecraft.core.component.DataComponents;
+//?}
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.happyghast.HappyGhast;
+//?} else {
+/*import net.minecraft.world.entity.animal.horse.AbstractHorse;
+*///?}
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+//? if >=1.21.11 {
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.component.MapDecorations;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
+//?}
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -68,7 +76,9 @@ public final class EntityTracker {
         List<Marker> markers = new ArrayList<>();
         if (config.waypointsEnabled) {
             collectWaypoints(client, config, viewer, yaw, markers);
+            //? if >=1.21.11 {
             collectHeldMaps(client, config, viewer, yaw, markers);
+            //?}
         }
         if (config.showPlayers || trackMobs) collectEntities(client, config, partialTick, yaw, viewer, trackMobs, markers);
         markers.sort(Comparator.comparingDouble(Marker::distanceSquared).reversed());
@@ -81,6 +91,7 @@ public final class EntityTracker {
         return dx == 0 && dz == 0 ? 0 : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
     }
 
+    //? if >=1.21.11 {
     private record MapTarget(double x, double z, Identifier sprite) {}
 
     // Only item decorations carry world coordinates. The rendered map also includes moving player icons.
@@ -116,6 +127,7 @@ public final class EntityTracker {
         }
     }
 
+    //?}
     private static double waypointRangeSquared(BetterLocatorBarClientConfig config) {
         return config.waypointRange == 0 ? Double.POSITIVE_INFINITY : (double) config.waypointRange * config.waypointRange;
     }
@@ -142,6 +154,17 @@ public final class EntityTracker {
         collectWaypoints(client, config, client.player.position(), client.player.getYRot(), visible);
         return visible.stream().min(Comparator.comparingDouble((Marker marker) -> Math.abs(marker.relativeYaw()))
             .thenComparingDouble(Marker::distanceSquared)).map(Marker::waypoint).orElse(null);
+    }
+
+    private static boolean ownedBy(Mob mob, Player player) {
+        if (!(mob instanceof OwnableEntity ownable)) return false;
+        //? if >=1.21.11 {
+        var owner = ownable.getOwnerReference();
+        return owner != null && owner.matches(player);
+        //?} else {
+        /*// A tame flag alone cannot tell us who owns a horse.
+        return player.getUUID().equals(ownable.getOwnerUUID());
+        *///?}
     }
 
     private static void collectEntities(Minecraft client, BetterLocatorBarClientConfig config, float partialTick,
@@ -172,8 +195,7 @@ public final class EntityTracker {
                 outlined = config.playerHeadOutlines;
             } else if (entity instanceof Mob mob && mob.isAlive()) {
                 // Only a confirmed owner counts. A hidden pet must not fall through to passive tracking.
-                var owner = mob instanceof OwnableEntity ownable ? ownable.getOwnerReference() : null;
-                if (owner != null && owner.matches(client.player)) {
+                if (ownedBy(mob, client.player)) {
                     if (!config.showTamed) continue;
                     limit = config.tamedRange * config.tamedRange;
                     color = TAMED_COLOR;
@@ -211,7 +233,11 @@ public final class EntityTracker {
                 equipment = HeadEquipment.helmet(player);
             } else if (portrait != null && entity instanceof Mob mob) {
                 // Visible mounts can have equipment without a synced owner.
+                //? if >=1.21.11 {
                 boolean armor = config.petArmor && (pet || mob instanceof AbstractHorse || mob instanceof HappyGhast);
+                //?} else {
+                /*boolean armor = config.petArmor && (pet || mob instanceof AbstractHorse);
+                *///?}
                 boolean collar = config.petCollars && pet;
                 if (armor || collar) equipment = HeadEquipment.pet(mob, collar, armor);
             }
@@ -219,6 +245,7 @@ public final class EntityTracker {
                 target.y - viewer.y, null, portrait, outlined, alpha, null, equipment));
         }
 
+        //? if >=1.21.11 {
         if (config.showPlayers && camera != null) {
             //? if >=26.1 {
             var mainCamera = client.gameRenderer.mainCamera();
@@ -241,5 +268,6 @@ public final class EntityTracker {
                     Double.NaN, null, null, config.playerHeadOutlines, 255, null, null));
             });
         }
+        //?}
     }
 }

@@ -18,6 +18,11 @@ import java.util.List;
 public final class BetterLocatorBarConfigScreen {
     private static final String SERVER = "Server";
     private static final String CLIENT = "Client";
+    //? if >=1.21.11 {
+    private static final String PLAYER_RANGE_HELP = "Includes players beyond render distance.\n0 means no distance limit.";
+    //?} else {
+    /*private static final String PLAYER_RANGE_HELP = "Only players loaded by the client can appear.\n0 removes the distance limit for loaded players.";
+    *///?}
 
     private final BetterLocatorBarServerConfig localEdit;
     private String savedServerConfig;
@@ -98,7 +103,7 @@ public final class BetterLocatorBarConfigScreen {
                         () -> server.allowPlayerTracking, v -> server.allowPlayerTracking = v, serverDefaults.allowPlayerTracking))
                 .add(SettingOption.toggle("Respect Stealth", "Hide invisible, sneaking and spectating players from everyone's bar.",
                         () -> server.respectStealth, v -> server.respectStealth = v, serverDefaults.respectStealth))
-                .add(SettingOption.integer("Max Player Range (blocks)", "Furthest a player can be and still show on the bar,\nincluding players beyond render distance.\n0 means no limit.",
+                .add(SettingOption.integer("Max Player Range (blocks)", "Maximum tracking distance for everyone.\n" + PLAYER_RANGE_HELP,
                         0, 1024, () -> server.maxPlayerRange, v -> server.maxPlayerRange = v, serverDefaults.maxPlayerRange)));
         if (remote) {
             for (SettingsPage page : configPages) {
@@ -174,7 +179,7 @@ public final class BetterLocatorBarConfigScreen {
                 .add(SettingOption.toggle("Colored Outlines", "Draw a border around each player head in the player’s dot color.",
                         () -> config.playerHeadOutlines, v -> config.playerHeadOutlines = v, defaults.playerHeadOutlines)
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
-                .add(SettingOption.integer("Player Range (blocks)", "How far away players can be, including players\nbeyond render distance.\n0 means no limit.",
+                .add(SettingOption.integer("Player Range (blocks)", "How far away you can track other players.\n" + PLAYER_RANGE_HELP,
                         0, 1024, () -> config.playerRange, v -> config.playerRange = v, defaults.playerRange)
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers)
                         .serverNote(() -> {
