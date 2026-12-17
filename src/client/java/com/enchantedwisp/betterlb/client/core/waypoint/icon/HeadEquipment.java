@@ -31,6 +31,7 @@ import java.util.Optional;
 /** Equipment layers are shared across entities. Only the dye and collar change per marker. */
 public final class HeadEquipment {
     private record Layer(Identifier texture, Optional<EquipmentClientInfo.Dyeable> dyeable) {}
+    private record Collar(int color, int wolfHeight) {}
 
     private enum Overlay {
         HELMET(LayerType.HUMANOID, "player_helmet"),
@@ -53,9 +54,9 @@ public final class HeadEquipment {
 
     private final List<Layer> layers;
     private final Integer dye;
-    private final int collar;
+    private final Collar collar;
 
-    private HeadEquipment(List<Layer> layers, Integer dye, int collar) {
+    private HeadEquipment(List<Layer> layers, Integer dye, Collar collar) {
         this.layers = layers;
         this.dye = dye;
         this.collar = collar;
@@ -86,14 +87,14 @@ public final class HeadEquipment {
     }
 
     public static HeadEquipment helmet(Player player) {
-        return equipped(player.getItemBySlot(EquipmentSlot.HEAD), Overlay.HELMET, 0);
+        return equipped(player.getItemBySlot(EquipmentSlot.HEAD), Overlay.HELMET, null);
     }
 
     public static HeadEquipment pet(Mob mob, boolean collars, boolean armor) {
-        int collar = 0;
+        Collar collar = null;
         if (collars) {
-            if (mob instanceof Wolf wolf) collar = collarColor(wolf.getCollarColor());
-            else if (mob instanceof Cat cat) collar = collarColor(cat.getCollarColor());
+            if (mob instanceof Wolf wolf) collar = new Collar(collarColor(wolf.getCollarColor()), wolf.isBaby() ? 7 : 8);
+            else if (mob instanceof Cat cat) collar = new Collar(collarColor(cat.getCollarColor()), 0);
         }
         if (armor && !mob.isBaby()) {
             Overlay type = switch (mob) {
@@ -105,7 +106,7 @@ public final class HeadEquipment {
             };
             if (type != null) return equipped(mob.getItemBySlot(EquipmentSlot.BODY), type, collar);
         }
-        return collar == 0 ? null : new HeadEquipment(List.of(), null, collar);
+        return collar == null ? null : new HeadEquipment(List.of(), null, collar);
     }
 
     private static int collarColor(DyeColor color) {
@@ -116,7 +117,7 @@ public final class HeadEquipment {
         *///?}
     }
 
-    private static HeadEquipment equipped(ItemStack stack, Overlay type, int collar) {
+    private static HeadEquipment equipped(ItemStack stack, Overlay type, Collar collar) {
         var equipment = stack.get(DataComponents.EQUIPPABLE);
         if (equipment != null && equipment.assetId().isPresent()) {
             var armor = ARMOR.get(equipment.assetId().get().identifier());
@@ -125,7 +126,7 @@ public final class HeadEquipment {
                 return new HeadEquipment(armor.get(type), dye == null ? null : dye.rgb(), collar);
             }
         }
-        return collar == 0 ? null : new HeadEquipment(List.of(), null, collar);
+        return collar == null ? null : new HeadEquipment(List.of(), null, collar);
     }
 
     public void draw(GuiGraphicsExtractor graphics, int x, int y, int size, int alpha) {
@@ -138,10 +139,22 @@ public final class HeadEquipment {
             }
             WaypointIcons.drawTinted(graphics, layer.texture(), x, y, size, (alpha << 24) | (color & 0xFFFFFF));
         }
-        // The neck is outside the face crop. Use the spare row between the chin and elevation arrow.
-        if (collar != 0) {
+        if (collar == null) return;
+        int color = (alpha << 24) | (collar.color() & 0xFFFFFF);
+        int chin = y + size;
+        if (collar.wolfHeight() > 0) {
+            // Adult and pup faces are six texels wide, with two rows of ears above the cheeks.
+            float scale = size / (float) collar.wolfHeight();
+            int margin = Math.round((size - 6 * scale) / 2);
+            int left = x + margin - 1;
+            int right = x + size - margin;
+            int top = y + Math.round(2 * scale);
+            graphics.fill(left, top, left + 1, chin, color);
+            graphics.fill(right, top, right + 1, chin, color);
+            graphics.fill(left, chin, right + 1, chin + 1, color);
+        } else {
             int inset = Math.max(1, size / 4);
-            graphics.fill(x + inset, y + size, x + size - inset, y + size + 1, (alpha << 24) | (collar & 0xFFFFFF));
+            graphics.fill(x + inset, chin, x + size - inset, chin + 1, color);
         }
     }
 }
