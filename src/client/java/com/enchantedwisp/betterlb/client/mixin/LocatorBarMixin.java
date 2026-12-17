@@ -1,5 +1,6 @@
 package com.enchantedwisp.betterlb.client.mixin;
 
+//? if >=1.21.11 {
 import com.enchantedwisp.betterlb.client.core.bar.BarRenderer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,3 +43,4 @@ public abstract class LocatorBarMixin {
         ci.cancel();
     }
 }
+//?}

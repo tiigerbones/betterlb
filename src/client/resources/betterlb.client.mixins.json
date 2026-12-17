@@ -2,12 +2,7 @@
   "required": true,
   "package": "com.enchantedwisp.betterlb.client.mixin",
   "compatibilityLevel": "${java}",
-  "client": [
-    "ClientPacketListenerMixin",
-    "MinecraftMixin",
-    "HudMixin",
-    "LocatorBarMixin"
-  ],
+  "client": ${client_mixins},
   "injectors": {
     "defaultRequire": 1
   }

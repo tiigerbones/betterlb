@@ -45,7 +45,7 @@ public final class BarRenderer {
     private static final int ACCENT = 0xFFFFD24A;
     private static final float ICON_OUTLINE_OPACITY = 0.5F;
 
-    // Reuse the markers collected when Minecraft chose the contextual slot.
+    // Keep the background and the markers above the XP level on the same snapshot.
     private static List<EntityTracker.Marker> hotbarMarkers = List.of();
 
     private BarRenderer() {}
@@ -72,6 +72,9 @@ public final class BarRenderer {
         if (config.barAnchor != BetterLocatorBarClientConfig.Anchor.VANILLA || !config.enabled
                 || client.player == null || client.level == null || client.gui.hud.isHidden()
                 || !BetterLocatorBarClient.canShowBar()) return false;
+        //? if <1.21.11 {
+        /*if (client.player.jumpableVehicle() != null) return false;
+        *///?}
 
         float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(true);
         hotbarMarkers = EntityTracker.collect(client, config, partialTick, client.player.getViewYRot(partialTick));
@@ -83,14 +86,33 @@ public final class BarRenderer {
         var config = BetterLocatorBarClientSettings.effective();
         var bounds = BarPlacement.of(config).bounds(graphics.guiWidth(), graphics.guiHeight(),
             config.barWidth, markerRadius(config));
+        //? if >=1.21.11 {
         drawCompactBackground(graphics, bounds, config);
+        //?} else {
+        /*try (var state = new LegacyHud(graphics)) {
+            drawCompactBackground(graphics, bounds, config);
+        }
+        *///?}
     }
 
     public static void renderHotbarMarkers(GuiGraphicsExtractor graphics) {
         if (hotbarMarkers.isEmpty()) return;
         var markers = hotbarMarkers;
         hotbarMarkers = List.of();
+        //? if >=1.21.11 {
         drawBar(graphics, BetterLocatorBarClientSettings.effective(), markers, 0.0);
+        //?} else {
+        /*try (var state = new LegacyHud(graphics)) {
+            graphics.pose().pushMatrix();
+            try {
+                // Cover the level's text and shadow even when depth testing is enabled.
+                graphics.pose().translate(0, 0, 2);
+                drawBar(graphics, BetterLocatorBarClientSettings.effective(), markers, 0.0);
+            } finally {
+                graphics.pose().popMatrix();
+            }
+        }
+        *///?}
     }
 
     private static int markerRadius(BetterLocatorBarClientConfig config) {
@@ -108,8 +130,18 @@ public final class BarRenderer {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null || client.gui.hud.isHidden()) return;
         BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.effective();
-        if (config.barAnchor == BetterLocatorBarClientConfig.Anchor.VANILLA
-                || !config.enabled || !BetterLocatorBarClient.canShowBar()) return;
+        if (config.barAnchor == BetterLocatorBarClientConfig.Anchor.VANILLA) {
+            //? if <1.21.11 {
+            /*// Creative skips renderExperienceBar. Survival and adventure use the XP hook.
+            if (client.gameMode != null && client.gameMode.getPlayerMode() == net.minecraft.world.level.GameType.CREATIVE
+                    && prepareHotbar()) {
+                renderHotbarBackground(graphics);
+                renderHotbarMarkers(graphics);
+            }
+            *///?}
+            return;
+        }
+        if (!config.enabled || !BetterLocatorBarClient.canShowBar()) return;
         //? if >=1.21.11 {
         float partialTick = delta.getGameTimeDeltaPartialTick(true);
         //?}

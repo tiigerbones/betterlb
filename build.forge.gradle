@@ -6,6 +6,8 @@ plugins {
     id 'me.modmuss50.mod-publish-plugin'
 }
 
+apply from: rootProject.file('gradle/betterlb-shared.gradle')
+
 version = "${sc.properties.get('mod.version')}+${sc.current.version}"
 base.archivesName = "${sc.properties.get('mod.id')}-forge"
 
@@ -90,9 +92,10 @@ tasks.named('processResources') {
         description: sc.properties.get('mod.description'), version: sc.properties.get('mod.version'),
         minecraft: sc.properties.get('mod.mc_compat'), java: "JAVA_${requiredJava.majorVersion}".toString()]
     inputs.properties(props)
+    inputs.properties(betterlbMixinProps)
     filesMatching('META-INF/mods.toml') { expand(props) }
     filesMatching('*.mixins.json') {
-        expand(props)
+        expand(props + betterlbMixinProps)
         filter { line -> line == '{' ? '{ "refmap": "betterlb.refmap.json",' : line }
     }
     exclude 'fabric.mod.json', '*.ct', 'META-INF/neoforge.mods.toml', 'META-INF/accesstransformer.cfg'

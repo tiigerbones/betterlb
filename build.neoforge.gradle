@@ -6,6 +6,8 @@ plugins {
     id 'me.modmuss50.mod-publish-plugin'
 }
 
+apply from: rootProject.file('gradle/betterlb-shared.gradle')
+
 // DO NOT set group = ...!
 version = "${sc.properties.getOrNull('mod.version')}+${sc.current.version}"
 base.archivesName = "${sc.properties.getOrNull('mod.id')}-neoforge"
@@ -107,7 +109,8 @@ tasks.named('processResources') {
     filesMatching('META-INF/neoforge.mods.toml') { expand(props) }
 
     def mixinJava = "JAVA_${requiredJava.majorVersion}"
-    filesMatching('*.mixins.json') { expand('java': mixinJava) }
+    inputs.properties(betterlbMixinProps)
+    filesMatching('*.mixins.json') { expand([java: mixinJava] + betterlbMixinProps) }
 
     exclude 'fabric.mod.json', '*.ct', 'META-INF/mods.toml', 'pack.mcmeta'
 }

@@ -1,5 +1,6 @@
 package com.enchantedwisp.betterlb.client.mixin;
 
+//? if >=1.21.11 {
 import com.enchantedwisp.betterlb.client.core.bar.BarRenderer;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,3 +21,4 @@ public abstract class HudMixin {
         return BarRenderer.prepareHotbar();
     }
 }
+//?}

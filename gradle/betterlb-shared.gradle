@@ -1,0 +1,10 @@
+import groovy.json.JsonOutput
+
+def clientMixins = ['ClientPacketListenerMixin', 'MinecraftMixin']
+if (sc.current.parsed.matches('>=1.21.11')) {
+    clientMixins.addAll(['HudMixin', 'LocatorBarMixin'])
+} else {
+    clientMixins.add('ExperienceBarMixin')
+}
+
+ext.betterlbMixinProps = [client_mixins: JsonOutput.toJson(clientMixins)]
