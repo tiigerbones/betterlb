@@ -1,9 +1,7 @@
 package com.enchantedwisp.betterlb.client;
 
 //? if fabric {
-//? if >=1.21.11 {
 import com.enchantedwisp.betterlb.client.core.bar.BarRenderer;
-//?}
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import com.enchantedwisp.betterlb.network.ServerConfigPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -15,7 +13,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 //? if >=1.21.11 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-//?}
+//?} else {
+/*import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+*///?}
 
 public final class BetterLocatorBarFabricClient implements ClientModInitializer {
     @Override
@@ -24,7 +24,9 @@ public final class BetterLocatorBarFabricClient implements ClientModInitializer 
         Keybinds.ALL.forEach(key -> KeyMappingHelper.registerKeyMapping(key));
         //? if >=1.21.11 {
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, BarRenderer.ID, BarRenderer::render);
-        //?}
+        //?} else {
+        /*HudRenderCallback.EVENT.register(BarRenderer::render);
+        *///?}
         //? if >=1.20.5 {
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
             (payload, context) -> BetterLocatorBarClient.onServerConfig(payload));

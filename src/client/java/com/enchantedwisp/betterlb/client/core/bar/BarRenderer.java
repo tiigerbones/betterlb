@@ -15,7 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 //? if >=26.4 {
 import net.minecraft.client.gui.GuiPipeline;
-//?} else {
+//?} else if >=1.21.11 {
 /*import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.RenderPipelines;
 *///?}
@@ -24,15 +24,15 @@ import java.util.List;
 
 public final class BarRenderer {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(BetterLocatorBarCommon.MOD_ID, "locator_bar");
-    private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("hud/locator_bar_background");
+    private static final Identifier BACKGROUND = sprite("locator_bar_background");
     private static final Identifier[] DOTS = {
-        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_0"),
-        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_1"),
-        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_2"),
-        Identifier.withDefaultNamespace("hud/locator_bar_dot/default_3")
+        sprite("locator_bar_dot/default_0"),
+        sprite("locator_bar_dot/default_1"),
+        sprite("locator_bar_dot/default_2"),
+        sprite("locator_bar_dot/default_3")
     };
-    private static final Identifier ARROW_UP = Identifier.withDefaultNamespace("hud/locator_bar_arrow_up");
-    private static final Identifier ARROW_DOWN = Identifier.withDefaultNamespace("hud/locator_bar_arrow_down");
+    private static final Identifier ARROW_UP = sprite("locator_bar_arrow_up");
+    private static final Identifier ARROW_DOWN = sprite("locator_bar_arrow_down");
     private static final int DOT_SIZE = 9;
     private static final int ARROW_SPACE = 5;
     private static final int BAR_GAP = 1;
@@ -49,6 +49,14 @@ public final class BarRenderer {
     private static List<EntityTracker.Marker> hotbarMarkers = List.of();
 
     private BarRenderer() {}
+
+    private static Identifier sprite(String name) {
+        //? if >=1.21.11 {
+        return Identifier.withDefaultNamespace("hud/" + name);
+        //?} else {
+        /*return Identifier.fromNamespaceAndPath(BetterLocatorBarCommon.MOD_ID, "textures/gui/sprites/hud/" + name + ".png");
+        *///?}
+    }
 
     private static int iconSize(BetterLocatorBarClientConfig config) {
         boolean heads = (config.showPlayers && config.playerHeads) || (config.showTamed && config.tamedHeads)
@@ -92,19 +100,30 @@ public final class BarRenderer {
     //? if >=26.4 {
     public static void render(GuiGraphicsExtractor graphics) {
         var delta = Minecraft.getInstance().getDeltaTracker();
-    //?} else {
+    //?} else if >=1.21.11 {
     /*public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+    *///?} else {
+    /*public static void render(GuiGraphicsExtractor graphics, float partialTick) {
     *///?}
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null || client.gui.hud.isHidden()) return;
         BetterLocatorBarClientConfig config = BetterLocatorBarClientSettings.effective();
         if (config.barAnchor == BetterLocatorBarClientConfig.Anchor.VANILLA
                 || !config.enabled || !BetterLocatorBarClient.canShowBar()) return;
+        //? if >=1.21.11 {
         float partialTick = delta.getGameTimeDeltaPartialTick(true);
+        //?}
         float yaw = client.player.getViewYRot(partialTick);
         // Minecraft yaw is zero facing south. Compass bearings start at north.
         double heading = Mth.wrapDegrees((double) yaw) + 180.0;
-        drawBar(graphics, config, EntityTracker.collect(client, config, partialTick, yaw), heading);
+        var markers = EntityTracker.collect(client, config, partialTick, yaw);
+        //? if >=1.21.11 {
+        drawBar(graphics, config, markers, heading);
+        //?} else {
+        /*try (var state = new LegacyHud(graphics)) {
+            drawBar(graphics, config, markers, heading);
+        }
+        *///?}
     }
 
     private static void drawCompactBackground(GuiGraphicsExtractor graphics, BarPlacement.Bounds bounds,
@@ -187,8 +206,7 @@ public final class BarRenderer {
             int labelX = Math.clamp(center, halfText, Math.max(halfText, graphics.guiWidth() - halfText));
             graphics.pose().pushMatrix();
             try {
-                graphics.pose().translate(labelX, labelY);
-                graphics.pose().scale(LABEL_SCALE, LABEL_SCALE);
+                GuiTransform.apply(graphics, labelX, labelY, LABEL_SCALE, LABEL_SCALE);
                 graphics.centeredText(client.font, text, 0, 0, 0xFFFFFFFF);
             } finally {
                 graphics.pose().popMatrix();
@@ -220,7 +238,7 @@ public final class BarRenderer {
             // Center even-sized faces on the same pixel column as the arrows and dots.
             graphics.pose().pushMatrix();
             try {
-                graphics.pose().translate(0.5F, 0.0F);
+                GuiTransform.apply(graphics, 0.5F, 0, 1, 1);
                 if (marker.outlined()) drawIconOutline(graphics, left, y, size, marker.color(), marker.alpha());
                 if (skin != null) PlayerFaceExtractor.extractRenderState(graphics, skin, left, y, size);
                 else WaypointIcons.drawImage(graphics, portrait, left, y, size, marker.alpha());
@@ -234,7 +252,7 @@ public final class BarRenderer {
             // Align the even-sized symbol and its background with the 7-pixel arrow.
             graphics.pose().pushMatrix();
             try {
-                graphics.pose().translate(0.5F, 0.0F);
+                GuiTransform.apply(graphics, 0.5F, 0, 1, 1);
                 int left = x - waypointSize / 2;
                 if (mapSprite != null) WaypointIcons.drawMapSprite(graphics, mapSprite, left, top, waypointSize);
                 else WaypointIcons.drawSymbol(graphics, marker.waypoint().symbol, marker.color(), left, top, waypointSize);
@@ -277,6 +295,7 @@ public final class BarRenderer {
 
     private static void drawBand(GuiGraphicsExtractor graphics, int x, int y, int width,
                                  int sourceY, int rows, int scale, int tint) {
+        //? if >=1.21.11 {
         graphics.enableScissor(x, y, x + width, y + rows * scale);
         graphics.pose().pushMatrix();
         try {
@@ -287,13 +306,26 @@ public final class BarRenderer {
             graphics.pose().popMatrix();
             graphics.disableScissor();
         }
+        //?} else {
+        /*LegacyHud.barBand(graphics, BACKGROUND, x, y, width, rows * scale, sourceY, rows, tint);
+        *///?}
     }
 
     private static void drawSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int width, int height, int color) {
         //? if >=26.4 {
         graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, width, height, color);
-        //?} else {
+        //?} else if >=1.21.11 {
         /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height, color);
+        *///?} else {
+        /*if (sprite == BACKGROUND) {
+            LegacyHud.barBand(graphics, sprite, x, y, width, height, 0, VANILLA_HEIGHT, color);
+        } else if (sprite == ARROW_UP || sprite == ARROW_DOWN) {
+            // The two 7x5 frames last ten ticks and four ticks respectively.
+            int frame = Minecraft.getInstance().level.getGameTime() % 14 < 10 ? 0 : 1;
+            LegacyHud.blit(graphics, sprite, x, y, width, height, frame, 2, color);
+        } else {
+            LegacyHud.blit(graphics, sprite, x, y, width, height, 0, 1, color);
+        }
         *///?}
     }
 
@@ -313,8 +345,7 @@ public final class BarRenderer {
                 float y = top + (HEIGHT - (font.lineHeight - 1) * DIRECTION_SCALE) / 2;
                 graphics.pose().pushMatrix();
                 try {
-                    graphics.pose().translate(x, y);
-                    graphics.pose().scale(DIRECTION_SCALE, DIRECTION_SCALE);
+                    GuiTransform.apply(graphics, x, y, DIRECTION_SCALE, DIRECTION_SCALE);
                     graphics.centeredText(font, label, 0, 0, color);
                 } finally {
                     graphics.pose().popMatrix();

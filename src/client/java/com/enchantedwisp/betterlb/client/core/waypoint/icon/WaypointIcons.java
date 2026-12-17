@@ -1,16 +1,21 @@
 package com.enchantedwisp.betterlb.client.core.waypoint.icon;
 
+import com.enchantedwisp.betterlb.client.core.bar.GuiTransform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.resources.DefaultPlayerSkin;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+//? if >=1.21.11 {
+import net.minecraft.data.AtlasIds;
 import net.minecraft.world.entity.player.PlayerSkin;
+//?} else {
+/*import com.enchantedwisp.betterlb.client.core.bar.LegacyHud;
+*///?}
 //? if >=26.4 {
 import net.minecraft.client.gui.GuiPipeline;
-//?} else {
+//?} else if >=1.21.11 {
 /*import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 
@@ -90,7 +95,11 @@ public final class WaypointIcons {
         return icon != null && icon.startsWith(PLAYER) && icon.length() > PLAYER.length();
     }
 
+    //? if >=1.21.11 {
     public static PlayerSkin playerSkin(String icon) {
+    //?} else {
+    /*public static Identifier playerSkin(String icon) {
+    *///?}
         if (!isPlayer(icon)) return null;
         var connection = Minecraft.getInstance().getConnection();
         if (connection != null) {
@@ -129,8 +138,8 @@ public final class WaypointIcons {
         graphics.fill(x, y, x + size, y + size, 0xAA000000 | (color & 0xFFFFFF));
         graphics.pose().pushMatrix();
         try {
-            graphics.pose().translate(x + (size - (width - 1) * scale) / 2F, y + (size - (font.lineHeight - 2) * scale) / 2F);
-            graphics.pose().scale(scale, scale);
+            GuiTransform.apply(graphics, x + (size - (width - 1) * scale) / 2F,
+                y + (size - (font.lineHeight - 2) * scale) / 2F, scale, scale);
             graphics.text(font, symbol, 0, 0, 0xFFFFFFFF, false);
         } finally {
             graphics.pose().popMatrix();
@@ -161,12 +170,16 @@ public final class WaypointIcons {
     }
 
     public static void drawMapSprite(GuiGraphicsExtractor graphics, Identifier id, int x, int y, int size) {
+        //? if >=1.21.11 {
         var atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.MAP_DECORATIONS);
         var sprite = atlas.getSprite(id);
         //? if >=26.4 {
         graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, size, size);
         //?} else {
         /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, size, size);
+        *///?}
+        //?} else {
+        /*drawImage(graphics, id.withPath(MAP_FOLDER + "/" + id.getPath() + ".png"), x, y, size, 255);
         *///?}
     }
 
@@ -177,8 +190,10 @@ public final class WaypointIcons {
     static void drawTinted(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int size, int tint) {
         //? if >=26.4 {
         graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16, tint);
-        //?} else {
+        //?} else if >=1.21.11 {
         /*graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16, tint);
+        *///?} else {
+        /*LegacyHud.blit(graphics, texture, x, y, size, size, 0, 1, tint);
         *///?}
     }
 }

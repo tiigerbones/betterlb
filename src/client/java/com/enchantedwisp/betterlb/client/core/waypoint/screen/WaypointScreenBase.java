@@ -3,7 +3,8 @@ package com.enchantedwisp.betterlb.client.core.waypoint.screen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 //? if <1.21.11 {
-/*import net.minecraft.client.gui.components.EditBox;
+/*import com.enchantedwisp.betterlb.client.core.bar.LegacyHud;
+import net.minecraft.client.gui.components.EditBox;
 *///?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -64,7 +65,13 @@ abstract class WaypointScreenBase extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     *///?}
         graphics.centeredText(font, title, width / 2, 10, TEXT);
+        //? if >=1.21.11 {
         drawContent(graphics);
+        //?} else {
+        /*try (var state = new LegacyHud(graphics)) {
+            drawContent(graphics);
+        }
+        *///?}
     }
 
     protected abstract void drawContent(GuiGraphicsExtractor graphics);

@@ -36,6 +36,11 @@ stonecutter.parameters {
         }
 
         string(current.parsed.matches('<1.21.11')) {
+            replace 'graphics.pose().pushMatrix()', 'graphics.pose().pushPose()'
+            replace 'graphics.pose().popMatrix()', 'graphics.pose().popPose()'
+            replace 'client.getDeltaTracker().getGameTimeDeltaPartialTick(true)', 'client.getFrameTime()'
+            replace 'info.getSkin()', 'info.getSkinLocation()'
+            replace 'marker.info().getSkin()', 'marker.info().getSkinLocation()'
             replace '.dimension().identifier()', '.dimension().location()'
             replace '.getProfile().name()', '.getProfile().getName()'
         }
