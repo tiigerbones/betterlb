@@ -18,6 +18,16 @@ stonecutter.parameters {
 
     swaps['mod_version'] = "\"${properties.get('mod.version')}\";".toString()
     swaps['minecraft'] = "\"${current.version}\";".toString()
+
+    replacements {
+        string(current.parsed.matches('>=26.1')) {
+            replace 'classTweaker v2 named', 'classTweaker v2 official'
+            replace 'InputConstants.Type.KEYSYM', 'InputConstants.Type.KEYBOARD'
+            replace 'net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper', 'net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper'
+            replace 'KeyBindingHelper.registerKeyBinding', 'KeyMappingHelper.registerKeyMapping'
+            replace 'PayloadTypeRegistry.playS2C()', 'PayloadTypeRegistry.clientboundPlay()'
+        }
+    }
 }
 
 stonecutter.tasks {
@@ -46,6 +56,7 @@ if (activeProject != null) {
         dependsOn ":${activeProject}:runServer"
     }
 
+    def gameDir = stonecutter.active.parsed.matches('<26.1') ? "run/${stonecutter.active.version}" : 'run'
     tasks.register('runActiveDatagen', Zip) {
         group = 'stonecutter'
         description = "Generate the example portrait pack for ${activeProject}."
@@ -54,7 +65,7 @@ if (activeProject != null) {
             include 'pack.mcmeta', 'assets/betterlb/**'
         }
         archiveFileName = 'betterlb-portrait-examples.zip'
-        destinationDirectory = rootProject.layout.projectDirectory.dir('run/resourcepacks')
+        destinationDirectory = rootProject.layout.projectDirectory.dir("${gameDir}/resourcepacks")
     }
 
     def cleanPath = ":${activeProject}:clean"

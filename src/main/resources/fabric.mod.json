@@ -42,9 +42,9 @@
     "fabricloader": ">=${fabric_loader_min}",
     "fabric-lifecycle-events-v1": "*",
     "fabric-networking-api-v1": "*",
-    "fabric-key-mapping-api-v1": "*",
+    "${key_api}": "*",
     "fabric-rendering-v1": "*",
-    "java": ">=25",
+    "java": ">=${java_min}",
     "minecraft": "${minecraft}"
   }
 }

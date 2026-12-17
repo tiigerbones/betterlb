@@ -55,3 +55,27 @@ deps.xaero = "fabric-26.3-26.6.3"
 mod.mc_compat = "[26.3]"
 deps.neo_loader = "26.3.0.119"
 deps.xaero = "neoforge-26.3-26.6.3"
+
+["1.21.11"]
+# Only target the final 1.21 release.
+mod.mc_releases = ["1.21.11"]
+
+[fabric."1.21.11"]
+# Exact Minecraft version for Fabric.
+mod.mc_compat = "1.21.11"
+# Minimum loader declared by Fabric API.
+mod.fabric_loader_min = "0.17.3"
+# Fabric API for the mapped client and server.
+deps.fabric_api = "0.141.7+1.21.11"
+# Optional config screen integration.
+deps.modmenu = "17.0.0"
+# Optional minimap waypoints.
+deps.xaero = "fabric-1.21.11-26.6.2"
+
+[neoforge."1.21.11"]
+# Exact Minecraft version for NeoForge.
+mod.mc_compat = "[1.21.11]"
+# NeoForge for Minecraft 1.21.11.
+deps.neo_loader = "21.11.48"
+# Optional minimap waypoints.
+deps.xaero = "neoforge-1.21.11-26.6.2"

@@ -41,6 +41,8 @@ sourceSets {
     }
 }
 
+def gameDir = rootProject.file(sc.current.parsed.matches('<26.1') ? "run/${sc.current.version}" : 'run')
+
 neoForge {
     version = sc.properties.getOrNull('deps.neo_loader') as String
 
@@ -52,19 +54,19 @@ neoForge {
 
     runs {
         client {
-            gameDirectory = rootProject.file('run') // Shares the run directory between versions
+            gameDirectory = gameDir
             client()
             programArguments.addAll(['--username', 'Dev'])
         }
 
         testClient {
-            gameDirectory = rootProject.file('run/test-client')
+            gameDirectory = new File(gameDir, 'test-client')
             client()
             programArguments.addAll(['--username', 'TestPlayer'])
         }
 
         server {
-            gameDirectory = rootProject.file('run')
+            gameDirectory = gameDir
             server()
         }
 
