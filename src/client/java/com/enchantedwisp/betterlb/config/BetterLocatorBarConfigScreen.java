@@ -212,7 +212,7 @@ public final class BetterLocatorBarConfigScreen {
                             var gui = Minecraft.getInstance().gui;
                             gui.setScreen(new WaypointManagerScreen(gui.screen()));
                         }).lockedWhen(() -> Minecraft.getInstance().level == null, "Join a world to manage waypoints."))
-                .add(SettingOption.toggle("Enable Waypoints", "Show saved waypoints in this dimension. Bind Add Waypoint Here and Remove Waypoint in View in Controls. Removal selects the waypoint closest to the center of the bar.",
+                .add(SettingOption.toggle("Enable Waypoints", "Show waypoints and destinations on maps held in either hand. Map markers disappear when you put the map away. Bind Add Waypoint Here and Remove Waypoint in View in Controls.",
                         () -> config.waypointsEnabled, v -> config.waypointsEnabled = v, defaults.waypointsEnabled))
                 .add(SettingOption.toggle("Prefer Own Waypoints", "Turn off to show Xaero's active waypoint set read-only. Local death tracking and cleanup pause while using Xaero. Without Xaero, local waypoints stay active.",
                         () -> config.preferOwnWaypoints, v -> config.preferOwnWaypoints = v, defaults.preferOwnWaypoints))

@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 final class WaypointIconPickerScreen extends WaypointScreenBase {
-    private enum Tab { ICONS, MOBS, PLAYERS }
+    private enum Tab { ICONS, MAPS, MOBS, PLAYERS }
 
     private static final int CELL = 26;
     private final String current;
@@ -38,7 +38,9 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
         this.current = current == null ? "" : current;
         this.color = color;
         this.onPick = onPick;
-        tab = WaypointIcons.isPlayer(current) ? Tab.PLAYERS : this.current.startsWith("mob:") ? Tab.MOBS : Tab.ICONS;
+        if (WaypointIcons.isPlayer(current)) tab = Tab.PLAYERS;
+        else if (WaypointIcons.isMap(current)) tab = Tab.MAPS;
+        else tab = this.current.startsWith("mob:") ? Tab.MOBS : Tab.ICONS;
         playerName = tab == Tab.PLAYERS ? current.substring(WaypointIcons.PLAYER.length()) : "";
         page = -1;
     }
@@ -57,10 +59,11 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
         top = tab == Tab.PLAYERS ? 80 : 54;
         capacity = columns * Math.max(1, (height - top - 36) / CELL);
         int center = width / 2;
-        button(tr("icons.images"), center - 130, 26, 62, b -> switchTab(Tab.ICONS)).active = tab != Tab.ICONS;
-        button(tr("icons.mobs"), center - 64, 26, 62, b -> switchTab(Tab.MOBS)).active = tab != Tab.MOBS;
-        button(tr("icons.players"), center + 2, 26, 62, b -> switchTab(Tab.PLAYERS)).active = tab != Tab.PLAYERS;
-        button(tr("icons.dot"), center + 68, 26, 62, b -> pick(""));
+        button(tr("icons.images"), center - 130, 26, 46, b -> switchTab(Tab.ICONS)).active = tab != Tab.ICONS;
+        button(tr("icons.maps"), center - 80, 26, 44, b -> switchTab(Tab.MAPS)).active = tab != Tab.MAPS;
+        button(tr("icons.mobs"), center - 32, 26, 44, b -> switchTab(Tab.MOBS)).active = tab != Tab.MOBS;
+        button(tr("icons.players"), center + 16, 26, 56, b -> switchTab(Tab.PLAYERS)).active = tab != Tab.PLAYERS;
+        button(tr("icons.dot"), center + 76, 26, 54, b -> pick(""));
 
         items.clear();
         if (tab == Tab.PLAYERS) {
@@ -82,8 +85,8 @@ final class WaypointIconPickerScreen extends WaypointScreenBase {
                 }
             }
             items.sort(String.CASE_INSENSITIVE_ORDER);
-        } else if (tab == Tab.MOBS) {
-            items.addAll(MobHeads.available());
+        } else if (tab == Tab.MOBS || tab == Tab.MAPS) {
+            items.addAll(tab == Tab.MAPS ? WaypointIcons.availableMaps() : MobHeads.available());
             items.sort(Comparator.comparing(icon -> WaypointIcons.label(icon).getString(), String.CASE_INSENSITIVE_ORDER));
         } else {
             items.addAll(WaypointIcons.available());

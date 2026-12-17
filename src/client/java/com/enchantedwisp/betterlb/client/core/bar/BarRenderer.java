@@ -207,6 +207,7 @@ public final class BarRenderer {
         int x = center + Math.clamp(offset, -limit, limit);
         int top, bottom;
         int waypointSize = config.waypointIconSize.pixels;
+        Identifier mapSprite = marker.waypoint() == null ? marker.mapSprite() : WaypointIcons.mapSprite(marker.waypoint().icon);
         var skin = config.playerHeads && marker.info() != null ? marker.info().getSkin() : null;
         if (marker.waypoint() != null) skin = WaypointIcons.playerSkin(marker.waypoint().icon);
         Identifier portrait = marker.waypoint() == null ? marker.portrait() : MobHeads.textureFor(marker.waypoint().icon);
@@ -226,10 +227,19 @@ public final class BarRenderer {
             } finally {
                 graphics.pose().popMatrix();
             }
-        } else if (marker.waypoint() != null && marker.waypoint().symbol != null) {
+        } else if (mapSprite != null || (marker.waypoint() != null && marker.waypoint().symbol != null)) {
             top = middle - waypointSize / 2;
             bottom = top + waypointSize;
-            WaypointIcons.drawSymbol(graphics, marker.waypoint().symbol, marker.color(), x - waypointSize / 2, top, waypointSize);
+            // Align the even-sized symbol and its background with the 7-pixel arrow.
+            graphics.pose().pushMatrix();
+            try {
+                graphics.pose().translate(0.5F, 0.0F);
+                int left = x - waypointSize / 2;
+                if (mapSprite != null) WaypointIcons.drawMapSprite(graphics, mapSprite, left, top, waypointSize);
+                else WaypointIcons.drawSymbol(graphics, marker.waypoint().symbol, marker.color(), left, top, waypointSize);
+            } finally {
+                graphics.pose().popMatrix();
+            }
         } else if (marker.waypoint() != null && WaypointIcons.drawTexture(graphics, marker.waypoint().icon,
                 x - waypointSize / 2, middle - waypointSize / 2, waypointSize)) {
             top = middle - waypointSize / 2;

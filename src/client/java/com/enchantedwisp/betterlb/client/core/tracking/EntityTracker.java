@@ -7,6 +7,7 @@ import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +15,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.item.component.MapDecorations;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -31,7 +36,8 @@ public final class EntityTracker {
     private static final float MIN_HEAD_ALPHA = 0.3F;
 
     public record Marker(int color, PlayerInfo info, String name, double relativeYaw, double distanceSquared,
-                         double deltaY, Waypoint waypoint, Identifier portrait, boolean outlined, int alpha) {
+                         double deltaY, Waypoint waypoint, Identifier portrait, boolean outlined, int alpha,
+                         Identifier mapSprite) {
         public String label() {
             if (!Double.isFinite(distanceSquared)) return name;
             return name + " (" + Math.round(Math.sqrt(distanceSquared)) + "m)";
@@ -57,7 +63,10 @@ public final class EntityTracker {
         boolean trackMobs = config.showTamed || config.showHostile || config.showPassive;
         Vec3 viewer = client.player.getPosition(partialTick);
         List<Marker> markers = new ArrayList<>();
-        if (config.waypointsEnabled) collectWaypoints(client, config, viewer, yaw, markers);
+        if (config.waypointsEnabled) {
+            collectWaypoints(client, config, viewer, yaw, markers);
+            collectHeldMaps(client, config, viewer, yaw, markers);
+        }
         if (config.showPlayers || trackMobs) collectEntities(client, config, partialTick, yaw, viewer, trackMobs, markers);
         markers.sort(Comparator.comparingDouble(Marker::distanceSquared).reversed());
         return markers;
@@ -69,10 +78,49 @@ public final class EntityTracker {
         return dx == 0 && dz == 0 ? 0 : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
     }
 
+    private record MapTarget(double x, double z, Identifier sprite) {}
+
+    // Only item decorations carry world coordinates. The rendered map also includes moving player icons.
+    private static void collectHeldMaps(Minecraft client, BetterLocatorBarClientConfig config, Vec3 viewer,
+                                        float yaw, List<Marker> markers) {
+        ItemStack main = client.player.getMainHandItem();
+        ItemStack off = client.player.getOffhandItem();
+        if (!(main.getItem() instanceof MapItem) && !(off.getItem() instanceof MapItem)) return;
+
+        Set<MapTarget> seen = new HashSet<>();
+        double limit = waypointRangeSquared(config);
+        for (ItemStack stack : List.of(main, off)) {
+            if (!(stack.getItem() instanceof MapItem)) continue;
+            var decorations = stack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY).decorations();
+            if (decorations.isEmpty()) continue;
+            var data = MapItem.getSavedData(stack, client.level);
+            if (data != null && !data.dimension.equals(client.level.dimension())) continue;
+            for (var entry : decorations.values()) {
+                var type = entry.type();
+                if (type.equals(MapDecorationTypes.PLAYER) || type.equals(MapDecorationTypes.FRAME)
+                        || type.equals(MapDecorationTypes.PLAYER_OFF_MAP) || type.equals(MapDecorationTypes.PLAYER_OFF_LIMITS)) continue;
+                double x = entry.x() + 0.5;
+                double z = entry.z() + 0.5;
+                double distanceSquared = viewer.distanceToSqr(x, viewer.y, z);
+                if (!Double.isFinite(distanceSquared) || distanceSquared > limit) continue;
+                double angle = relativeYaw(viewer, x, z, yaw);
+                if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
+                Identifier sprite = type.value().assetId();
+                if (!seen.add(new MapTarget(x, z, sprite))) continue;
+                markers.add(new Marker(0xFFFFFFFF, null, stack.getHoverName().getString(), angle, distanceSquared,
+                    Double.NaN, null, null, false, 255, sprite));
+            }
+        }
+    }
+
+    private static double waypointRangeSquared(BetterLocatorBarClientConfig config) {
+        return config.waypointRange == 0 ? Double.POSITIVE_INFINITY : (double) config.waypointRange * config.waypointRange;
+    }
+
     private static void collectWaypoints(Minecraft client, BetterLocatorBarClientConfig config, Vec3 viewer,
                                          float yaw, List<Marker> markers) {
         String dimension = client.level.dimension().identifier().toString();
-        double limit = config.waypointRange == 0 ? Double.POSITIVE_INFINITY : (double) config.waypointRange * config.waypointRange;
+        double limit = waypointRangeSquared(config);
         for (var point : WaypointSource.all(client, config)) {
             if (!point.enabled || !dimension.equals(point.dimension)) continue;
             double x = point.x + 0.5;
@@ -82,7 +130,7 @@ public final class EntityTracker {
             double angle = relativeYaw(viewer, x, z, yaw);
             if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
             markers.add(new Marker(0xFF000000 | point.color, null, point.name, angle, distanceSquared,
-                point.hasY ? point.y - viewer.y : Double.NaN, point, null, true, 255));
+                point.hasY ? point.y - viewer.y : Double.NaN, point, null, true, 255, null));
         }
     }
 
@@ -154,7 +202,7 @@ public final class EntityTracker {
             Identifier portrait = mobHead && entity instanceof Mob mob ? MobHeads.iconFor(mob) : null;
             int alpha = portrait != null && config.headsFadeWithDistance ? headAlpha(distanceSquared, limit) : 255;
             markers.add(new Marker(color, info, entity.getName().getString(), relativeYaw, distanceSquared,
-                target.y - viewer.y, null, portrait, outlined, alpha));
+                target.y - viewer.y, null, portrait, outlined, alpha, null));
         }
 
         if (config.showPlayers && camera != null) {
@@ -172,7 +220,7 @@ public final class EntityTracker {
                 if (!Double.isFinite(relativeYaw) || Math.abs(relativeYaw) > halfFov) return;
                 // Distant waypoints do not reliably provide a player's elevation.
                 markers.add(new Marker(playerColor(id), info, info.getProfile().name(), relativeYaw, distanceSquared,
-                    Double.NaN, null, null, config.playerHeadOutlines, 255));
+                    Double.NaN, null, null, config.playerHeadOutlines, 255, null));
             });
         }
     }

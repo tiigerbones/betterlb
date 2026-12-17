@@ -20,9 +20,9 @@ import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlers
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 //? if >=26.4 {
-/^import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
-^///?} else {
+//?} else {
 /^import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 ^///?}
@@ -33,8 +33,8 @@ public final class BetterLocatorBarNeoForgeClient {
         BetterLocatorBarClient.init();
         modBus.addListener(GatherDataEvent.Client.class, event -> {
             //? if >=26.4 {
-            /^event.addProvider(ExampleMobIcons::new);
-            ^///?} else {
+            event.addProvider(ExampleMobIcons::new);
+            //?} else {
             /^event.createProvider(ExampleMobIcons::new);
             ^///?}
         });
@@ -47,9 +47,9 @@ public final class BetterLocatorBarNeoForgeClient {
             event.register(Keybinds.WAYPOINT_MANAGER);
         });
         //? if >=26.4 {
-        /^modBus.addListener(RegisterHudLayersEvent.class, event ->
+        modBus.addListener(RegisterHudLayersEvent.class, event ->
             event.registerBelow(VanillaHudLayers.CHAT, BarRenderer.ID, BarRenderer::render));
-        ^///?} else {
+        //?} else {
         /^modBus.addListener(RegisterGuiLayersEvent.class, event ->
             event.registerBelow(VanillaGuiLayers.CHAT, BarRenderer.ID, BarRenderer::render));
         ^///?}
