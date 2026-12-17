@@ -128,7 +128,6 @@ publishMods {
 
     type = ReleaseType.of(sc.properties.getOrNull('publish.status'))
     file = tasks.named('reobfJar', Jar).flatMap { it.archiveFile }
-    additionalFiles.from(tasks.named('sourcesJar', Jar).flatMap { it.archiveFile })
     displayName = "${sc.properties.getOrNull('mod.name')} Forge ${sc.properties.getOrNull('mod.version')} for ${sc.current.version}"
     changelog = providers.fileContents(rootProject.layout.projectDirectory.file('CHANGELOG-latest.md')).asText
     modLoaders.add('forge')
