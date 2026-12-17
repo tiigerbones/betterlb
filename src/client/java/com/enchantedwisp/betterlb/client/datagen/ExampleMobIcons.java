@@ -24,23 +24,33 @@ public final class ExampleMobIcons extends MobIconProvider {
 
     @Override
     protected void addIcons() {
-        entry("example_pig")
-            .textures("minecraft:textures/entity/pig/pig_temperate.png")
+        var pig = entry("example_pig")
+            .textures(pigTexture("temperate"))
             .size(64, 64)
             .offset(0, 12, -6)
             .cube(0, 0, -4, -4, -8, 8, 8, 8)
             .cube(16, 16, -2, 0, -9, 4, 3, 1)
-            .variant("warm", "minecraft:textures/entity/pig/pig_warm.png")
-            .variant("cold", "minecraft:textures/entity/pig/pig_cold.png")
-            .baby(baby -> baby.textures("minecraft:textures/entity/pig/pig_temperate_baby.png")
-                .size(32, 32)
-                .layer(6, 21, 7, 6, 0, 0).styleLastLayer(8, 6, 0, 1)
-                .layer(7, 28, 3, 2, 2, 3).styleLastLayer(4, 2, 0, 1));
+            .variant("warm", pigTexture("warm"))
+            .variant("cold", pigTexture("cold"));
+        //? if >=26.1 {
+        pig.baby(baby -> baby.textures(pigTexture("temperate_baby"))
+            .size(32, 32)
+            .layer(6, 21, 7, 6, 0, 0).styleLastLayer(8, 6, 0, 1)
+            .layer(7, 28, 3, 2, 2, 3).styleLastLayer(4, 2, 0, 1));
+        //?}
 
         entry("example_creeper")
             .textures("minecraft:textures/entity/creeper/creeper.png")
             .size(64, 32)
             .cube(0, 0, -4, -8, -4, 8, 8, 8);
+    }
+
+    private static String pigTexture(String variant) {
+        //? if >=26.1 {
+        return "minecraft:textures/entity/pig/pig_" + variant + ".png";
+        //?} else {
+        /*return "minecraft:textures/entity/pig/" + variant + "_pig.png";
+        *///?}
     }
 
     @Override
