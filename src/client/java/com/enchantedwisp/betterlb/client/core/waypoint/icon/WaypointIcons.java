@@ -171,7 +171,10 @@ public final class WaypointIcons {
     }
 
     public static void drawImage(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int size, int alpha) {
-        int tint = (alpha << 24) | 0x00FFFFFF;
+        drawTinted(graphics, texture, x, y, size, (alpha << 24) | 0x00FFFFFF);
+    }
+
+    static void drawTinted(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int size, int tint) {
         //? if >=26.4 {
         graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, 16, 16, 16, 16, tint);
         //?} else {

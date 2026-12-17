@@ -167,6 +167,10 @@ public final class BetterLocatorBarConfigScreen {
                 .add(SettingOption.toggle("Player Heads", "Draw player faces instead of coloured dots.",
                         () -> config.playerHeads, v -> config.playerHeads = v, defaults.playerHeads)
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
+                .add(SettingOption.toggle("Player Helmets", "Show equipped helmets on player heads when the player is loaded nearby.",
+                        () -> config.playerHelmets, v -> config.playerHelmets = v, defaults.playerHelmets)
+                        .lockedWhen(() -> BetterLocatorBarServerConfig.locksPlayers() || !config.playerHeads,
+                                "Requires player heads and player tracking allowed by the server."))
                 .add(SettingOption.toggle("Colored Outlines", "Draw a border around each player head in the player’s dot color.",
                         () -> config.playerHeadOutlines, v -> config.playerHeadOutlines = v, defaults.playerHeadOutlines)
                         .lockedWhen(BetterLocatorBarServerConfig::locksPlayers))
@@ -185,6 +189,12 @@ public final class BetterLocatorBarConfigScreen {
                         0, 256, () -> config.tamedRange, v -> config.tamedRange = v, defaults.tamedRange))
                 .add(SettingOption.toggle("Tamed Animal Heads", "Show your tamed animals as their mob head instead of a coloured dot.\nAnimals without a head stay a dot.",
                         () -> config.tamedHeads, v -> config.tamedHeads = v, defaults.tamedHeads))
+                .add(SettingOption.toggle("Pet Collars", "Show the collar color under your cat and wolf portraits.",
+                        () -> config.petCollars, v -> config.petCollars = v, defaults.petCollars)
+                        .lockedWhen(() -> !config.tamedHeads, "Enable Tamed Animal Heads first."))
+                .add(SettingOption.toggle("Pet Armor", "Show armor on your wolves and nautiluses, horse armor and happy ghast harnesses. Horses and happy ghasts can also appear as passive mobs.",
+                        () -> config.petArmor, v -> config.petArmor = v, defaults.petArmor)
+                        .lockedWhen(() -> !config.tamedHeads && !config.passiveHeads, "Enable Tamed Animal Heads or Passive Mob Heads first."))
                 .add(SettingOption.toggle("Colored Outlines", "Draw a green border around your tamed animal heads.",
                         () -> config.tamedHeadOutlines, v -> config.tamedHeadOutlines = v, defaults.tamedHeadOutlines))
                 .add(SettingOption.header("Hostile Mobs"))

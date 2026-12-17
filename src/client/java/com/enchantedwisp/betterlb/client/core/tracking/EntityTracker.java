@@ -2,6 +2,7 @@ package com.enchantedwisp.betterlb.client.core.tracking;
 
 import com.enchantedwisp.betterlb.client.core.waypoint.Waypoint;
 import com.enchantedwisp.betterlb.client.core.waypoint.WaypointSource;
+import com.enchantedwisp.betterlb.client.core.waypoint.icon.HeadEquipment;
 import com.enchantedwisp.betterlb.client.core.waypoint.icon.MobHeads;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarServerConfig;
@@ -13,6 +14,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +40,7 @@ public final class EntityTracker {
 
     public record Marker(int color, PlayerInfo info, String name, double relativeYaw, double distanceSquared,
                          double deltaY, Waypoint waypoint, Identifier portrait, boolean outlined, int alpha,
-                         Identifier mapSprite) {
+                         Identifier mapSprite, HeadEquipment equipment) {
         public String label() {
             if (!Double.isFinite(distanceSquared)) return name;
             return name + " (" + Math.round(Math.sqrt(distanceSquared)) + "m)";
@@ -108,7 +111,7 @@ public final class EntityTracker {
                 Identifier sprite = type.value().assetId();
                 if (!seen.add(new MapTarget(x, z, sprite))) continue;
                 markers.add(new Marker(0xFFFFFFFF, null, stack.getHoverName().getString(), angle, distanceSquared,
-                    Double.NaN, null, null, false, 255, sprite));
+                    Double.NaN, null, null, false, 255, sprite, null));
             }
         }
     }
@@ -130,7 +133,7 @@ public final class EntityTracker {
             double angle = relativeYaw(viewer, x, z, yaw);
             if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
             markers.add(new Marker(0xFF000000 | point.color, null, point.name, angle, distanceSquared,
-                point.hasY ? point.y - viewer.y : Double.NaN, point, null, true, 255, null));
+                point.hasY ? point.y - viewer.y : Double.NaN, point, null, true, 255, null, null));
         }
     }
 
@@ -158,6 +161,7 @@ public final class EntityTracker {
             double limit;
             int color;
             boolean mobHead = false;
+            boolean pet = false;
             boolean outlined;
             if (entity instanceof Player player) {
                 // Reserve loaded players before filtering so a waypoint cannot bypass stealth or range.
@@ -174,6 +178,7 @@ public final class EntityTracker {
                     limit = config.tamedRange * config.tamedRange;
                     color = TAMED_COLOR;
                     mobHead = config.tamedHeads;
+                    pet = true;
                     outlined = config.tamedHeadOutlines;
                 } else if (mob instanceof Enemy) {
                     if (!config.showHostile || !config.hostileFilterMode.allows(mob.getType(), config.hostileMobList)) continue;
@@ -201,8 +206,17 @@ public final class EntityTracker {
             PlayerInfo info = entity instanceof Player && config.playerHeads ? connection.getPlayerInfo(entity.getUUID()) : null;
             Identifier portrait = mobHead && entity instanceof Mob mob ? MobHeads.iconFor(mob) : null;
             int alpha = portrait != null && config.headsFadeWithDistance ? headAlpha(distanceSquared, limit) : 255;
+            HeadEquipment equipment = null;
+            if (info != null && config.playerHelmets && entity instanceof Player player) {
+                equipment = HeadEquipment.helmet(player);
+            } else if (portrait != null && entity instanceof Mob mob) {
+                // Visible mounts can have equipment without a synced owner.
+                boolean armor = config.petArmor && (pet || mob instanceof AbstractHorse || mob instanceof HappyGhast);
+                boolean collar = config.petCollars && pet;
+                if (armor || collar) equipment = HeadEquipment.pet(mob, collar, armor);
+            }
             markers.add(new Marker(color, info, entity.getName().getString(), relativeYaw, distanceSquared,
-                target.y - viewer.y, null, portrait, outlined, alpha, null));
+                target.y - viewer.y, null, portrait, outlined, alpha, null, equipment));
         }
 
         if (config.showPlayers && camera != null) {
@@ -220,7 +234,7 @@ public final class EntityTracker {
                 if (!Double.isFinite(relativeYaw) || Math.abs(relativeYaw) > halfFov) return;
                 // Distant waypoints do not reliably provide a player's elevation.
                 markers.add(new Marker(playerColor(id), info, info.getProfile().name(), relativeYaw, distanceSquared,
-                    Double.NaN, null, null, config.playerHeadOutlines, 255, null));
+                    Double.NaN, null, null, config.playerHeadOutlines, 255, null, null));
             });
         }
     }

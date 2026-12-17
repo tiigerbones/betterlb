@@ -224,6 +224,7 @@ public final class BarRenderer {
                 if (marker.outlined()) drawIconOutline(graphics, left, y, size, marker.color(), marker.alpha());
                 if (skin != null) PlayerFaceExtractor.extractRenderState(graphics, skin, left, y, size);
                 else WaypointIcons.drawImage(graphics, portrait, left, y, size, marker.alpha());
+                if (marker.equipment() != null) marker.equipment().draw(graphics, left, y, size, marker.alpha());
             } finally {
                 graphics.pose().popMatrix();
             }

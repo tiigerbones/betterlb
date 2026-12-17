@@ -81,6 +81,8 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public boolean showPlayers = true;
     @Comment("Draw player faces instead of coloured dots. Default: true")
     public boolean playerHeads = true;
+    @Comment("Show equipped helmets on nearby player heads. Default: false")
+    public boolean playerHelmets = false;
     @Comment("Draw a border around each player head in the player’s dot color. Default: true")
     public boolean playerHeadOutlines = false;
     @Comment("Player range in blocks, including players beyond render distance. 0 means no limit (0-1024). Default: 0")
@@ -92,6 +94,10 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public int tamedRange = 64;
     @Comment("Draw tamed animals as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: true")
     public boolean tamedHeads = true;
+    @Comment("Show dyed collars on your cat and wolf heads. Default: false")
+    public boolean petCollars = false;
+    @Comment("Show pet armor, horse armor and happy ghast harnesses on visible portraits. Default: false")
+    public boolean petArmor = false;
     @Comment("Draw a green border around your tamed animal heads. Default: true")
     public boolean tamedHeadOutlines = false;
     @Comment("Show hostile mobs on the bar. Default: false")

@@ -62,7 +62,9 @@ public final class MobHeads {
         ENTITY_ICONS.clear();
         TEXTURES.clear();
         Map<BakeKey, Optional<Identifier>> baked = new HashMap<>();
-        for (Head head : load(Minecraft.getInstance().getResourceManager()).values()) {
+        var resources = Minecraft.getInstance().getResourceManager();
+        Map<String, Model> models = new HashMap<>();
+        for (Head head : load(resources, models).values()) {
             try {
                 Look adult = head.base().adult();
                 Look baby = head.base().baby();
@@ -78,6 +80,7 @@ public final class MobHeads {
                 BetterLocatorBarCommon.LOGGER.warn("Skipping mob portrait {}", head.id(), e);
             }
         }
+        HeadEquipment.reload(resources, models);
         TEXTURES.clear();
     }
 
@@ -172,9 +175,13 @@ public final class MobHeads {
         }).orElse(null);
     }
 
-    private static Map<String, Head> load(ResourceManager resources) {
+    static Identifier bakeEquipment(Model model, Identifier id) {
+        Resolved source = texture(id);
+        return source == null ? null : bake(model, source);
+    }
+
+    private static Map<String, Head> load(ResourceManager resources, Map<String, Model> models) {
         Map<String, Head> result = new LinkedHashMap<>();
-        Map<String, Model> models = new HashMap<>();
         // mods' own files first (by namespace, for a stable order), then every pack's waypoint_heads.json,
         // lowest priority first, so a resource pack can still override any single entry
         for (String namespace : new TreeSet<>(resources.getNamespaces())) {
