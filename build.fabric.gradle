@@ -126,9 +126,9 @@ java {
 }
 
 tasks.withType(ProcessResources).configureEach {
-    def mixinJava = "JAVA_${requiredJava.majorVersion}"
-    inputs.properties(betterlbMixinProps)
-    filesMatching('*.mixins.json') { expand([java: mixinJava] + betterlbMixinProps) }
+    def mixinProps = [java: "JAVA_${requiredJava.majorVersion}".toString()] + project.ext.betterlbMixinProps
+    inputs.properties(mixinProps)
+    filesMatching('*.mixins.json') { expand(mixinProps) }
 }
 
 tasks.named('processResources') {

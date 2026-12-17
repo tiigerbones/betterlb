@@ -91,11 +91,11 @@ tasks.named('processResources') {
     def props = [id: sc.properties.get('mod.id'), name: sc.properties.get('mod.name'),
         description: sc.properties.get('mod.description'), version: sc.properties.get('mod.version'),
         minecraft: sc.properties.get('mod.mc_compat'), java: "JAVA_${requiredJava.majorVersion}".toString()]
-    inputs.properties(props)
-    inputs.properties(betterlbMixinProps)
+    def mixinProps = [java: props.java] + project.ext.betterlbMixinProps
+    inputs.properties(props + mixinProps)
     filesMatching('META-INF/mods.toml') { expand(props) }
     filesMatching('*.mixins.json') {
-        expand(props + betterlbMixinProps)
+        expand(mixinProps)
         filter { line -> line == '{' ? '{ "refmap": "betterlb.refmap.json",' : line }
     }
     exclude 'fabric.mod.json', '*.ct', 'META-INF/neoforge.mods.toml', 'META-INF/accesstransformer.cfg'

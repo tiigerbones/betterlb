@@ -108,9 +108,9 @@ tasks.named('processResources') {
 
     filesMatching('META-INF/neoforge.mods.toml') { expand(props) }
 
-    def mixinJava = "JAVA_${requiredJava.majorVersion}"
-    inputs.properties(betterlbMixinProps)
-    filesMatching('*.mixins.json') { expand([java: mixinJava] + betterlbMixinProps) }
+    def mixinProps = [java: "JAVA_${requiredJava.majorVersion}".toString()] + project.ext.betterlbMixinProps
+    inputs.properties(mixinProps)
+    filesMatching('*.mixins.json') { expand(mixinProps) }
 
     exclude 'fabric.mod.json', '*.ct', 'META-INF/mods.toml', 'pack.mcmeta'
 }
