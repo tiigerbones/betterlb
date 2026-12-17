@@ -30,6 +30,14 @@ public final class BetterLocatorBarClient {
     /*private static ClientLevel markerLevel;
     private static List<PlayerMarkersPayload.Entry> playerMarkers = List.of();
     private static int markerTicks;
+    // Even an empty snapshot confirms support for the rest of this connection.
+    private static int markerWaitTicks = 40;
+
+    public static boolean missingServerTracking() {
+        Minecraft client = Minecraft.getInstance();
+        return markerWaitTicks == 0 && client.level != null && client.getConnection() != null
+            && client.getSingleplayerServer() == null && !BetterLocatorBarServerConfig.locksPlayers();
+    }
 
     public static void onPlayerMarkers(Connection connection, PlayerMarkersPayload payload) {
         Minecraft client = Minecraft.getInstance();
@@ -37,6 +45,7 @@ public final class BetterLocatorBarClient {
         if (current == null || current.getConnection() != connection || !connection.isConnected()
                 || client.level == null || !client.level.dimension().identifier().equals(payload.dimension())) return;
         markerLevel = client.level;
+        markerWaitTicks = -1;
         playerMarkers = payload.entries();
         markerTicks = 40;
     }
@@ -62,6 +71,7 @@ public final class BetterLocatorBarClient {
     public static void disconnect() {
         //? if <1.21.11 {
         /*clearPlayerMarkers();
+        markerWaitTicks = 40;
         *///?}
         deadPlayer = null;
         failedRemoval = null;
@@ -103,6 +113,7 @@ public final class BetterLocatorBarClient {
     public static void tick(Minecraft client) {
         //? if <1.21.11 {
         /*if (markerLevel != null && (markerLevel != client.level || --markerTicks <= 0)) clearPlayerMarkers();
+        if (markerWaitTicks > 0 && client.level != null && client.player != null) markerWaitTicks--;
         *///?}
         if (client.player != deadPlayer) deadPlayer = null;
         if (client.player == null || client.level == null) {

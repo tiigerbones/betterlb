@@ -48,6 +48,14 @@ public abstract class SettingOption {
     private BooleanSupplier locked = () -> false;
     private String lockReason;
     private Supplier<String> serverNote = () -> null;
+    //? if <1.21.11 {
+    /*Supplier<String> inlineNote = () -> null;
+
+    public SettingOption inlineNote(Supplier<String> note) {
+        inlineNote = note;
+        return this;
+    }
+    *///?}
     private String shownState;
 
     protected SettingOption(String name, String tooltip) {

@@ -222,11 +222,7 @@ public class SettingsList extends ContainerObjectSelectionList<SettingsList.Row>
 
         String description = page.description();
         if (description != null && !description.isEmpty()) {
-            List<FormattedCharSequence> lines = font.split(
-                Component.literal(description).withStyle(ChatFormatting.AQUA), Math.max(100, getRowWidth() - 16));
-            for (int i = 0; i < lines.size(); i += DESCRIPTION_LINES_PER_ROW) {
-                addEntry(new DescriptionRow(lines.subList(i, Math.min(lines.size(), i + DESCRIPTION_LINES_PER_ROW))));
-            }
+            addTextRows(description, ChatFormatting.AQUA);
         }
 
         int index = 0;
@@ -236,7 +232,17 @@ public class SettingsList extends ContainerObjectSelectionList<SettingsList.Row>
                 index = 0;
             } else {
                 addEntry(new OptionRow(option, option.createWidget(font, option.controlWidth()), index++ % 2 == 0));
+                String note = option.inlineNote.get();
+                if (note != null) addTextRows(note, ChatFormatting.GRAY);
             }
+        }
+    }
+
+    private void addTextRows(String text, ChatFormatting color) {
+        List<FormattedCharSequence> lines = font.split(
+            Component.literal(text).withStyle(color), Math.max(100, getRowWidth() - 16));
+        for (int i = 0; i < lines.size(); i += DESCRIPTION_LINES_PER_ROW) {
+            addEntry(new DescriptionRow(lines.subList(i, Math.min(lines.size(), i + DESCRIPTION_LINES_PER_ROW))));
         }
     }
 
