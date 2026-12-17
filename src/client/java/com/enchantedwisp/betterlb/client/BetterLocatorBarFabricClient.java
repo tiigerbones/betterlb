@@ -23,10 +23,14 @@ public final class BetterLocatorBarFabricClient implements ClientModInitializer 
         KeyMappingHelper.registerKeyMapping(Keybinds.REMOVE_WAYPOINT);
         KeyMappingHelper.registerKeyMapping(Keybinds.WAYPOINT_MANAGER);
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, BarRenderer.ID, BarRenderer::render);
+        //? if >=1.20.5 {
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
             (payload, context) -> BetterLocatorBarClient.onServerConfig(payload));
-        // Fabric sends our join config before recipes and the first world chunks.
-        // A clientbound-only channel cannot be detected via ClientPlayNetworking.canSend.
+        //?} else {
+        /*ClientPlayNetworking.registerGlobalReceiver(ServerConfigPayload.TYPE,
+            (payload, player, sender) -> BetterLocatorBarClient.onServerConfig(payload));
+        *///?}
+        // A clientbound-only channel cannot be detected with canSend. A late sync replaces this fallback.
         ClientChunkEvents.CHUNK_LOAD.register((level, chunk) -> BetterLocatorBarServerConfig.markSyncUnavailable());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BetterLocatorBarClient.disconnect());
         ClientTickEvents.END_CLIENT_TICK.register(BetterLocatorBarClient::tick);

@@ -1,11 +1,18 @@
 package com.enchantedwisp.betterlb.platform;
 
+//? if >=1.20.5 {
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+//?} else {
+/*import com.enchantedwisp.betterlb.network.ServerConfigPayload;
+*///?}
 import net.minecraft.server.level.ServerPlayer;
 //? if fabric {
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 //?} else if neoforge {
 /*import net.neoforged.neoforge.network.PacketDistributor;
+*///?} else if forge {
+/*import com.enchantedwisp.betterlb.network.BetterLocatorBarNetworking;
+import net.minecraftforge.network.PacketDistributor;
 *///?}
 
 import java.nio.file.Path;
@@ -13,12 +20,24 @@ import java.nio.file.Path;
 public final class BetterLocatorBarPlatform {
     private BetterLocatorBarPlatform() {}
 
+    //? if >=1.20.5 {
     public static void send(ServerPlayer player, CustomPacketPayload payload) {
-        //? if fabric {
+    //?} else {
+    /*public static void send(ServerPlayer player, ServerConfigPayload payload) {
+    *///?}
+        //? if fabric && >=1.20.5 {
         if (ServerPlayNetworking.canSend(player, payload.type())) {
             ServerPlayNetworking.send(player, payload);
         }
-        //?} else if neoforge {
+        //?} else if fabric {
+        /*if (ServerPlayNetworking.canSend(player, ServerConfigPayload.TYPE)) {
+            ServerPlayNetworking.send(player, payload);
+        }
+        *///?} else if forge {
+        /*if (BetterLocatorBarNetworking.supportsSync(player.connection.connection)) {
+            BetterLocatorBarNetworking.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), payload);
+        }
+        *///?} else if neoforge {
         /*if (player.connection.hasChannel(payload.type())) {
             PacketDistributor.sendToPlayer(player, payload);
         }

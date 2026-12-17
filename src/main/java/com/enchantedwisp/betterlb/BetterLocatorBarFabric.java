@@ -13,8 +13,12 @@ public class BetterLocatorBarFabric implements ModInitializer {
         BetterLocatorBarNetworking.registerPayloads();
         ServerLifecycleEvents.SERVER_STARTING.register(server -> BetterLocatorBarServerConfig.load());
         ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, resources) -> BetterLocatorBarServerConfig.load());
-        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) ->
-            BetterLocatorBarNetworking.sendServerConfig(player));
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
+            //? if <1.20.5 {
+            /*if (joined) return; // Initial sync waits for the client's channel registration.
+            *///?}
+            BetterLocatorBarNetworking.sendServerConfig(player);
+        });
     }
 }
 //?}
