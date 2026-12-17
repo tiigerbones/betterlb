@@ -83,7 +83,11 @@ final class MobPortraits {
                         int u = (int) Math.floor(part.u() + fx * part.uWidth());
                         int v = (int) Math.floor(part.v() + fy * part.vHeight());
                         if (u < 0 || u >= source.getWidth() || v < 0 || v >= source.getHeight()) continue;
+                        //? if >=1.21.11 {
                         int sample = source.getPixel(u, v);
+                        //?} else {
+                        /*int sample = swapRedBlue(source.getPixelRGBA(u, v));
+                        *///?}
                         color = over(tint(sample, part.tint()), color);
                     }
                     pixels[y * size + x] = color;
@@ -113,7 +117,11 @@ final class MobPortraits {
         //?} else {
         /*NativeImage image = image(size, pixels);
         try {
+            //? if >=1.21.11 {
             manager.register(id, new DynamicTexture(id::toString, image));
+            //?} else {
+            /^manager.register(id, new DynamicTexture(image));
+            ^///?}
         } catch (RuntimeException e) {
             image.close();
             throw e;
@@ -126,10 +134,21 @@ final class MobPortraits {
     private static NativeImage image(int size, int[] pixels) {
         NativeImage result = new NativeImage(size, size, false);
         for (int i = 0; i < pixels.length; i++) {
+            //? if >=1.21.11 {
             result.setPixel(i % size, i / size, pixels[i]);
+            //?} else {
+            /*result.setPixelRGBA(i % size, i / size, swapRedBlue(pixels[i]));
+            *///?}
         }
         return result;
     }
+
+    //? if <1.21.11 {
+    /*// Legacy NativeImage packs ABGR. Keep all tinting and compositing in ARGB.
+    private static int swapRedBlue(int color) {
+        return (color & 0xFF00FF00) | ((color & 0xFF) << 16) | ((color >>> 16) & 0xFF);
+    }
+    *///?}
 
     private static int tint(int color, int tint) {
         if (tint == -1) return color;
