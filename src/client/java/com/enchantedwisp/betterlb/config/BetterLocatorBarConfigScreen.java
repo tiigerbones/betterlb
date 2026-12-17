@@ -194,10 +194,14 @@ public final class BetterLocatorBarConfigScreen {
                         0, 256, () -> config.tamedRange, v -> config.tamedRange = v, defaults.tamedRange))
                 .add(SettingOption.toggle("Tamed Animal Heads", "Show your tamed animals as their mob head instead of a coloured dot.\nAnimals without a head stay a dot.",
                         () -> config.tamedHeads, v -> config.tamedHeads = v, defaults.tamedHeads))
-                .add(SettingOption.toggle("Pet Collars", "Show the collar color under your cat and wolf portraits.",
+                .add(SettingOption.toggle("Pet Collars", "Show dyed collars on your cat and wolf portraits.",
                         () -> config.petCollars, v -> config.petCollars = v, defaults.petCollars)
                         .lockedWhen(() -> !config.tamedHeads, "Enable Tamed Animal Heads first."))
+                //? if >=1.21.11 {
                 .add(SettingOption.toggle("Pet Armor", "Show armor on your wolves and nautiluses, horse armor and happy ghast harnesses. Horses and happy ghasts can also appear as passive mobs.",
+                //?} else {
+                /*.add(SettingOption.toggle("Horse Armor", "Show equipped armor on horse portraits. Horses can appear as passive mobs when the client cannot confirm ownership.",
+                *///?}
                         () -> config.petArmor, v -> config.petArmor = v, defaults.petArmor)
                         .lockedWhen(() -> !config.tamedHeads && !config.passiveHeads, "Enable Tamed Animal Heads or Passive Mob Heads first."))
                 .add(SettingOption.toggle("Colored Outlines", "Draw a green border around your tamed animal heads.",

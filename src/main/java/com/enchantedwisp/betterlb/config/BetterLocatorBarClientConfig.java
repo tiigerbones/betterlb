@@ -103,7 +103,11 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public boolean tamedHeads = true;
     @Comment("Show dyed collars on your cat and wolf heads. Default: false")
     public boolean petCollars = false;
+    //? if >=1.21.11 {
     @Comment("Show pet armor, horse armor and happy ghast harnesses on visible portraits. Default: false")
+    //?} else {
+    /*@Comment("Show equipped horse armor on visible horse portraits. Default: false")
+    *///?}
     public boolean petArmor = false;
     @Comment("Draw a green border around your tamed animal heads. Default: true")
     public boolean tamedHeadOutlines = false;

@@ -20,7 +20,7 @@ import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 //?} else {
-/*import net.minecraft.world.entity.animal.horse.AbstractHorse;
+/*import net.minecraft.world.entity.animal.horse.Horse;
 *///?}
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -236,7 +236,7 @@ public final class EntityTracker {
                 //? if >=1.21.11 {
                 boolean armor = config.petArmor && (pet || mob instanceof AbstractHorse || mob instanceof HappyGhast);
                 //?} else {
-                /*boolean armor = config.petArmor && (pet || mob instanceof AbstractHorse);
+                /*boolean armor = config.petArmor && mob instanceof Horse;
                 *///?}
                 boolean collar = config.petCollars && pet;
                 if (armor || collar) equipment = HeadEquipment.pet(mob, collar, armor);
