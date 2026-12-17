@@ -28,11 +28,31 @@ stonecutter.parameters {
             replace 'PayloadTypeRegistry.playS2C()', 'PayloadTypeRegistry.clientboundPlay()'
             replace 'client.gui.setOverlayMessage(', 'client.gui.hud.setOverlayMessage('
             replace 'client.options.hideGui', 'client.gui.hud.isHidden()'
+
+            // GUI drawing and player previews in the waypoint picker.
+            replace 'graphics.drawString(', 'graphics.text('
+            replace 'graphics.drawCenteredString(', 'graphics.centeredText('
+            replace 'graphics.hLine(', 'graphics.horizontalLine('
+            replace 'graphics.vLine(', 'graphics.verticalLine('
+            replace 'graphics.renderOutline(', 'graphics.outline('
+            replace 'net.minecraft.client.gui.components.PlayerFaceRenderer', 'net.minecraft.client.gui.components.PlayerFaceExtractor'
+            replace 'PlayerFaceRenderer.draw(', 'PlayerFaceExtractor.extractRenderState('
+
+            // Screen, list and widget callbacks.
+            replace 'renderBackground(', 'extractBackground('
+            replace 'renderListBackground(', 'extractListBackground('
+            replace 'renderListSeparators(', 'extractListSeparators('
+            replace 'renderContent(', 'extractContent('
+            replace 'renderWidget(', 'extractWidgetRenderState('
         }
 
         regex(current.parsed.matches('<26.1')) {
             // Both loaders pass GuiGraphics to the HUD callback before 26.1.
             replace '\\bGuiGraphicsExtractor\\b', 'GuiGraphics', '\\bGuiGraphics\\b', 'GuiGraphicsExtractor'
+
+            // Match only screen and widget signatures with mouse coordinates, leaving HUD rendering alone.
+            replace '\\bextractRenderState(?=\\((?:GuiGraphics(?:Extractor)? graphics, int mouseX|graphics, mouseX))', 'render',
+                    '\\brender(?=\\((?:GuiGraphics(?:Extractor)? graphics, int mouseX|graphics, mouseX))', 'extractRenderState'
 
             // Minecraft owns the current screen and setScreen on 1.21.11.
             replace '\\bclient\\.gui\\.screen\\(\\)', 'client.screen', '\\bclient\\.screen\\b(?!\\()', 'client.gui.screen()'

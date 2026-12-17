@@ -12,7 +12,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
+//? if >=26.1 {
 import net.minecraft.world.entity.EntityTypes;
+//?}
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
@@ -92,7 +94,11 @@ public final class MobFilterScreen extends Screen {
         for (var type : BuiltInRegistries.ENTITY_TYPE) {
             String id = EntityType.getKey(type).toString();
             if (!missing.remove(id)) {
+                //? if >=26.1 {
                 if (type == EntityTypes.PLAYER || type == EntityTypes.ARMOR_STAND || type == EntityTypes.MANNEQUIN) continue;
+                //?} else {
+                /*if (type == EntityType.PLAYER || type == EntityType.ARMOR_STAND || type == EntityType.MANNEQUIN) continue;
+                *///?}
                 if (type.getCategory() == MobCategory.MISC && !loaded.containsKey(type) && !DefaultAttributes.hasSupplier(type)) continue;
                 if (loaded.getOrDefault(type, defaultHostile(type)) != hostile) continue;
             }
@@ -104,8 +110,13 @@ public final class MobFilterScreen extends Screen {
 
     private static boolean defaultHostile(EntityType<?> type) {
         // These spawn in the monster category but do not implement Enemy.
+        //? if >=26.1 {
         return type.getCategory() == MobCategory.MONSTER && type != EntityTypes.CAMEL_HUSK
             && type != EntityTypes.SULFUR_CUBE && type != EntityTypes.ZOMBIE_HORSE && type != EntityTypes.ZOMBIE_NAUTILUS;
+        //?} else {
+        /*return type.getCategory() == MobCategory.MONSTER && type != EntityType.CAMEL_HUSK
+            && type != EntityType.ZOMBIE_HORSE && type != EntityType.ZOMBIE_NAUTILUS;
+        *///?}
     }
 
     @Override
