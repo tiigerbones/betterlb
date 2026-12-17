@@ -8,9 +8,9 @@ mod.version = "0.1.0"
 publish.status = "stable"
 publish.dry_run = false
 publish.modrinth = true
-publish.modrinth_id = "AAAAAAAA"
+publish.modrinth_id = "l0E4zrj8"
 publish.curseforge = true
-publish.curseforge_id = "000000"
+publish.curseforge_id = "1881357"
 
 deps.fabric_loader = "0.20.1"
 # Mixin annotation processor for Forge.
