@@ -105,6 +105,7 @@ public final class HeadEquipment {
                 collar = new Collar(collarColor(cat.getCollarColor()), 0);
             }
         }
+        //? if >=1.20.5 {
         if (armor && !mob.isBaby()) {
             Overlay type = switch (mob) {
                 case Wolf wolf -> Overlay.WOLF;
@@ -115,6 +116,7 @@ public final class HeadEquipment {
             };
             if (type != null) return equipped(mob.getItemBySlot(EquipmentSlot.BODY), type, collar);
         }
+        //?}
         return collar == null ? null : new HeadEquipment(List.of(), null, collar);
     }
 

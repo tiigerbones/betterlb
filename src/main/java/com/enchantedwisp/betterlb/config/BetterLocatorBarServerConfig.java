@@ -1,6 +1,9 @@
 package com.enchantedwisp.betterlb.config;
 
 import com.google.gson.JsonParseException;
+//? if <1.20.5 {
+/*import net.minecraft.util.Mth;
+*///?}
 
 import static com.enchantedwisp.betterlb.BetterLocatorBarCommon.LOGGER;
 

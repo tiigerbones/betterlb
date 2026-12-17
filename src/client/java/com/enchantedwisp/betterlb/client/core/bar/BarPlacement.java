@@ -3,6 +3,9 @@ package com.enchantedwisp.betterlb.client.core.bar;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig.Anchor;
 import com.enchantedwisp.betterlb.config.BetterLocatorBarClientConfig.Style;
+//? if <1.20.5 {
+/*import net.minecraft.util.Mth;
+*///?}
 
 public record BarPlacement(Anchor anchor, Style style) {
     public static final int COMPASS_HEIGHT = 12;

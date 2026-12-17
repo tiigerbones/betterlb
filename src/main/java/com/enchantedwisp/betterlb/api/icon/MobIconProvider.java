@@ -21,7 +21,7 @@ public abstract class MobIconProvider implements DataProvider {
 
     protected MobIconProvider(PackOutput output, String modId) {
         this.output = output;
-        if (!Identifier.isValidNamespace(modId) || modId.isEmpty() || modId.equals(".") || modId.equals("..")) {
+        if (modId.isEmpty() || modId.equals(".") || modId.equals("..") || Identifier.tryBuild(modId, "mob_icons.json") == null) {
             throw new IllegalArgumentException("Invalid portrait namespace " + modId);
         }
         this.modId = modId;
@@ -36,7 +36,8 @@ public abstract class MobIconProvider implements DataProvider {
      * @param entityId a full id ("mymod:fox"), or a path ("fox") in this provider's namespace
      */
     protected MobIcon entry(String entityId) {
-        Identifier key = entityId.contains(":") ? Identifier.parse(entityId) : Identifier.fromNamespaceAndPath(modId, entityId);
+        Identifier key = entityId.contains(":") ? Identifier.tryParse(entityId) : Identifier.tryBuild(modId, entityId);
+        if (key == null) throw new IllegalArgumentException("Invalid portrait entity ID " + entityId);
         String id = "minecraft".equals(key.getNamespace()) ? key.getPath() : key.toString();
         return entries.computeIfAbsent(id, MobIcon::new);
     }

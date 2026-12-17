@@ -11,6 +11,9 @@ import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+//? if <1.20.5 {
+/*import net.minecraft.util.Mth;
+*///?}
 
 import java.util.ArrayList;
 import java.util.Comparator;

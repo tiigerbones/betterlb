@@ -21,6 +21,30 @@ stonecutter.parameters {
     swaps['minecraft'] = "\"${current.version}\";".toString()
 
     replacements {
+        regex(current.parsed.matches('<1.21.11')) {
+            // Keep constructor calls separate from the type rename in both directions.
+            replace '\\bIdentifier\\b(?!\\.(?:fromNamespaceAndPath|withDefaultNamespace)\\()', 'ResourceLocation',
+                    '\\bResourceLocation\\b(?!\\()', 'Identifier'
+        }
+
+        regex(current.parsed.matches('<1.21')) {
+            // Reserve an explicit minecraft namespace for the default-namespace factory.
+            replace '\\bIdentifier\\.withDefaultNamespace\\(', 'new ResourceLocation("minecraft", ',
+                    '\\bnew ResourceLocation\\("minecraft", ', 'Identifier.withDefaultNamespace('
+            replace '\\bIdentifier\\.fromNamespaceAndPath\\(', 'new ResourceLocation(',
+                    '\\bnew ResourceLocation\\((?!"minecraft", )', 'Identifier.fromNamespaceAndPath('
+        }
+
+        string(current.parsed.matches('<1.21.11')) {
+            replace '.dimension().identifier()', '.dimension().location()'
+            replace '.getProfile().name()', '.getProfile().getName()'
+        }
+
+        // Java 17 has no Math.clamp. All current callers use int or float bounds.
+        string(current.parsed.matches('<1.20.5')) {
+            replace 'Math.clamp(', 'Mth.clamp('
+        }
+
         string(current.parsed.matches('>=26.1')) {
             replace 'classTweaker v2 named', 'classTweaker v2 official'
             replace 'InputConstants.Type.KEYSYM', 'InputConstants.Type.KEYBOARD'

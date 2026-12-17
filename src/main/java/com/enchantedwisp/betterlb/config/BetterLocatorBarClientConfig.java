@@ -1,6 +1,9 @@
 package com.enchantedwisp.betterlb.config;
 
 import net.minecraft.resources.Identifier;
+//? if <1.20.5 {
+/*import net.minecraft.util.Mth;
+*///?}
 import net.minecraft.world.entity.EntityType;
 
 import java.util.LinkedHashSet;
