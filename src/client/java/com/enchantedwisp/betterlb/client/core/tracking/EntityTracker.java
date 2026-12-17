@@ -176,13 +176,13 @@ public final class EntityTracker {
                     mobHead = config.tamedHeads;
                     outlined = config.tamedHeadOutlines;
                 } else if (mob instanceof Enemy) {
-                    if (!config.showHostile) continue;
+                    if (!config.showHostile || !config.hostileFilterMode.allows(mob.getType(), config.hostileMobList)) continue;
                     limit = config.hostileRange * config.hostileRange;
                     color = HOSTILE_COLOR;
                     mobHead = config.hostileHeads;
                     outlined = config.hostileHeadOutlines;
                 } else {
-                    if (!config.showPassive) continue;
+                    if (!config.showPassive || !config.passiveFilterMode.allows(mob.getType(), config.passiveMobList)) continue;
                     limit = config.passiveRange * config.passiveRange;
                     color = PASSIVE_COLOR;
                     mobHead = config.passiveHeads;

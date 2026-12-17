@@ -1,8 +1,22 @@
 package com.enchantedwisp.betterlb.config;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+
+import java.util.LinkedHashSet;
 import java.util.Objects;
+import java.util.Set;
 
 public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
+    public enum FilterMode {
+        BLACKLIST, WHITELIST;
+
+        public boolean allows(EntityType<?> type, Set<String> entries) {
+            boolean listed = !entries.isEmpty() && entries.contains(EntityType.getKey(type).toString());
+            return this == WHITELIST ? listed : !listed;
+        }
+    }
+
     public enum Anchor {
         TOP(3),
         BOTTOM(61),
@@ -82,6 +96,10 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public boolean tamedHeadOutlines = false;
     @Comment("Show hostile mobs on the bar. Default: false")
     public boolean showHostile = false;
+    @Comment("BLACKLIST hides listed hostile mobs. WHITELIST shows only listed hostile mobs. Default: BLACKLIST")
+    public FilterMode hostileFilterMode = FilterMode.BLACKLIST;
+    @Comment("Hostile mob IDs, for example [\"minecraft:creeper\", \"minecraft:zombie\"]. Default: []")
+    public Set<String> hostileMobList = new LinkedHashSet<>();
     @Comment("Hostile mob range in blocks (0-256). Default: 24")
     public int hostileRange = 24;
     @Comment("Draw hostile mobs as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: false")
@@ -90,6 +108,10 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     public boolean hostileHeadOutlines = false;
     @Comment("Show passive mobs (animals, villagers, golems, fish...) on the bar. Your own tamed animals stay in their own group. Default: false")
     public boolean showPassive = false;
+    @Comment("BLACKLIST hides listed passive mobs. WHITELIST shows only listed passive mobs. Default: BLACKLIST")
+    public FilterMode passiveFilterMode = FilterMode.BLACKLIST;
+    @Comment("Passive mob IDs, for example [\"minecraft:cow\", \"minecraft:pig\"]. Default: []")
+    public Set<String> passiveMobList = new LinkedHashSet<>();
     @Comment("Passive mob range in blocks (0-256). Default: 24")
     public int passiveRange = 24;
     @Comment("Draw passive mobs as their mob head instead of a coloured dot. Mobs without a head stay a dot. Default: true")
@@ -108,6 +130,18 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
     @Comment("Remove the enabled Latest Death waypoint within 3 blocks in the same dimension. Default: true")
     public boolean removeDeathWaypointOnArrival = true;
 
+    private static Set<String> normalizeIds(Set<String> entries) {
+        Set<String> ids = new LinkedHashSet<>();
+        if (entries != null) {
+            for (String entry : entries) {
+                if (entry == null || entry.isBlank()) continue;
+                Identifier id = Identifier.tryParse(entry.trim());
+                if (id != null && !id.getPath().isEmpty()) ids.add(id.toString());
+            }
+        }
+        return ids;
+    }
+
     @Override
     public void sanitize() {
         BetterLocatorBarClientConfig defaults = new BetterLocatorBarClientConfig();
@@ -115,6 +149,10 @@ public final class BetterLocatorBarClientConfig implements ConfigIO.Settings {
         barAnchor = Objects.requireNonNullElse(barAnchor, defaults.barAnchor);
         headSize = Objects.requireNonNullElse(headSize, defaults.headSize);
         waypointIconSize = Objects.requireNonNullElse(waypointIconSize, defaults.waypointIconSize);
+        hostileFilterMode = Objects.requireNonNullElse(hostileFilterMode, defaults.hostileFilterMode);
+        passiveFilterMode = Objects.requireNonNullElse(passiveFilterMode, defaults.passiveFilterMode);
+        hostileMobList = normalizeIds(hostileMobList);
+        passiveMobList = normalizeIds(passiveMobList);
 
         barWidth = Math.clamp(barWidth, 80, 400);
         fieldOfView = Math.clamp(fieldOfView, 40, 360);

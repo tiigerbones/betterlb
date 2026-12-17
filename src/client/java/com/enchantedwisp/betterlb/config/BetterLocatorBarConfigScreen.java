@@ -3,6 +3,7 @@ package com.enchantedwisp.betterlb.config;
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.client.BetterLocatorBarClientSettings;
 import com.enchantedwisp.betterlb.client.core.waypoint.screen.WaypointManagerScreen;
+import com.enchantedwisp.betterlb.config.gui.MobFilterScreen;
 import com.enchantedwisp.betterlb.config.gui.SettingOption;
 import com.enchantedwisp.betterlb.config.gui.SettingsPage;
 import com.enchantedwisp.betterlb.config.gui.SettingsScreen;
@@ -189,6 +190,8 @@ public final class BetterLocatorBarConfigScreen {
                 .add(SettingOption.header("Hostile Mobs"))
                 .add(SettingOption.toggle("Show Hostile Mobs", "Show hostile mobs on the bar.",
                         () -> config.showHostile, v -> config.showHostile = v, defaults.showHostile))
+                .add(MobFilterScreen.mode(() -> config.hostileFilterMode, v -> config.hostileFilterMode = v))
+                .add(MobFilterScreen.list(true, () -> config.hostileFilterMode, () -> config.hostileMobList))
                 .add(SettingOption.integer("Hostile Range (blocks)", "How far away hostile mobs can be.",
                         0, 256, () -> config.hostileRange, v -> config.hostileRange = v, defaults.hostileRange))
                 .add(SettingOption.toggle("Hostile Mob Heads", "Show hostile mobs as their mob head instead of a coloured dot.\nMobs without a head stay a dot.",
@@ -198,6 +201,8 @@ public final class BetterLocatorBarConfigScreen {
                 .add(SettingOption.header("Passive Mobs"))
                 .add(SettingOption.toggle("Show Passive Mobs", "Show passive mobs (animals, villagers, golems, fish...) on the bar.\nYour own tamed animals use the tamed settings above.",
                         () -> config.showPassive, v -> config.showPassive = v, defaults.showPassive))
+                .add(MobFilterScreen.mode(() -> config.passiveFilterMode, v -> config.passiveFilterMode = v))
+                .add(MobFilterScreen.list(false, () -> config.passiveFilterMode, () -> config.passiveMobList))
                 .add(SettingOption.integer("Passive Range (blocks)", "How far away passive mobs can be.",
                         0, 256, () -> config.passiveRange, v -> config.passiveRange = v, defaults.passiveRange))
                 .add(SettingOption.toggle("Passive Mob Heads", "Show passive mobs as their mob head instead of a coloured dot.\nMobs without a head stay a dot.",

@@ -47,6 +47,12 @@ public class SettingsList extends ContainerObjectSelectionList<SettingsList.Row>
     }
 
     @Override
+    protected int scrollBarX() {
+        // Keep the whole thumb inside the list's mouse bounds, even with full-width rows.
+        return getRight() - scrollbarWidth() - 2;
+    }
+
+    @Override
     protected void extractListBackground(GuiGraphicsExtractor graphics) {
     }
 

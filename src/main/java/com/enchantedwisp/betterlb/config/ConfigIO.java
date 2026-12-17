@@ -15,6 +15,7 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Set;
 import java.util.function.Supplier;
 
 import static com.enchantedwisp.betterlb.BetterLocatorBarCommon.LOGGER;
@@ -46,11 +47,18 @@ public final class ConfigIO {
                 if (!field.isAnnotationPresent(Comment.class) || !values.has(field.getName())) continue;
                 JsonElement value = values.get(field.getName());
                 try {
-                    if (!value.isJsonPrimitive()
+                    if (field.getType() == Set.class) {
+                        if (!value.isJsonArray()) throw new JsonParseException("Expected a list");
+                        for (JsonElement item : value.getAsJsonArray()) {
+                            if (!item.isJsonPrimitive() || !item.getAsJsonPrimitive().isString()) {
+                                throw new JsonParseException("Expected a list of strings");
+                            }
+                        }
+                    } else if (!value.isJsonPrimitive()
                         || (field.getType() == boolean.class && !value.getAsJsonPrimitive().isBoolean())) {
                         throw new JsonParseException("Wrong value type");
                     }
-                    Object parsed = GSON.fromJson(value, field.getType());
+                    Object parsed = GSON.fromJson(value, field.getGenericType());
                     if (parsed == null) throw new JsonParseException("Unknown option");
                     field.set(settings, parsed);
                 } catch (JsonParseException | IllegalArgumentException e) {
