@@ -74,6 +74,9 @@ public final class WaypointIcons {
                 Identifier sprite = id.withPath(name);
                 found.put(MAP + sprite, sprite);
             }
+            //? if <1.21.11 {
+            /*LegacyMapIcons.addToPicker(found, MAP);
+            *///?}
             mapSprites = found;
         }
         return mapSprites;
@@ -179,7 +182,10 @@ public final class WaypointIcons {
         /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, size, size);
         *///?}
         //?} else {
-        /*drawImage(graphics, id.withPath(MAP_FOLDER + "/" + id.getPath() + ".png"), x, y, size, 255);
+        /*mapSprites();
+        if (!LegacyMapIcons.draw(graphics, id, x, y, size)) {
+            drawImage(graphics, id.withPath(MAP_FOLDER + "/" + id.getPath() + ".png"), x, y, size, 255);
+        }
         *///?}
     }
 

@@ -40,10 +40,14 @@ public final class LegacyHud implements AutoCloseable {
 
     public static void blit(GuiGraphicsExtractor graphics, Identifier texture, int x, int y,
                             int width, int height, int frame, int frames, int color) {
+        blitCell(graphics, texture, x, y, width, height, frame, 1, frames, color);
+    }
+
+    public static void blitCell(GuiGraphicsExtractor graphics, Identifier texture, int x, int y,
+                                int width, int height, int cell, int columns, int rows, int color) {
         tint(graphics, color);
         try {
-            // Normalize UVs to a single column of equally sized frames.
-            graphics.blit(texture, x, y, width, height, 0F, frame, 1, 1, 1, frames);
+            graphics.blit(texture, x, y, width, height, (float) (cell % columns), cell / columns, 1, 1, columns, rows);
         } finally {
             graphics.setColor(1, 1, 1, 1);
         }

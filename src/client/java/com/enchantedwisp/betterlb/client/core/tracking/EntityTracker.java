@@ -10,7 +10,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
 //? if >=1.21.11 {
 import net.minecraft.core.component.DataComponents;
-//?}
+//?} else {
+/*import com.enchantedwisp.betterlb.client.core.waypoint.icon.LegacyMapIcons;
+import net.minecraft.nbt.Tag;
+*///?}
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -24,9 +27,9 @@ import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 *///?}
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-//? if >=1.21.11 {
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
+//? if >=1.21.11 {
 import net.minecraft.world.item.component.MapDecorations;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
@@ -76,9 +79,7 @@ public final class EntityTracker {
         List<Marker> markers = new ArrayList<>();
         if (config.waypointsEnabled) {
             collectWaypoints(client, config, viewer, yaw, markers);
-            //? if >=1.21.11 {
             collectHeldMaps(client, config, viewer, yaw, markers);
-            //?}
         }
         if (config.showPlayers || trackMobs) collectEntities(client, config, partialTick, yaw, viewer, trackMobs, markers);
         markers.sort(Comparator.comparingDouble(Marker::distanceSquared).reversed());
@@ -91,7 +92,6 @@ public final class EntityTracker {
         return dx == 0 && dz == 0 ? 0 : Mth.wrapDegrees(Math.toDegrees(Math.atan2(-dx, dz)) - yaw);
     }
 
-    //? if >=1.21.11 {
     private record MapTarget(double x, double z, Identifier sprite) {}
 
     // Only item decorations carry world coordinates. The rendered map also includes moving player icons.
@@ -105,21 +105,38 @@ public final class EntityTracker {
         double limit = waypointRangeSquared(config);
         for (ItemStack stack : List.of(main, off)) {
             if (!(stack.getItem() instanceof MapItem)) continue;
+            //? if >=1.21.11 {
             var decorations = stack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY).decorations();
+            //?} else {
+            /*var tag = stack.getTag();
+            if (tag == null || !tag.contains("Decorations", Tag.TAG_LIST)) continue;
+            var decorations = tag.getList("Decorations", Tag.TAG_COMPOUND);
+            *///?}
             if (decorations.isEmpty()) continue;
             var data = MapItem.getSavedData(stack, client.level);
             if (data != null && !data.dimension.equals(client.level.dimension())) continue;
+            //? if >=1.21.11 {
             for (var entry : decorations.values()) {
                 var type = entry.type();
                 if (type.equals(MapDecorationTypes.PLAYER) || type.equals(MapDecorationTypes.FRAME)
                         || type.equals(MapDecorationTypes.PLAYER_OFF_MAP) || type.equals(MapDecorationTypes.PLAYER_OFF_LIMITS)) continue;
                 double x = entry.x() + 0.5;
                 double z = entry.z() + 0.5;
+                Identifier sprite = type.value().assetId();
+            //?} else {
+            /*for (int i = 0; i < decorations.size(); i++) {
+                var entry = decorations.getCompound(i);
+                if (!entry.contains("type", Tag.TAG_BYTE) || !entry.contains("x", Tag.TAG_ANY_NUMERIC)
+                        || !entry.contains("z", Tag.TAG_ANY_NUMERIC)) continue;
+                Identifier sprite = LegacyMapIcons.target(entry.getByte("type"));
+                if (sprite == null) continue;
+                double x = entry.getDouble("x") + 0.5;
+                double z = entry.getDouble("z") + 0.5;
+            *///?}
                 double distanceSquared = viewer.distanceToSqr(x, viewer.y, z);
                 if (!Double.isFinite(distanceSquared) || distanceSquared > limit) continue;
                 double angle = relativeYaw(viewer, x, z, yaw);
                 if (Math.abs(angle) > config.fieldOfView / 2.0) continue;
-                Identifier sprite = type.value().assetId();
                 if (!seen.add(new MapTarget(x, z, sprite))) continue;
                 markers.add(new Marker(0xFFFFFFFF, null, stack.getHoverName().getString(), angle, distanceSquared,
                     Double.NaN, null, null, false, 255, sprite, null));
@@ -127,7 +144,6 @@ public final class EntityTracker {
         }
     }
 
-    //?}
     private static double waypointRangeSquared(BetterLocatorBarClientConfig config) {
         return config.waypointRange == 0 ? Double.POSITIVE_INFINITY : (double) config.waypointRange * config.waypointRange;
     }
