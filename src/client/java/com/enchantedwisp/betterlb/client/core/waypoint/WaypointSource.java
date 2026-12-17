@@ -13,7 +13,7 @@ public final class WaypointSource {
     private static final boolean INSTALLED = BetterLocatorBarPlatform.isModLoaded("xaerominimap")
         || BetterLocatorBarPlatform.isModLoaded("xaerominimapfair");
     private static ClientLevel level;
-    private static List<Waypoint> snapshot = List.of();
+    private static XaeroCompat.Snapshot snapshot;
     private static int ticks;
     private static boolean incompatible;
     private static boolean failed;
@@ -26,30 +26,33 @@ public final class WaypointSource {
 
     public static void clear() {
         level = null;
-        snapshot = List.of();
+        snapshot = null;
         ticks = 0;
         failed = false;
     }
 
     public static void tick(Minecraft client, BetterLocatorBarClientConfig config) {
-        if (!config.waypointsEnabled || !usesXaero(config)) {
+        if (client.level == null || !config.waypointsEnabled || !usesXaero(config)) {
             if (level != null) clear();
-        } else if (level != client.level || --ticks <= 0) {
-            refresh(client.level);
+        } else {
+            // Recheck edits and disabled flags once per second. Back off after a failed read.
+            boolean force = level != client.level || --ticks <= 0;
+            if (force || !failed) refresh(client.level, force);
         }
     }
 
     public static boolean openManager(Minecraft client, BetterLocatorBarClientConfig config) {
         if (client.player == null || client.level == null) return false;
-        if (usesXaero(config)) refresh(client.level);
+        if (usesXaero(config)) refresh(client.level, true);
         return usesXaero(config) ? !failed : WaypointStore.open(client);
     }
 
-    private static void refresh(ClientLevel current) {
+    private static void refresh(ClientLevel current, boolean force) {
         level = current;
-        ticks = 20;
         try {
-            snapshot = XaeroCompat.read(current);
+            var next = XaeroCompat.read(current, force ? null : snapshot);
+            if (force || next != snapshot) ticks = 20;
+            snapshot = next;
             failed = false;
         } catch (LinkageError error) {
             incompatible = true;
@@ -57,7 +60,8 @@ public final class WaypointSource {
             BetterLocatorBarCommon.LOGGER.warn("Incompatible Xaero's Minimap API, using local waypoints", error);
         } catch (RuntimeException error) {
             // A world or set may be changing. Retry without switching to editable local data.
-            snapshot = List.of();
+            snapshot = null;
+            ticks = 20;
             if (!failed) BetterLocatorBarCommon.LOGGER.warn("Could not read Xaero waypoints", error);
             failed = true;
         }
@@ -65,6 +69,6 @@ public final class WaypointSource {
 
     public static List<Waypoint> all(Minecraft client, BetterLocatorBarClientConfig config) {
         if (!usesXaero(config)) return WaypointStore.all(client);
-        return level == client.level ? snapshot : List.of();
+        return level == client.level && snapshot != null ? snapshot.points() : List.of();
     }
 }
