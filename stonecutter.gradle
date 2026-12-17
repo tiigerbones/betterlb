@@ -1,5 +1,6 @@
 plugins {
     id 'net.neoforged.moddev' version '2.0.150' apply false
+    id 'net.neoforged.moddev.legacyforge' version '2.0.150' apply false
     id 'me.modmuss50.mod-publish-plugin' version '2.2.1' apply false
     id 'co.uzzu.dotenv.gradle' version '4.0.0'
 }
@@ -14,7 +15,7 @@ stonecutter.parameters {
     properties.tags(version, loader)
 
     // Adds constants to Stonecutter comments (i.e. for `//? if fabric {...`)
-    constants.match(loader, 'fabric', 'neoforge')
+    constants.match(loader, 'fabric', 'neoforge', 'forge')
 
     swaps['mod_version'] = "\"${properties.get('mod.version')}\";".toString()
     swaps['minecraft'] = "\"${current.version}\";".toString()
@@ -89,10 +90,11 @@ if (activeProject != null) {
     }
 
     def gameDir = stonecutter.active.parsed.matches('<26.1') ? "run/${stonecutter.active.version}" : 'run'
+    def datagenTask = [fabric: 'runDatagen', neoforge: 'runClientData', forge: 'runData'][activeProject.split('-', 2)[1]]
     tasks.register('runActiveDatagen', Zip) {
         group = 'stonecutter'
         description = "Generate the example portrait pack for ${activeProject}."
-        dependsOn(activeProject.endsWith('-fabric') ? ":${activeProject}:runDatagen" : ":${activeProject}:runClientData")
+        dependsOn ":${activeProject}:${datagenTask}"
         from(project(":${activeProject}").layout.buildDirectory.dir('generated/datagen')) {
             include 'pack.mcmeta', 'assets/betterlb/**'
         }

@@ -3,14 +3,20 @@ package com.enchantedwisp.betterlb.client;
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+//? if >=1.21.11 {
 import net.minecraft.resources.Identifier;
+//?}
 
 public final class Keybinds {
+    //? if >=1.21.11 {
     private static final Identifier CATEGORY_ID = Identifier.fromNamespaceAndPath(BetterLocatorBarCommon.MOD_ID, "main");
-    //? if fabric {
+    //?}
+    //? if fabric && >=1.21.11 {
     public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(CATEGORY_ID);
-    //?} else {
+    //?} else if neoforge {
     /*public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(CATEGORY_ID);
+    *///?} else {
+    /*public static final String CATEGORY = "key.category." + BetterLocatorBarCommon.MOD_ID + ".main";
     *///?}
     public static final KeyMapping TOGGLE = key("toggle");
     public static final KeyMapping CYCLE_MODE = key("cycle_mode");

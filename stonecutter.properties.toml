@@ -13,6 +13,10 @@ publish.curseforge = true
 publish.curseforge_id = "000000"
 
 deps.fabric_loader = "0.20.1"
+# Mixin annotation processor for Forge.
+deps.mixin = "0.8.5"
+# MixinExtras is bundled on Forge.
+deps.mixinextras = "0.5.5"
 loomx.loom_version = "1.20.2"
 
 ["26.4"]
@@ -79,3 +83,27 @@ mod.mc_compat = "[1.21.11]"
 deps.neo_loader = "21.11.48"
 # Optional minimap waypoints.
 deps.xaero = "neoforge-1.21.11-26.6.2"
+
+["1.20.1"]
+# Only advertise the target release.
+mod.mc_releases = ["1.20.1"]
+
+[fabric."1.20.1"]
+# Exact Minecraft version for Fabric.
+mod.mc_compat = "1.20.1"
+# Loader with class tweaker support for betterlb.ct.
+mod.fabric_loader_min = "0.18.2"
+# Fabric API modules for Minecraft 1.20.1.
+deps.fabric_api = "0.92.6+1.20.1"
+# Optional configuration screen integration.
+deps.modmenu = "7.2.2"
+# Optional minimap waypoints.
+deps.xaero = "fabric-1.20.1-26.6.0"
+
+[forge."1.20.1"]
+# Exact Minecraft version for Forge.
+mod.mc_compat = "[1.20.1]"
+# Forge development runtime for ModDevGradle Legacy.
+deps.forge_loader = "1.20.1-47.4.29"
+# Optional minimap waypoints.
+deps.xaero = "forge-1.20.1-26.6.0"

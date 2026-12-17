@@ -5,7 +5,7 @@ import com.enchantedwisp.betterlb.platform.BetterLocatorBarPlatform;
 import net.minecraft.server.level.ServerPlayer;
 //? if fabric {
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-//?} else {
+//?} else if neoforge {
 /*import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 *///?}
 
@@ -16,7 +16,7 @@ public final class BetterLocatorBarNetworking {
     public static void registerPayloads() {
         PayloadTypeRegistry.clientboundPlay().register(ServerConfigPayload.TYPE, ServerConfigPayload.CODEC);
     }
-    //?} else {
+    //?} else if neoforge {
     /*public static void registerPayloads(PayloadRegistrar registrar) {
         registrar.optional().playToClient(ServerConfigPayload.TYPE, ServerConfigPayload.CODEC);
     }

@@ -4,7 +4,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 //? if fabric {
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-//?} else {
+//?} else if neoforge {
 /*import net.neoforged.neoforge.network.PacketDistributor;
 *///?}
 
@@ -18,7 +18,7 @@ public final class BetterLocatorBarPlatform {
         if (ServerPlayNetworking.canSend(player, payload.type())) {
             ServerPlayNetworking.send(player, payload);
         }
-        //?} else {
+        //?} else if neoforge {
         /*if (player.connection.hasChannel(payload.type())) {
             PacketDistributor.sendToPlayer(player, payload);
         }
@@ -28,24 +28,30 @@ public final class BetterLocatorBarPlatform {
     public static boolean isModLoaded(String id) {
         //? if fabric {
         return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(id);
-        //?} else {
+        //?} else if neoforge {
         /*return net.neoforged.fml.ModList.get().isLoaded(id);
+        *///?} else if forge {
+        /*return net.minecraftforge.fml.ModList.get().isLoaded(id);
         *///?}
     }
 
     public static String loaderName() {
         //? if fabric {
         return "Fabric";
-        //?} else {
+        //?} else if neoforge {
         /*return "NeoForge";
+        *///?} else if forge {
+        /*return "Forge";
         *///?}
     }
 
     public static Path configDir() {
         //? if fabric {
         return net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir();
-        //?} else {
+        //?} else if neoforge {
         /*return net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
+        *///?} else if forge {
+        /*return net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get();
         *///?}
     }
 }
