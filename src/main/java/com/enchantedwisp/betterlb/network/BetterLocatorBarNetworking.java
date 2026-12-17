@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 //?} else if fabric {
 /*import net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents;
+import net.minecraft.server.TickTask;
 *///?} else if forge {
 /*import net.minecraft.network.Connection;
 import net.minecraftforge.network.NetworkDirection;
@@ -27,9 +28,16 @@ public final class BetterLocatorBarNetworking {
     }
     //?} else if fabric {
     /*public static void registerPayloads() {
-        // The 1.20.1 client announces its play channels after the initial data pack sync.
         S2CPlayChannelEvents.REGISTER.register((handler, sender, server, channels) -> {
-            if (channels.contains(ServerConfigPayload.TYPE.getId())) sendServerConfig(handler.player);
+            if (!channels.contains(ServerConfigPayload.TYPE.getId())) return;
+            // Fabric can announce pending channels inside the addon's constructor.
+            // Always queue the canSend check. server.execute can run inline during login.
+            server.tell(new TickTask(server.getTickCount(), () -> {
+                var player = handler.player;
+                if (handler.isAcceptingMessages() && server.getPlayerList().getPlayer(player.getUUID()) == player) {
+                    sendServerConfig(player);
+                }
+            }));
         });
     }
     *///?} else if forge {
