@@ -2,7 +2,9 @@ package com.enchantedwisp.betterlb.client.datagen;
 
 import com.enchantedwisp.betterlb.BetterLocatorBarCommon;
 import com.enchantedwisp.betterlb.api.icon.MobIconProvider;
+//? if >=1.21.11 {
 import com.google.gson.JsonArray;
+//?}
 import com.google.gson.JsonObject;
 import net.minecraft.SharedConstants;
 import net.minecraft.data.CachedOutput;
@@ -25,13 +27,20 @@ public final class ExampleMobIcons extends MobIconProvider {
     @Override
     protected void addIcons() {
         var pig = entry("example_pig")
+            //? if >=1.21.11 {
             .textures(pigTexture("temperate"))
             .size(64, 64)
+            //?} else {
+            /*.textures("minecraft:textures/entity/pig/pig.png")
+            .size(64, 32)
+            *///?}
             .offset(0, 12, -6)
             .cube(0, 0, -4, -4, -8, 8, 8, 8)
-            .cube(16, 16, -2, 0, -9, 4, 3, 1)
-            .variant("warm", pigTexture("warm"))
+            .cube(16, 16, -2, 0, -9, 4, 3, 1);
+        //? if >=1.21.11 {
+        pig.variant("warm", pigTexture("warm"))
             .variant("cold", pigTexture("cold"));
+        //?}
         //? if >=26.1 {
         pig.baby(baby -> baby.textures(pigTexture("temperate_baby"))
             .size(32, 32)
@@ -45,6 +54,7 @@ public final class ExampleMobIcons extends MobIconProvider {
             .cube(0, 0, -4, -8, -4, 8, 8, 8);
     }
 
+    //? if >=1.21.11 {
     private static String pigTexture(String variant) {
         //? if >=26.1 {
         return "minecraft:textures/entity/pig/pig_" + variant + ".png";
@@ -52,17 +62,22 @@ public final class ExampleMobIcons extends MobIconProvider {
         /*return "minecraft:textures/entity/pig/" + variant + "_pig.png";
         *///?}
     }
+    //?}
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
+        JsonObject pack = new JsonObject();
+        pack.addProperty("description", "Better Locator Bar portrait examples");
+        //? if >=1.21.11 {
         var version = SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES);
         JsonArray format = new JsonArray();
         format.add(version.major());
         format.add(version.minor());
-        JsonObject pack = new JsonObject();
-        pack.addProperty("description", "Better Locator Bar portrait examples");
         pack.add("min_format", format);
         pack.add("max_format", format);
+        //?} else {
+        /*pack.addProperty("pack_format", SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES));
+        *///?}
         JsonObject metadata = new JsonObject();
         metadata.add("pack", pack);
 
