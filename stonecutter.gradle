@@ -26,6 +26,18 @@ stonecutter.parameters {
             replace 'net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper', 'net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper'
             replace 'KeyBindingHelper.registerKeyBinding', 'KeyMappingHelper.registerKeyMapping'
             replace 'PayloadTypeRegistry.playS2C()', 'PayloadTypeRegistry.clientboundPlay()'
+            replace 'client.gui.setOverlayMessage(', 'client.gui.hud.setOverlayMessage('
+            replace 'client.options.hideGui', 'client.gui.hud.isHidden()'
+        }
+
+        regex(current.parsed.matches('<26.1')) {
+            // Both loaders pass GuiGraphics to the HUD callback before 26.1.
+            replace '\\bGuiGraphicsExtractor\\b', 'GuiGraphics', '\\bGuiGraphics\\b', 'GuiGraphicsExtractor'
+
+            // Minecraft owns the current screen and setScreen on 1.21.11.
+            replace '\\bclient\\.gui\\.screen\\(\\)', 'client.screen', '\\bclient\\.screen\\b(?!\\()', 'client.gui.screen()'
+            replace '\\b(client|minecraft)\\.gui\\.setScreen\\(', '$1.setScreen(',
+                    '\\b(client|minecraft)\\.setScreen\\(', '$1.gui.setScreen('
         }
     }
 }

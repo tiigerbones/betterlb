@@ -224,8 +224,8 @@ public final class BetterLocatorBarConfigScreen {
         configPages.add(new SettingsPage(CLIENT, "Waypoints", "Waypoints on the bar. Only affects your game.")
                 .add(SettingOption.action("Waypoint Manager", "Manage local waypoints or view the active Xaero set. Edit Xaero waypoints in Xaero's Minimap.",
                         "Manage", () -> {
-                            var gui = Minecraft.getInstance().gui;
-                            gui.setScreen(new WaypointManagerScreen(gui.screen()));
+                            var client = Minecraft.getInstance();
+                            client.gui.setScreen(new WaypointManagerScreen(client.gui.screen()));
                         }).lockedWhen(() -> Minecraft.getInstance().level == null, "Join a world to manage waypoints."))
                 .add(SettingOption.toggle("Enable Waypoints", "Show waypoints and destinations on maps held in either hand. Map markers disappear when you put the map away. Bind Add Waypoint Here and Remove Waypoint in View in Controls.",
                         () -> config.waypointsEnabled, v -> config.waypointsEnabled = v, defaults.waypointsEnabled))

@@ -53,8 +53,8 @@ public final class MobFilterScreen extends Screen {
             @Override
             public Button createWidget(Font font, int width) {
                 return Button.builder(Component.literal("Edit (" + entries.get().size() + ")"), button -> {
-                    var gui = Minecraft.getInstance().gui;
-                    gui.setScreen(new MobFilterScreen(gui.screen(), hostile, mode.get(), entries.get()));
+                    var client = Minecraft.getInstance();
+                    client.gui.setScreen(new MobFilterScreen(client.gui.screen(), hostile, mode.get(), entries.get()));
                 }).size(width, ROW_HEIGHT).tooltip(buildTooltip()).build();
             }
 
